@@ -9,6 +9,30 @@ import { Footer } from '@/components/layout/Footer'
 import CookieConsent from '@/components/privacy/CookieConsent'
 import { siteSettings } from '@/data'
 import { themeScript } from '@/lib/theme'
+import { basePath } from '@/lib/site-path'
+
+const isTestBuild = process.env.NEXT_PUBLIC_SITE_MODE === 'test'
+
+const brandStructuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': 'https://banger.su/#organization',
+      name: 'Бани Герасимов',
+      alternateName: ['BANGER', 'BANGER.SU'],
+      url: 'https://banger.su/',
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://banger.su/#website',
+      url: 'https://banger.su/',
+      name: 'Бани Герасимов',
+      publisher: { '@id': 'https://banger.su/#organization' },
+      inLanguage: 'ru-RU',
+    },
+  ],
+}
 
 const inter = Inter({
   subsets: ['latin', 'cyrillic'],
@@ -54,15 +78,18 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 }
 
+metadata.robots = isTestBuild ? { index: false, follow: false } : { index: true, follow: true }
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ru" className={inter.variable} suppressHydrationWarning>
       <head>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(brandStructuredData).replace(/</g, '\\u003c') }} />
         {/* Anti-flash theme script — runs before paint */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <script dangerouslySetInnerHTML={{ __html: "if(location.pathname==='/'){const l=document.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';l.href='/images/hero/hero-'+(document.documentElement.dataset.theme==='light'?'day':'night')+'.webp';document.head.appendChild(l)}" }} />
+        <script dangerouslySetInnerHTML={{ __html: `if(location.pathname==='${basePath}/'||location.pathname==='${basePath}'){const l=document.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';l.href='${basePath}/images/hero/hero-'+(document.documentElement.dataset.theme==='light'?'day':'night')+'.webp';document.head.appendChild(l)}` }} />
       </head>
-      <body className="min-h-screen flex flex-col" data-release-profile="visual-contacts">
+      <body className="min-h-screen flex flex-col" data-release-profile="visual-contacts" data-site-mode={isTestBuild ? 'test' : 'production'}>
         <ThemeProvider>
           <Header settings={siteSettings} />
           <main className="flex-1">

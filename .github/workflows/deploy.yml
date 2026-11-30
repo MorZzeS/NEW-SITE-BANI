@@ -18,6 +18,8 @@ jobs:
   build:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    env:
+      SITE_MODE: test
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,9 +27,10 @@ jobs:
           node-version: 20
           cache: 'npm'
       - run: npm ci
-      - run: npm run build
+      - run: npm run build:test
       - run: node --test scripts/refresh-weather.test.mjs
       - run: npm run check:static
+      - run: npm run check:environment -- test
       - run: node scripts/check-visual-release.mjs
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

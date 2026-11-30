@@ -1,0 +1,32 @@
+name: GEO branch verification
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: geo-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  verify-test-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SITE_MODE: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build:test
+      - run: npm test
+      - run: node --test scripts/refresh-weather.test.mjs
+      - run: npm run check:static
+      - run: npm run check:environment -- test
+      - run: node scripts/check-visual-release.mjs
