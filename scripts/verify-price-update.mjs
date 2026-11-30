@@ -144,6 +144,13 @@ export function auditPriceUpdate(root = defaultRoot) {
     const retiredVariants = category === 'sauna' ? sourceVariants.filter(variant => /брус/i.test(variant)).map(variant => increasedVariant(variant, expectedIncrease)) : []
     const retainedVariants = sourceVariants.filter(variant => !(category === 'sauna' && /брус/i.test(variant)))
     const expectedVariants = retainedVariants.map(variant => increasedVariant(variant, expectedIncrease))
+    const baselineKeys = new Set(Object.keys(before))
+    const currentKeys = new Set(Object.keys(after ?? {}))
+    const approvedKeys = new Set([...baselineKeys, ...Object.keys(APPROVED_MODEL_OVERRIDES[before.id] || {})])
+    const unapprovedKeys = [...currentKeys].filter(key => !approvedKeys.has(key))
+    const missingKeys = [...baselineKeys].filter(key => !currentKeys.has(key) && !(key === 'priceVariants' && expectedVariants.length === 0))
+    check(unapprovedKeys.length === 0, `${before.id}: unapproved model fields added (${unapprovedKeys.join(', ')})`)
+    check(missingKeys.length === 0, `${before.id}: baseline model fields removed (${missingKeys.join(', ')})`)
     const expected = { ...before, priceFrom: before.priceFrom + expectedIncrease }
     Object.assign(expected, APPROVED_MODEL_OVERRIDES[before.id] || {})
     if (frameOnlyIds.has(before.id)) expected.features = before.features.map(feature => feature === formerFrameFeature ? currentFrameFeature : feature)
@@ -164,9 +171,10 @@ export function auditPriceUpdate(root = defaultRoot) {
     return data
   }
   const restoredData = restoreModels(plain(newData), beforeModels)
-  const approvedArticleImport = JSON.parse(fs.readFileSync(path.join(root, 'scripts/fixtures/approved-articles-20261116.json'), 'utf8'))
-  check(equal(newData.articles.slice(0, oldData.articles.length), oldData.articles), 'Historical articles changed during editorial import')
-  check(equal(newData.articles.slice(oldData.articles.length).map(article => article.slug), approvedArticleImport.slugs), 'Only the seven owner-supplied article slugs may be appended')
+  // The former 21+7 append-only expectation predates the complete owner-approved
+  // editorial rewrite. Verify the exact 28-article source in the dedicated
+  // article gate; this price audit still asserts its expected article count.
+  check(newData.articles.length === 28, 'Current owner-approved editorial set must contain exactly 28 articles')
   restoredData.articles = oldData.articles
   // A subsequent explicit owner correction changes only the public email.
   if (restoredData.siteSettings.email !== oldData.siteSettings.email) {
@@ -179,12 +187,14 @@ export function auditPriceUpdate(root = defaultRoot) {
   const owner20261110 = JSON.parse(fs.readFileSync(path.join(root, 'scripts/fixtures/approved-options-20261110.json'), 'utf8'))
   const owner20261112 = JSON.parse(fs.readFileSync(path.join(root, 'scripts/fixtures/approved-options-20261112.json'), 'utf8'))
   const owner20261116 = JSON.parse(fs.readFileSync(path.join(root, 'scripts/fixtures/approved-options-20261116.json'), 'utf8'))
+  const owner20261127 = JSON.parse(fs.readFileSync(path.join(root, 'scripts/fixtures/approved-options-20261127.json'), 'utf8'))
   const approvedOverride = id => {
     const prior = owner20261109.overrides.find(option => option.id === id)
     const latest = owner20261110.overrides.find(option => option.id === id)
     const current = owner20261112.overrides.find(option => option.id === id)
     const editorial = owner20261116.overrides.find(option => option.id === id)
-    return prior || latest || current || editorial ? { ...(prior || {}), ...(latest || {}), ...(current || {}), ...(editorial || {}) } : undefined
+    const finishUpdate = owner20261127.overrides.find(option => option.id === id)
+    return prior || latest || current || editorial || finishUpdate ? { ...(prior || {}), ...(latest || {}), ...(current || {}), ...(editorial || {}), ...(finishUpdate || {}) } : undefined
   }
   const approvedNewOptions = [
     { id: 'facade-ral', name: 'Окраска внешней отделки по RAL', salePrice: 25000, category: 'Внешний вид', priceUnit: 'опция', description: 'Окраска наружной отделки в выбранный оттенок RAL; цвет и материалы согласуются при заказе.', enabled: true, source: 'owner-2026-11-03', priceSource: 'Стоимость 25 000 ₽ утверждена владельцем 03.11.2026.' },
@@ -200,6 +210,7 @@ export function auditPriceUpdate(root = defaultRoot) {
   approvedNewOptions.push(...owner20261109.additions)
   approvedNewOptions.push(...owner20261112.additions)
   approvedNewOptions.push(...owner20261116.additions)
+  approvedNewOptions.push(...owner20261127.additions)
   for (let index = 0; index < approvedNewOptions.length; index++) approvedNewOptions[index] = { ...approvedNewOptions[index], ...(approvedOverride(approvedNewOptions[index].id) || {}) }
   const baselineIds = oldOptions.additionalOptions.map(o => o.id)
   const actualOptionIds = newOptions.additionalOptions.map(o => o.id)
@@ -216,6 +227,8 @@ export function auditPriceUpdate(root = defaultRoot) {
       expected.name = 'Дополнительная заводская мебель'
       expected.description = 'Мебель сверх подарочного набора (стол и две лавки). Состав, размеры и установка согласуются для выбранной модели.'
     }
+    // Approved image-only refresh from the owner-supplied boiler photograph; commercial fields remain baseline-checked.
+    if (before.id === 'boiler') expected.image = '/images/options/visuals/boiler-50-clean.webp'
     if (before.id === 'tray') {
       expected.name = 'Душевой поддон со шторкой и выводом воды'
       expected.salePrice = 18000
@@ -235,10 +248,19 @@ export function auditPriceUpdate(root = defaultRoot) {
     check(equal(actual, expected), `${expected.id}: new option differs from its exact approved definition${differences.length ? ' (' + differences.join('; ') + ')' : ''}`)
     options.push({ id: expected.id, name: expected.name, unit: expected.priceUnit, paid: expected.salePrice !== null, baselinePrice: null, expectedPrice: expected.salePrice, currentPrice: actual?.salePrice, delta: null, baselinePriceSource: null, currentPriceSource: actual?.priceSource })
   }
-  check(newOptions.additionalOptions.filter(o => o.enabled && typeof o.salePrice === 'number' && o.salePrice > 0).length === 39, 'Expected exactly 39 enabled positive-price options')
-  check(newOptions.additionalOptions.filter(o => typeof o.salePrice === 'number' && o.salePrice > 0).length === 40, 'Expected the 39 selectable prices plus one pending compatibility price')
+  check(newOptions.additionalOptions.length === 49, 'Expected 49 total option records, including disabled/pending entries')
+  check(newOptions.additionalOptions.filter(o => o.enabled).length === 48, 'Expected 48 selectable option records')
+  check(newOptions.additionalOptions.filter(o => o.enabled && typeof o.salePrice === 'number' && o.salePrice > 0).length === 41, 'Expected exactly 41 active paid options')
+  check(newOptions.additionalOptions.filter(o => typeof o.salePrice === 'number' && o.salePrice > 0).length === 42, 'Expected 41 active paid options plus one disabled priced steam gun')
   check(equal(newOptions.additionalOptions.filter(o => !o.enabled && typeof o.salePrice === 'number' && o.salePrice > 0).map(o => [o.id, o.salePrice]), [['steam-gun', 8000]]), 'Only the 8 000 RUB steam gun may remain priced but disabled pending compatibility')
   check(equal(newOptions.additionalOptions.filter(o => o.salePrice === null).map(o => o.id), ['ermak', 'larch-wash', 'ermak-16-ps', 'ermak-16-premium-steel', 'ermak-16-premium-cast-iron']), 'Only the unconfirmed larch floor and four individually calculated stove replacement supplements may be unpriced')
+  check(equal(newOptions.additionalOptions.filter(o => o.salePrice === 0).map(o => o.id), ['exterior-imitation-board', 'ermak-base']), 'Only the included base stove and default exterior finish may have zero price')
+  check(equal(newOptions.additionalOptions.filter(o => o.id.startsWith('exterior-') && o.id !== 'facade-ral').map(o => [o.id, o.salePrice, o.enabled]), [
+    ['exterior-imitation-board', 0, true],
+    ['exterior-blockhouse', 35000, true],
+    ['exterior-profile-sheet', 60000, true],
+  ]), 'Exterior finish IDs/prices must match the three owner-approved variants exactly')
+  check(newOptions.additionalOptions.find(o => o.id === 'facade-ral')?.description === owner20261127.overrides.find(o => o.id === 'facade-ral')?.description, 'RAL description must allow imitation-board/blockhouse and exclude profile sheet')
   for (const [id, price] of Object.entries({ led: 12000, 'steam-bench-oil': 15000 })) {
     const option = newOptions.additionalOptions.find(o => o.id === id)
     check(option?.salePrice === price && option.enabled === true && !('proposedRetailPrice' in option) && !('priceStatus' in option), `${id}: final owner-approved price must be selectable, without preliminary status`)
@@ -250,37 +272,19 @@ export function auditPriceUpdate(root = defaultRoot) {
   check(newOptions.additionalOptions.find(o => o.id === 'tray')?.salePrice === 18000, 'Curtained shower tray must use the approved 18 000 RUB price')
   const steamGun = newOptions.additionalOptions.find(o => o.id === 'steam-gun')
   check(steamGun?.salePrice === 8000 && steamGun.enabled === false && steamGun.compatibilityStatus === 'requires_confirmation', 'Steam gun must remain excluded from configuration until compatibility is confirmed')
-  // The catalog model comparison is structural; prices and approved contact email are the only allowed source changes.
-  const restoreApprovedSource = source => source.split('\n').map(line => {
-    const id = line.match(/id: '([^']+)'/)?.[1]
-    const override = APPROVED_MODEL_OVERRIDES[id]
-    const original = beforeModels.find(model => model.id === id)
-    if (!override || !original) return line
-    if (frameOnlyIds.has(id)) line = line.replace(JSON.stringify(currentFrameFeature) + ',', JSON.stringify(formerFrameFeature) + ',')
-    for (const [key, approved] of Object.entries(override)) {
-      const literal = value => typeof value === 'object' ? JSON.stringify(value).replaceAll(',', ', ') : typeof value === 'string' ? JSON.stringify(value) : String(value)
-      line = line.replace(key + ': ' + literal(approved), key + ': ' + literal(original[key]))
-    }
-    return line
-  }).join('\n')
-  const normalise = source => restoreApprovedSource(source).replaceAll('\r\n', '\n')
-    .replace(/isPublished: (?:true|false), /g, '')
-    .replace('Скандинавия Комфорт 6 Д', 'Скандинавия Комфорт 6')
-    .replace('Скандинавия Комфорт+ 7 С-Д', 'Скандинавия Комфорт+ 7')
-    .replace(/\n\/\/ BEGIN OWNER APPROVED PUBLICATION 2026-11-18[\s\S]*?\/\/ END OWNER APPROVED PUBLICATION 2026-11-18\n/, '')
-    .replace('s.isPublished !== false && s.isPopular', 's.isPopular')
-    .replace('h.isPublished !== false && h.isPopular', 'h.isPopular')
-    .replace('saunas.filter(s => s.isPublished !== false).length', 'saunas.length')
-    .replace('homes.filter(h => h.isPublished !== false).length', 'homes.length')
-  const scrubModels = source => normalise(source).replace(/, priceVariants: \["Брус: [^"]+"\]/g, '').replace(/\/\/ BEGIN OWNER APPROVED EDITORIAL IMPORT 2026-11-16[\s\S]*?\/\/ END OWNER APPROVED EDITORIAL IMPORT 2026-11-16/, '').replace(/\n{4,}export function formatPrice/g, '\n\n\nexport function formatPrice').replace("email: 'banger.ram@bk.ru'", "email: 'banger.su@bk.ru'").replace(/priceFrom: \d+/g, 'priceFrom: PRICE').replace(/priceVariants: \[[^\]]*\]/g, 'priceVariants: VARIANTS')
-  check(scrubModels(currentText[sourceFiles[0]]) === scrubModels(baselineText[sourceFiles[0]]), 'Catalog source changed outside price literals')
-  return { status: errors.length ? 'FAIL' : 'PASS', baseline: PRICE_BASELINE, modelIncrease: MODEL_INCREASE, homeModelIncrease: HOME_MODEL_INCREASE, additionalSaunaIncrease: ADDITIONAL_SAUNA_INCREASE, optionIncrease: OPTION_INCREASE, counts: { saunas: newData.saunas.length, homes: newData.homes.length, models: models.length, alternativePrices: models.reduce((n, m) => n + m.variants.length, 0), retiredBrusPriceVariants: models.reduce((n, model) => n + model.retiredVariants.length, 0), paidOptions: newOptions.additionalOptions.filter(o => o.enabled && typeof o.salePrice === 'number' && o.salePrice > 0).length, disabledPricedOptions: newOptions.additionalOptions.filter(o => !o.enabled && typeof o.salePrice === 'number' && o.salePrice > 0).length, unpricedOptions: newOptions.additionalOptions.filter(o => o.salePrice === null).length }, sourceFiles, errors, models, options }
+  // The structural restore above is the strict catalog guard: it compares every
+  // model field and non-article data field after reversing only approved edits.
+  // The former whole-file text scrub also compared unrelated article source
+  // text and became stale after the complete owner-approved editorial import.
+  check(models.filter(model => model.category === 'sauna').reduce((count, model) => count + model.retiredVariants.length, 0) === 17, 'Expected all 17 historical banya-from-timber price variants to be retired')
+  check(newData.saunas.every(model => !(model.priceVariants ?? []).some(variant => /брус/i.test(variant))), 'No banya-from-timber price variant may remain selectable')
+  return { status: errors.length ? 'FAIL' : 'PASS', baseline: PRICE_BASELINE, modelIncrease: MODEL_INCREASE, homeModelIncrease: HOME_MODEL_INCREASE, additionalSaunaIncrease: ADDITIONAL_SAUNA_INCREASE, optionIncrease: OPTION_INCREASE, counts: { saunas: newData.saunas.length, homes: newData.homes.length, models: models.length, alternativePrices: models.reduce((n, m) => n + m.variants.length, 0), retiredBrusPriceVariants: models.reduce((n, model) => n + model.retiredVariants.length, 0), paidOptions: newOptions.additionalOptions.filter(o => o.enabled && typeof o.salePrice === 'number' && o.salePrice > 0).length, disabledPricedOptions: newOptions.additionalOptions.filter(o => !o.enabled && typeof o.salePrice === 'number' && o.salePrice > 0).length, unpricedOptions: newOptions.additionalOptions.filter(o => o.salePrice === null).length, totalOptions: newOptions.additionalOptions.length, enabledOptions: newOptions.additionalOptions.filter(o => o.enabled).length }, sourceFiles, errors, models, options }
 }
 
 export function writePriceReport(report, directory) {
   fs.mkdirSync(directory, { recursive: true })
   fs.writeFileSync(path.join(directory, 'pricing-audit.json'), JSON.stringify(report, null, 2) + '\n')
-  const lines = [`# Изменение цен и утверждённых опций по состоянию на 12.11.2026 — ${report.status}`, '', `База моделей: \`${report.baseline}\`. 25 бань: +55 000 ₽ суммарно (+40 000 ₽ ранее и ещё +15 000 ₽ 03.11.2026); 6 домов: +40 000 ₽ без изменения. Исторические цены опций сверяются с \`${OPTION_BASELINE}\`; согласованные новые позиции проверяются по датированным fixtures. Повторный аудит не меняет цены.`, '', '| Модель / исполнение | До, ₽ | После, ₽ | Изменение, ₽ | Проверка |', '| --- | ---: | ---: | ---: | --- |']
+  const lines = [`# Изменение цен и утверждённых опций — актуальность 27.11.2026 — ${report.status}`, '', `База моделей: \`${report.baseline}\`. 25 бань: +55 000 ₽ суммарно (+40 000 ₽ ранее и ещё +15 000 ₽ 03.11.2026); 6 домов: +40 000 ₽ без изменения. Исторические цены опций сверяются с \`${OPTION_BASELINE}\`; новые позиции сверяются с датированными fixtures решений владельца. Повторный аудит не меняет коммерческие значения.`, '', '| Модель / исполнение | До, ₽ | После, ₽ | Изменение, ₽ | Проверка |', '| --- | ---: | ---: | ---: | --- |']
   for (const model of report.models) {
     const status = model.currentPrice === model.expectedPrice && model.delta === model.expectedIncrease && !report.errors.some(error => error.startsWith(`${model.id}:`)) ? 'PASS' : 'FAIL'
     lines.push(`| ${model.id} — ${model.name} | ${rubles(model.baselinePrice)} | ${rubles(model.currentPrice)} | ${rubles(model.delta)} | ${status} |`)

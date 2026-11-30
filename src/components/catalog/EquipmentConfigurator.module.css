@@ -65,6 +65,7 @@
 .help[open] summary{margin-bottom:16px}
 .helpBody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
 .helpBody figure{margin:0;min-width:0}.helpBody img{display:block;width:100%;height:auto;border-radius:8px}.helpBody figcaption{font-size:11px;line-height:1.5;color:var(--color-text-subtle);margin-top:8px}
+.helpPending{margin:0;padding:14px;border:1px dashed var(--glass-border);border-radius:8px;color:var(--color-text-subtle);font-size:12px;line-height:1.5}
 .helpBody h4{font-size:15px;font-weight:700;line-height:1.5;margin:0 0 8px}.helpBody p{font-size:13px;line-height:1.65;margin:0 0 10px;overflow-wrap:anywhere}.helpBody .helpNote{font-size:12px;color:var(--color-text-subtle)}
 .popularGrid .help{margin:0}.popularGrid .helpBody{grid-template-columns:1fr}.popularGrid .helpBody .price{min-height:0}
 @media(max-width:760px){.helpBody{grid-template-columns:1fr}.help{margin-left:0}.popularGrid article>.help{grid-column:1/-1;width:100%}.popularGrid .helpBody{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}

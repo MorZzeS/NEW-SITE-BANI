@@ -2,7 +2,7 @@ export const optionCategories = ["Общее по бане","Внешний ви
 export const additionalOptions = [
   {
     "id": "boiler",
-    "image": "/images/options/boiler-50.webp",
+    "image": "/images/options/visuals/boiler-50-clean.webp",
     "name": "Бойлер 50 л",
     "salePrice": 37500,
     "category": "Моечная",
@@ -241,7 +241,7 @@ export const additionalOptions = [
     "salePrice": 35000,
     "category": "Внешний вид",
     "priceUnit": "опция",
-    "description": "Дополнительный вариант наружной отделки. Изображение будет добавлено после подтверждения подходящего материала.",
+    "description": "Наружная обшивка деревянными досками с выпуклым полукруглым профилем блок-хаус.",
     "enabled": true,
     "source": "owner-2026-11-27",
     "priceSource": "Доплата +35 000 ₽ — прямое указание владельца от 27.11.2026."
@@ -252,7 +252,7 @@ export const additionalOptions = [
     "salePrice": 60000,
     "category": "Внешний вид",
     "priceUnit": "опция",
-    "description": "Дополнительный вариант наружной отделки. Изображение будет добавлено после подтверждения подходящего материала.",
+    "description": "Наружная обшивка металлическим профлистом с вертикальным трапециевидным профилем.",
     "enabled": true,
     "source": "owner-2026-11-27",
     "priceSource": "Доплата +60 000 ₽ — прямое указание владельца от 27.11.2026."

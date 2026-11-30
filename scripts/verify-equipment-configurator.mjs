@@ -10,13 +10,15 @@ function load(file, requireModule, scope = {}) {
 }
 const source = load('src/data/options.ts')
 const logistics = load('src/lib/logistics.ts')
+const exteriorFinishes = load('src/lib/exterior-finishes.ts')
 const selection = load('src/lib/equipment-selection.ts', id => {
   if (id === '@/data/options') return source
   if (id === '@/lib/logistics') return logistics
+  if (id === '@/lib/exterior-finishes') return exteriorFinishes
   throw new Error('Unexpected equipment selection dependency: ' + id)
 })
 const ids = source.additionalOptions.filter(o => o.enabled).map(o => o.id)
-assert.equal(ids.length, 45)
+assert.equal(ids.length, 48)
 assert.equal(selection.equipmentSelection([...ids, ...ids, 'invalid']).selected.length, 39)
 const allSelection = selection.equipmentSelection(ids)
 assert.equal(allSelection.knownTotal, source.additionalOptions.filter(o => selection.normalizeOptionIds(ids).includes(o.id) && !['delivery', 'crane-unload'].includes(o.id)).reduce((sum, o) => sum + (o.salePrice ?? 0), 0), 'logistics prices stay out until the Ramensky district is selected')
@@ -95,7 +97,7 @@ await renderContacts(contactProps).find(node => node.type === 'button').props.on
 assert(renderContacts(contactProps).some(node => node.props?.role === 'status' && node.props.children.includes('Не удалось скопировать')))
 contactState = []
 assert(!renderContacts({}).some(node => node.type === 'button'), 'Empty selection has no copy control')
-console.log('PASS: 45 options; protected historical prices, exact owner-approved overrides and additions, district-dependent logistics, deduplication, unpriced items, comment limit; contact-only selection transfer and clipboard success/failure. No real requests sent.')
+console.log(`PASS: ${ids.length} selectable options (${source.additionalOptions.filter(option => option.enabled && option.salePrice > 0).length} active paid); protected historical prices, owner-approved overrides/additions, district-dependent logistics, deduplication, unpriced items, comment limit; contact-only selection transfer and clipboard success/failure. No real requests sent.`)
 
 const baseData=load('src/data/equipment.ts');let uiHook=0;const uiState=[[],{},'unknown','',[]];
 const uiReact={useState: initial=>{const n=uiHook++;return [uiState[n]??initial,next=>{uiState[n]=typeof next==='function'?next(uiState[n]):next}]},useRef:value=>({current:value})};

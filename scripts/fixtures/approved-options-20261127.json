@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-27",
+  "source": "Owner-approved exterior-finish decision recorded in BANGER.SU project Memory on 2026-11-27",
+  "overrides": [
+    {
+      "id": "facade-ral",
+      "description": "Окраска внешней отделки по RAL доступна с имитацией бруса или блок-хаусом. С профлистом несовместима; цвет и материалы согласуются при заказе."
+    }
+  ],
+  "additions": [
+    {
+      "id": "exterior-imitation-board",
+      "name": "Имитация бруса — базовый вариант",
+      "salePrice": 0,
+      "category": "Внешний вид",
+      "priceUnit": "опция",
+      "description": "Стандартная наружная отделка. Входит в базовую комплектацию; доплата — 0 ₽.",
+      "enabled": true,
+      "source": "owner-2026-11-27",
+      "priceSource": "Базовый вариант, 0 ₽ — прямое указание владельца от 27.11.2026."
+    },
+    {
+      "id": "exterior-blockhouse",
+      "name": "Наружная отделка блок-хаусом",
+      "salePrice": 35000,
+      "category": "Внешний вид",
+      "priceUnit": "опция",
+      "description": "Наружная обшивка деревянными досками с выпуклым полукруглым профилем блок-хаус.",
+      "enabled": true,
+      "source": "owner-2026-11-27",
+      "priceSource": "Доплата +35 000 ₽ — прямое указание владельца от 27.11.2026."
+    },
+    {
+      "id": "exterior-profile-sheet",
+      "name": "Наружная отделка профлистом",
+      "salePrice": 60000,
+      "category": "Внешний вид",
+      "priceUnit": "опция",
+      "description": "Наружная обшивка металлическим профлистом с вертикальным трапециевидным профилем.",
+      "enabled": true,
+      "source": "owner-2026-11-27",
+      "priceSource": "Доплата +60 000 ₽ — прямое указание владельца от 27.11.2026."
+    }
+  ]
+}

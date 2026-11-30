@@ -130,8 +130,20 @@ assert.equal(items.length, enabled.length - (replanningEligible ? 0 : 1) - finis
   for (const item of items) {
     const image = guidance.optionGuidance[item.option.id]?.image
     if (['exterior-imitation-board', 'exterior-blockhouse', 'exterior-profile-sheet'].includes(item.option.id)) {
-      assert.equal(image, undefined, `${model.id}/${item.option.id}: do not use an unapproved substitute image`)
-      assert.ok(fs.readFileSync(path.join(root, 'src/components/catalog/ConfigurationOption.tsx'), 'utf8').includes('Иллюстрация<br />ожидает проверки'), `${item.option.id}: missing visual must remain visibly pending`)
+      assert.equal(image, `/images/options/guidance/${item.option.id}.webp`, `${model.id}/${item.option.id}: use the owner-authorized temporary material illustration`)
+      assert.equal(guidance.optionGuidance[item.option.id]?.visualKind, 'illustration', `${item.option.id}: do not present an illustration as an order photo`)
+      assert.match(guidance.optionGuidance[item.option.id]?.caption ?? '', /Иллюстрация материала/)
+      continue
+    }
+    if (['ermak', 'ermak-base', 'ermak-16-ps', 'ermak-16-premium-steel', 'ermak-16-premium-cast-iron'].includes(item.option.id)) {
+      assert.equal(image, undefined, `${model.id}/${item.option.id}: do not show a generic stove image as an exact model`)
+      assert.match(guidance.optionGuidance[item.option.id]?.caption ?? '', /Фото точной (модели|модификации)/)
+      continue
+    }
+    if (['wc', 'guard', 'furniture', 'external-light', 'stove-fireproof-boards'].includes(item.option.id)) {
+      const help = guidance.optionGuidance[item.option.id]
+      assert.equal(image, undefined, model.id + '/' + item.option.id + ': unconfirmed execution must not have a visual')
+      assert.equal(help.visualKind, 'pending', item.option.id + ': pending visual state is explicit')
       continue
     }
     assert.ok(image && fs.existsSync(path.join(root, 'public', image.replace(/^\//, ''))), `${model.id}/${item.option.id}: missing option photo or diagram`)

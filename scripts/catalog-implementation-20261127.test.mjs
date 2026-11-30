@@ -43,6 +43,7 @@ assert.deepEqual(finishRows.map(option => [option.id, option.name, option.salePr
   ['exterior-blockhouse', 'Наружная отделка блок-хаусом', 35000],
   ['exterior-profile-sheet', 'Наружная отделка профлистом', 60000],
 ])
+assert(finishRows.every(option => option.enabled && option.category === 'Внешний вид'), 'All three owner-approved exterior finish choices are enabled in the exterior category')
 
 const sauna = { id: 'bg-13', slug: 'skandinaviya-test', name: 'Скандинавия — тест', series: 'Скандинавия', priceFrom: 500000, specs: [], features: [], size: '7,5 × 2,4 м', area: 18 }
 const standard = calculateModelConfiguration(sauna, [])
@@ -60,6 +61,22 @@ assert.equal(calculateModelConfiguration(sauna, ['exterior-profile-sheet', 'faca
 assert.deepEqual(toggleEquipmentOption(['facade-ral'], 'exterior-profile-sheet'), ['exterior-profile-sheet'])
 assert.deepEqual(toggleEquipmentOption(['exterior-profile-sheet'], 'facade-ral'), ['facade-ral'])
 assert.match(ral.description, /профлистом несовместима/u)
+const publishedStandardSaunas = saunas.filter(model => model.isPublished !== false && model.slug !== 'barn-premium')
+assert.equal(publishedStandardSaunas.length, 13, 'All published standard sauna models must be covered; Barn Premium has a separate configurator')
+for (const model of publishedStandardSaunas) {
+  const base = model.priceFrom
+  const standardForModel = calculateModelConfiguration(model, [])
+  assert.equal(standardForModel.total, base, `${model.id}: standard imitation-board finish has zero surcharge`)
+  assert.deepEqual(standardForModel.selectedOptionIds, ['exterior-imitation-board'], `${model.id}: default finish is selected exactly once`)
+  assert.equal(calculateModelConfiguration(model, ['exterior-blockhouse']).total, base + 35000, `${model.id}: blockhouse price is added once`)
+  assert.equal(calculateModelConfiguration(model, ['exterior-profile-sheet']).total, base + 60000, `${model.id}: profile sheet price is added once`)
+  assert.equal(calculateModelConfiguration(model, ['exterior-imitation-board', 'exterior-blockhouse']).total, base + 35000, `${model.id}: selecting a replacement finish removes the default finish`)
+  assert.equal(calculateModelConfiguration(model, ['exterior-blockhouse', 'exterior-profile-sheet']).total, base + 60000, `${model.id}: exclusive finish group never double-counts`)
+  assert.equal(calculateModelConfiguration(model, ['facade-ral']).total, base + 25000, `${model.id}: RAL works with the default imitation-board finish`)
+  assert.equal(calculateModelConfiguration(model, ['exterior-blockhouse', 'facade-ral']).total, base + 60000, `${model.id}: RAL may be combined with blockhouse`)
+  assert.equal(calculateModelConfiguration(model, ['facade-ral', 'exterior-profile-sheet']).total, base + 60000, `${model.id}: selecting profile sheet removes incompatible RAL`)
+  assert.equal(calculateModelConfiguration(model, ['exterior-profile-sheet', 'facade-ral']).total, base + 25000, `${model.id}: selecting RAL removes profile sheet and restores the default finish`)
+}
 const blockhouse = calculateModelConfiguration(sauna, ['exterior-blockhouse'])
 assert.match(configurationManagerText(blockhouse), /Наружная отделка блок-хаусом.*35\s?000/u)
 const barn = calculateModelConfiguration({ ...sauna, slug: 'barn-premium' }, [])

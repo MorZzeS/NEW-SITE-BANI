@@ -1,3 +1,12 @@
+## Результат тестовой публикации — 27.11.2026
+
+- Тестовый GitHub Pages обновлён до `64005dcaa2f70ab8645f55ebfc72cccb1f977661`.
+- GitHub Actions run 76 завершился успешно: https://github.com/MorZzeS/NEW-SITE-BANI/actions/runs/46052877313
+- Live `release.json`, главная, `/katalog/bani.html`, `/banya/skandinaviya-start-6.html`, `/poleznoe.html` и цветовой файл BG-09 отвечают HTTP 200. Опубликованный SHA совпадает.
+- Предпросмотр: https://morzzes.github.io/NEW-SITE-BANI/
+- В Pages отключены заявки, счётчики просмотров, Метрика, Вебвизор и аналитические карты. SpaceWeb/production/DNS не менялись.
+- Следующий шаг владельца: визуальная проверка через ChatGPT Browser. Проверить главную и каталог, внутренний выбор цветов в модели, BG-20 (825 000 ₽ как база, допы отдельно), калькулятор/отделки/RAL, PDF, статьи, мобильную ширину 390 px и DAY/NIGHT. Форму не отправлять: тестовая Pages не принимает заявки.
+- Карта не менялась: рекламная карточка внутри iframe Яндекса остаётся; её нельзя скрыть CSS сайта.
 # Текущая точка продолжения — 27.11.2026
 
 Последнее поручение: цветовые варианты должны показываться только после входа на страницу модели; владелец прислал окончательные цены для карточек.
@@ -330,3 +339,43 @@ WebKit не доступен в установленной среде; Chromium 
 - Report/evidence: D:\Максим\Memory\Projects\BANGER.SU\Work\2026-11-27\Implementation-articles-catalog\qa-final-audit\extracted-color-renders-2026-11-27\quality-report.md and source-set-integrity.json. Source-set index is in the durable folder.
 - The specified Downloads folder path was absent at final verification; this agent did not remove it. The complete verified D: copy remains intact and the original 60-image ZIP remains in Downloads. The current app already uses the matching 84 WebP variants, so no code changes were required. No commit, push or production publication was made.
 - Resume point: use source originals from the durable D: folder for any future image conversion. Before production publication, satisfy the current release gates and get the separately required publication authorization.
+
+## 28.11.2026 — визуальное обновление дополнительных опций (локально, не опубликовано)
+- Интегрированы 41 уникальный визуальный путь для 49 опций; 39 новых WebP 832×624, перепроверены уникальность и метаданные.
+- Добавлен компонент увеличенного просмотра на `<dialog>`; просмотр отдельно от переключателя опции. Тест подтвердил, что просмотр не меняет выбранность.
+- Наружные отделки (3) и точные модели печей (5) оставлены без подмены изображениями; steam-gun остаётся выключенным и не включается в расчёт.
+- PASS: TypeScript, target visual asset checker, model option calculator, static audit, production build (163 HTML/124 ресурсных ссылок/0 missing).
+- Browser page screenshot/visual QA не выполнены: Chromium blocked by policy; Node REPL стартует с отсутствующего CWD на Desktop. Ограничения не обходились.
+- Общий historical price/article guard падает из-за baseline/source drift вне этой задачи. Не исправлялся.
+- Полный отчёт и evidence: `D:\Максим\Memory\Projects\BANGER.SU\Work\2026-11-28\Options-visual-update\OPTIONS_VISUAL_UPDATE.md` и папка `evidence`.
+- Точка продолжения: получить 3 фото отделок и точные фото печей; затем supported browser QA. Commit/GitHub Pages/SpaceWeb/production/DNS не тронуты.
+
+## 29.11.2026 — обновлены stale проверки и финальный pre-release QA
+
+- `verify-catalog-polish` теперь сравнивает статьи с точным текущим owner source (28 записей), а не со старым 21+7 append-only baseline. Цена-проверка сверяет полное семантическое состояние каталога, не выбрасывая проверку; несвязанный текстовый scrub удалён как дублирующий и устаревший. Добавлен owner fixture 27.11 для трёх отделок/RAL.
+- Сверены строгие ожидания: 4 retained price variants, 17 retired брусовых вариантов, 49 option records / 48 enabled / 41 active paid / 5 unpriced / 2 zero-price. Цены/комплектации в коде приложения не менялись.
+- RAL/отделки и взаимоисключение прогнаны на 13 стандартных опубликованных моделях. Добавлены тесты exact карточной галереи и enlarge/close lightbox.
+- PASS: `npm test`, `npx tsc --noEmit`, `npm run build`, `npm run check:static`, `npm run check:export-assets`, `verify-price-update`, `verify-catalog-polish`, `verify-option-visual-assets`, `verify-equipment-configurator`, `check-model-option-calculator` (31 страницы), `check-approved-option-calculations`, `verify-base-specification`, `verify-production-catalog-unchanged`, PDF (14 сценариев + 31-модельный sweep). Подробные значения и ограничения: `Work/2026-11-29/catalog-polish-test-update/WORKTREE_SCOPE_AND_QA.md`.
+- Официальный ERMAK проверен: производитель подтверждает модели 16 Премиум (С)/(Ч); его условия запрещают копирование/публикацию содержимого без предварительного письменного согласия. Фото не копировал. 12-ПС и 16-ПС страницы «Классика» — лишь кандидаты, соответствие BANGER поставке всё ещё требует подтверждения.
+- Нужны 3 фото фасадов, 5 точных фото печей или лицензированные фото, и подтверждение трёх точных модификаций/поставки; цены замены не вычислены.
+- Browser visual QA не выполнялся: Playwright/Puppeteer и локальный Chromium отсутствуют. Не обходил ограничение. Component interaction tests pass.
+- Build artifact остаётся тестовым `visual-contacts` profile: формы, model views, analytics/webvisor выключены. Никакого commit/push/production/SpaceWeb/DNS не было.
+
+### Сохранность и продолжение
+
+До внесения этих тестовых правок существующая рабочая копия целиком/путями сохранена в `D:\Максим\Memory\Projects\BANGER.SU\Work\2026-11-29\catalog-polish-test-update\WORKTREE_BEFORE_TEST_UPDATE_2026-11-29.zip`. Новые правки принадлежат только указанным test scripts/fixture; существующие незакоммиченные изменения калькулятора, UI и опций не откатывать. Точка продолжения: дождаться независимой проверки владельца пакета, получить утверждённые изображения и точные модели, пройти visual browser QA; не публиковать до утверждения изображений.
+
+### 29.11.2026 — передача независимой проверки
+В Desktop создана `C:\Users\maxto\Desktop\BANGER_Проверка_ChatGPT`; скопированы 8 запрошенных файлов. SHA-256 всех копий совпадают с исходниками, ZIP содержит 44 записи (41 файловый визуал, контакт-лист, CSV и README), контакт-лист — 2500×3528 JPEG. Подробный реестр и hashes: `Work/2026-11-29/catalog-polish-test-update/CHATGPT_TRANSFER_2026-11-29.md`. Автоматическое открытие Explorer не подтверждено: запуск процесса заблокирован политикой; CUA helper завершился ошибкой ОС 267 (неверное имя папки). Файлы доступны по указанному пути.
+
+## 30.11.2026 — после исправлений визуального аудита
+
+- ZIP и контактный лист скопированы в `C:/Users/maxto/Desktop/BANGER_Проверка_ChatGPT/`; SHA-256 совпадает. Отчёт: `D:/Максим/Memory/Projects/BANGER.SU/Work/2026-11-30/option-visual-audit-fixes-003306427/VISUAL_AUDIT_FIXES_2026-11-30.md`.
+- Исправлена проверка полей моделей в price gate: baseline + утверждённые overrides. `verify-price-update` и `verify-catalog-polish` повторно PASS.
+- Дальше: получить ответы/материалы для pending-визуалов и выполнить browser QA. Не коммитить и не публиковать.
+
+## 30.11.2026 — визуальное утверждение восьми изображений
+
+Восемь исправленных изображений утверждены владельцем по результатам независимой визуальной проверки ChatGPT. Точный список и решение в `D:/Максим/Memory/Projects/BANGER.SU/Work/2026-11-30/option-visual-audit-fixes-003306427/VISUAL_AUDIT_FIXES_2026-11-30.md`.
+
+Следующий шаг после получения материалов — принять фото трёх отделок и пяти точных моделей печей, уточнить `wc`, `external-light`, `guard`, `stove-fireproof-boards` и `furniture`. «Паровую пушку» оставить отключённой. Сохранить текущие локальные изменения, цены, комплектации и расчёт. Полный аудит пока не повторять. SpaceWeb и production не трогать.
