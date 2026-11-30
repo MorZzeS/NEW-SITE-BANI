@@ -40,6 +40,7 @@ for (const file of htmlFiles) {
       if (/^(?:#|tel:|mailto:|data:|javascript:)/i.test(raw)) continue
       const url = new URL(raw, origin + prefix + pagePath)
       if (url.origin !== origin) continue
+      if (prefix && /^https:\/\/banger\.su(?:\/|$)/i.test(raw) && /<link\b[^>]*\brel=["']canonical["']/i.test(tag[0])) continue
       if (prefix && url.pathname !== prefix && !url.pathname.startsWith(prefix + '/')) {
         errors.push(`${relative}: missing basePath: ${raw}`)
         continue
@@ -104,8 +105,9 @@ for (const record of records) {
   const mainAsset = path.join(dist, record.model_asset)
   if (!fs.existsSync(mainAsset)) errors.push(`${record.id}: missing main model asset`)
   else if (crypto.createHash('sha256').update(fs.readFileSync(mainAsset)).digest('hex') !== record.model_source_sha256) errors.push(`${record.id}: main image differs from source slide`)
-  if (model?.image !== prefix + '/' + record.model_asset || !html.includes(prefix + '/' + record.model_asset)) errors.push(`${record.id}: wrong main model image`)
-  if (record.plan && model?.floorPlan !== prefix + '/' + record.asset) errors.push(`${record.id}: wrong floorPlan`)
+  const withPrefix = (url) => prefix && url.startsWith('/') && !url.startsWith(prefix + '/') ? prefix + url : url
+  if (withPrefix(model?.image || '') !== prefix + '/' + record.model_asset || !html.includes(prefix + '/' + record.model_asset)) errors.push(`${record.id}: wrong main model image`)
+  if (record.plan && withPrefix(model?.floorPlan || '') !== prefix + '/' + record.asset) errors.push(`${record.id}: wrong floorPlan`)
   if (!record.plan && model?.floorPlan) errors.push(`${record.id}: artificial plan`)
   for (const item of record.additional_model_images || []) {
     const asset = path.join(dist, item.asset)

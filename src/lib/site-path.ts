@@ -1,7 +1,8 @@
 
 
-// Production is served from the root of banger.su.
-export const basePath = ''
+// Test is served from GitHub Pages' project path. Production stays at the
+// banger.su origin root and must be built with SITE_MODE=production (default).
+export const basePath = process.env.NEXT_PUBLIC_SITE_MODE === 'test' ? '/NEW-SITE-BANI' : ''
 
 export function withBasePath(path: string): string {
   if (!path.startsWith('/') || path.startsWith('//')) return path

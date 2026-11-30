@@ -1,0 +1,27 @@
+name: Monitor BANGER.SU production SEO endpoints
+
+on:
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: banger-production-monitor
+  cancel-in-progress: true
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check production pages, canonical, robots, sitemap and sampled images
+        env:
+          BANGER_MONITOR_DELAY_MS: '1000'
+        run: node scripts/monitor-production.mjs
