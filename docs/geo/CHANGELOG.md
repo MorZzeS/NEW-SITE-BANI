@@ -8,3 +8,4 @@
 - Добавлен Organization + WebSite JSON-LD без коммерческих claims.
 - robots.txt разрешает поисковых роботов по wildcard, запрещает GPTBot и Google-Extended до отдельного решения владельца.
 - Не менялись catalogue data, цены, комплектации, изображения, калькулятор, PDF, формы или SpaceWeb.
+- Создана ветка `codex/geo-ai-search`, отправлена в GitHub и оформлена как draft PR #2; merge и production deploy не выполнялись.

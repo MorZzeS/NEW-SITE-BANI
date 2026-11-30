@@ -12,11 +12,12 @@
 - Test/production builds проходят environment checks; backend и weather suites проходят, visual release check проходит.
 - Live sitemap crawl: 69/69 страниц, canonical/noindex/schema проверены без ошибок; 40 image URLs из 233 уникальных кандидатов вернули HTTP 200.
 - Создана документация GEO, 50 контрольных запросов и контентный план.
+- Ветка отправлена и открыт draft PR #2: https://github.com/MorZzeS/NEW-SITE-BANI/pull/2; merge и публикация не выполнялись.
 
 ## Требует проверки
 
 - Полный link/metadata crawl production вне sitemap; browser/mobile QA; schema validator извне.
-- Реальный CI после будущего push/PR; GitHub Pages SHA и SpaceWeb commit.
+- Завершение GitHub Actions по PR #2; подтверждение GitHub Pages SHA и production commit на SpaceWeb.
 - Подробный ценовой анализ конкурентов с нормализованными комплектациями.
 
 ## Требует доступа
@@ -29,7 +30,7 @@
 
 - Спецификация утеплителя, каталожные варианты бруса/исключённых моделей, контакты, адреса, производство, география, гарантии, цены и доставка.
 - Публикация страниц/контента и external listings; policy GPTBot/Google-Extended.
-- Разрешение на push/PR branch; создание/перенос production сборки по внутреннему workflow.
+- Решение о принятии PR; создание/перенос production сборки по внутреннему workflow.
 
 ## Заблокировано
 
@@ -39,4 +40,4 @@
 
 ## Запланировано
 
-- После подтверждения фактов: завершить test build QA; добавить schema Product только где валидны данные; подключить analytics; провести ограниченный crawl; завершить конкурентную выборку и географию; подготовить PR после разрешения push.
+- После подтверждения фактов: добавить schema Product только где валидны данные; подключить analytics; провести browser/mobile QA; завершить конкурентную выборку и географию; согласовать перенос на SpaceWeb.

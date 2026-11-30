@@ -7,8 +7,8 @@
 - Найден `MorZzeS/NEW-SITE-BANI`, изучены корневые инструкции, deploy workflow, root metadata, sitemap/robots, static checker, коммерческие данные и handoff.
 - Проверены production/test URLs: оба HTTP 200; banger.su индексируем, GitHub Pages тест содержит noindex.
 - Выявлен P0 коммерческий version mismatch: production catalog показывает 14 моделей «Скандинавия»/«Барн» и цены от 575 000 ₽, checkout — 25 бань + 6 домов с другими сериями/ценами. Перенос/синхронизация данных заблокированы до решения владельца.
-- Создана отдельная локальная ветка `codex/geo-ai-search`.
-- Добавлены environmental split, JSON-LD Organization/WebSite и crawler training policy. Добавлены build check; результаты ожидаются.
+- Создана и отправлена отдельная ветка `codex/geo-ai-search`; открыт draft PR #2: https://github.com/MorZzeS/NEW-SITE-BANI/pull/2. Автопроверка GitHub Actions ожидает запуска.
+- Добавлены environmental split, JSON-LD Organization/WebSite и crawler training policy, а также build/environment guards.
 - Подготовлена русскоязычная docs/geo система, в том числе семантический файл, AI query protocol и 12-месячная стратегия.
 - Добавлен read-only production монитор GitHub Actions (еженедельно, сериализованные запросы с 1-секундной задержкой, retries 429/5xx, summary, ограниченная выборка ресурсов).
 
@@ -27,6 +27,6 @@
 
 ## Что осталось
 
-Branch `codex/geo-ai-search` создан. PR/push/merge и SpaceWeb deploy не выполнялись. Production backup не создавался: доступа к переносному диску не было. Локальному Codex перед публикацией нужно создать backup на переносном диске и вручную собрать production mode по DEPLOYMENT_GUIDE.
+Draft PR #2 открыт. Merge и SpaceWeb deploy не выполнялись. Production backup не создавался: доступа к переносному диску не было. Локальному Codex перед публикацией нужно создать backup на переносном диске и вручную собрать production mode по DEPLOYMENT_GUIDE.
 
 Коммерческая эффективность будет оцениваться по квалифицированным обращениям, заказам, выручке/валовой прибыли, CAC и качеству лида; показы/клики, переходы из AI и citations — вспомогательные метрики.
