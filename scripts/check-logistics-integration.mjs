@@ -73,8 +73,9 @@ for (const model of models) {
   }
 }
 assert.equal(models.length, 31)
-assert.equal(options.length, 46)
-assert.equal(new Set(options.map(option => option.id)).size, 46)
+// The 27 Nov owner-approved exterior-finish options extend the earlier 46-option catalog.
+assert.equal(options.length, 49)
+assert.equal(new Set(options.map(option => option.id)).size, 49)
 assert.equal(options.find(option => option.id === 'replanning')?.salePrice, 10000)
 assert.equal(options.find(option => option.id === 'replanning')?.name, 'Изменение стандартной планировки')
 assert.equal(options.find(option => option.id === 'replanning')?.description, 'Изменение стандартной планировки бани по пожеланиям заказчика. Возможность перепланировки согласовывается индивидуально. Дополнительные материалы и сложные конструктивные изменения рассчитываются отдельно.')
@@ -103,7 +104,8 @@ for (const model of models) {
   assert.equal(assembly.total, model.priceFrom + 300_000)
   assert.equal(assembly.selectedOptionIds.includes('crane-unload'), false)
   const assemblyAndCrane = calculate(model, ['crane-unload', 'onsite-assembly'], { deliveryDistrict: 'ramenskoe' })
-  assert.deepEqual(JSON.parse(JSON.stringify(assemblyAndCrane.selectedOptionIds)), ['onsite-assembly'], model.id + ': assembly selection replaces separate crane unloading')
+  const expectedDefaultFinish = 'series' in model && model.slug !== 'barn-premium' ? ['exterior-imitation-board'] : []
+  assert.deepEqual(JSON.parse(JSON.stringify(assemblyAndCrane.selectedOptionIds)).sort(), [...expectedDefaultFinish, 'onsite-assembly'].sort(), model.id + ': assembly replaces separate crane unloading and preserves the approved default finish')
   assert.equal(assemblyAndCrane.logisticsSubtotal, 300_000)
   assert.ok(configurationManagerText(assembly).includes('ориентир 300 000 ₽'), model.id + ': assembly is presented as an estimate')
   for (const district of ['unknown', 'outside', 'ramenskoe']) {
@@ -114,10 +116,11 @@ for (const model of models) {
       assert.equal(result.logisticsSubtotal, expected)
       assert.equal(result.equipmentSubtotal, 0)
       assert.equal(result.total, model.priceFrom + expected)
-      assert.equal(result.options.length, new Set(ids).size)
+      const expectedDefault = 'series' in model && model.slug !== 'barn-premium' && !ids.some(id => ['exterior-imitation-board', 'exterior-blockhouse', 'exterior-profile-sheet'].includes(id)) ? 1 : 0
+      assert.equal(result.options.length, new Set(ids).size + expectedDefault)
       assert.equal(result.unpricedCount, district === 'ramenskoe' ? 0 : new Set(ids).size)
       assert.equal(result.individualItems.length, result.unpricedCount)
-      for (const option of result.options) assert.equal(option.price, district === 'ramenskoe' ? (option.id === 'delivery' ? 20000 : 25000) : null)
+      for (const option of result.options.filter(option => ids.includes(option.id))) assert.equal(option.price, district === 'ramenskoe' ? (option.id === 'delivery' ? 20000 : 25000) : null)
       const global = equipmentSelection(ids, {}, input)
       assert.equal(global.knownTotal, expected)
       assert.equal(global.logisticsSubtotal, expected)
@@ -134,7 +137,7 @@ for (const model of models) {
   for (const steps of [1, 2, 3, 100, -3, NaN, Infinity]) {
     const expected = Number.isFinite(steps) ? Math.max(1, Math.min(2, Math.floor(steps))) : 1
     const result = calculate(model, ['ceiling-height'], { quantities: { 'ceiling-height': steps } })
-    assert.equal(result.options[0].quantity, expected)
+    assert.equal(result.options.find(option => option.id === 'ceiling-height')?.quantity, expected)
     assert.equal(result.optionsSubtotal, expected * 22000)
     assert.equal(equipmentSelection(['ceiling-height'], { 'ceiling-height': steps }).knownTotal, expected * 22000)
   }
@@ -146,7 +149,7 @@ for (const model of models) {
   const sanitary = calculate(model, ['wc'])
   assert.equal(sanitary.optionsSubtotal, rows.find(row => row.option.id === 'wc').status === 'included' ? 0 : 20600)
   const included = rows.filter(row => row.status === 'included').map(row => row.option.id)
-  assert.equal(calculate(model, included).options.length, 0, 'included options cannot be paid twice')
+  assert.equal(calculate(model, included).options.filter(option => included.includes(option.id)).length, 0, 'included options cannot be paid twice')
   assert.equal(calculate(model, [], { promotionalDiscount: true }).discount, 'series' in model ? 15000 : 0)
 }
 const addressOnly = equipmentSelection([], {}, { deliveryDistrict: 'outside', deliveryAddress: 'Адрес без выбранных услуг' })

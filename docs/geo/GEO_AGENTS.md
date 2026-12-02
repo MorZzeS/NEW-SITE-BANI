@@ -1,0 +1,14 @@
+# Постоянные инструкции Codex для GEO BANGER.SU
+
+1. Начинать с актуального `git status`, `git branch`, `git log`, root `AGENTS.md`, `TASK_PROGRESS.md`, `PROJECT_CONTEXT.md` и `docs/geo/STATUS.md`/`NEXT_ACTIONS.md`.
+2. Сверять актуальные remote refs и live `release.json`. На 2026-12-01 каталожная основа — test branch `work/github-pages-test-20261030` at `07eb46c`, включая `64005dc`; production сообщает `deb3b2f`; `main d24d05f` stale. Проверять более свежие owner-approved refs каждый раз.
+3. Source-of-truth каталога: опубликованные модели в `src/data/index.ts`, цены — owner-approved card sheet и `scripts/verify-price-update.mjs`, options — `src/data/options.ts`, цвета — `src/data/catalog-color-variants.ts`. Не брать `saunas` без фильтра `publishedSaunas`, не возвращать неактивные варианты.
+4. 14 моделей и 84 renders, цены/options/plan/renderer/calculator/PDF/forms/MAX/backend/design — неизменяемые в SEO/GEO изменениях. После правок запускать их protecting gates. Не раскрывать secrets.
+5. Test build: `BANGER_GITHUB_PAGES=true npm run build`; root production build — `BANGER_GITHUB_PAGES` unset. Тест использует `dist-pages`, basePath `/NEW-SITE-BANI`, noindex; production использует `dist`, root path, indexable sitemap URLs.
+6. Для технических изменений выполнять `npm test`, `npx tsc --noEmit`, `npm run check:static`, `node scripts/check-geo-output.mjs test|production` плюс релевантные price/options/PDF/render/export QA. Ничего не публиковать, не merge-ить в `main`, не изменять deploy topology или SpaceWeb без отдельного согласования.
+7. Отдельно проверять bot token roles. `GPTBot` и `Google-Extended` в проекте disallow до решения владельца; Google-Extended включает и Gemini Apps grounding, и model training. `OAI-SearchBot`, ChatGPT-User, Googlebot, YandexAdditional, Bingbot, PerplexityBot разрешены.
+8. `Organization`, `WebSite`, `Product`, `Offer`, `BreadcrumbList`, `Article` schema должны совпадать с видимым содержимым. Не добавлять reviews/ratings/availability/цену, отсутствующую на странице. LocalBusiness не использовать до сверки адреса 143Е/143Е/1 и режимов посещения.
+9. Контент, цены, спецификации, внешние карточки и социальные посты остаются черновиками до владельческого ревью. Рендер обозначать рендером. Не создавать AI answer baselines без реального разрешённого просмотра интерфейса.
+10. GH Pages `pages-test.yml` deploy-ит test branch при push; PR validation `geo-pr-check` не deploy-ит. Scheduled workflow не активируется вне default branch; `main` не менять для его включения.
+11. Before any future SpaceWeb transfer local Codex must create and validate backup only on user's portable disk. Cloud Codex does not have disk access. Never store backup on SpaceWeb.
+12. После каждого этапа обновлять `docs/geo/STATUS.md`, `TASKS.md`, `CHANGELOG.md`, `NEXT_ACTIONS.md`; после существенной работы обновить root `TASK_PROGRESS.md`.

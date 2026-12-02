@@ -8,6 +8,7 @@
     "build": "node scripts/verify-article-refresh-20261126.mjs && node scripts/catalog-implementation-20261127.test.mjs && node scripts/create-social-qr.mjs && next build && node scripts/create-article-url-aliases.mjs && node scripts/check-visual-release.mjs && node scripts/check-export-assets.mjs",
     "start": "next start",
     "check:static": "node scripts/check-static.mjs",
+    "check:geo-output": "node scripts/check-geo-output.mjs",
     "check:articles": "node scripts/verify-article-refresh-20261126.mjs",
     "check:catalog": "node scripts/catalog-implementation-20261127.test.mjs",
     "check:export-assets": "node scripts/check-export-assets.mjs",

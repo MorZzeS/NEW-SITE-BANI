@@ -14,6 +14,7 @@ import { themeScript } from '@/lib/theme'
 import { basePath, withBasePath } from '@/lib/site-path'
 import { releasePolicy } from '@/lib/release-policy'
 import { IdleContactPrompt } from '@/components/ui/IdleContactPrompt'
+import { organizationSchema, serializeJsonLd, websiteSchema } from '@/lib/structured-data'
 
 const isGitHubPagesProject = basePath === '/NEW-SITE-BANI'
 const homepagePath = isGitHubPagesProject ? `${basePath}/` : '/'
@@ -75,6 +76,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Anti-flash theme script — runs before paint */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script dangerouslySetInnerHTML={{ __html: heroPreloadScript }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(organizationSchema) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(websiteSchema) }} />
       </head>
       <body className="min-h-screen flex flex-col" data-release-profile={releasePolicy.profile}>
         <ThemeProvider>

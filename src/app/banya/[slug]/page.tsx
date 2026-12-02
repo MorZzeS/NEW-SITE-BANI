@@ -18,6 +18,7 @@ import { ProductGallery } from '@/components/catalog/ProductGallery'
 import type { Metadata } from 'next'
 import { withBasePath } from '@/lib/site-path'
 import { getModelSeoDescription } from '@/lib/model-seo'
+import { serializeJsonLd, saunaBreadcrumbSchema, saunaProductSchema } from '@/lib/structured-data'
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -66,18 +67,20 @@ export default async function SaunaPage({ params }: Props) {
   const interiorImages = sauna.slug === 'barn-premium' && barnInteriorExamples.length ? barnInteriorExamples : saunaInteriorExamples
 
   const related = publishedSaunas.filter((s) => s.series === sauna.series && s.id !== sauna.id).slice(0, 3)
+  const jsonLdSchemas = [saunaProductSchema(sauna), saunaBreadcrumbSchema(sauna)]
 
   return (
     <ModelConfigurationProvider key={sauna.id} model={sauna} optionsEnabled={sauna.slug !== 'barn-premium'}><ModelViewTracker modelId={sauna.id} /><div className="pt-24 pb-20">
+      {jsonLdSchemas.map((schema, index) => <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }} />)}
       <div className="site-container">
         {/* Breadcrumb */}
-        <div className="flex items-center gap-2 text-sm text-cream/50 mb-8">
+        <nav aria-label="Хлебные крошки" className="flex items-center gap-2 text-sm text-cream/50 mb-8">
           <a href={withBasePath('/')} className="hover:text-cream transition-colors">Главная</a>
           <span>/</span>
           <Link href="/katalog/bani" className="hover:text-cream transition-colors">Мобильные бани</Link>
           <span>/</span>
-          <span className="text-cream">{sauna.name}</span>
-        </div>
+          <span aria-current="page" className="text-cream">{sauna.name}</span>
+        </nav>
 
         <ModelOverview model={sauna} />
         <PresentedExecution model={sauna} />
