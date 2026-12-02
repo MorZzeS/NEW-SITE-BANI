@@ -2,6 +2,8 @@
 
 ## Текущий статус на 13.11.2026
 
+> Исторический снимок, не подтверждение текущего релиза. На 2026-12-01 доступные источники расходятся: этот раздел содержит `476c604`, прежние GEO-заметки — `deb3b2f`, монитор production от `2026-12-01T18:20:57Z` прочитал `07eb46c`. Поздний повторный запрос из облачной среды завершился `ECONNREFUSED`. Перед будущим SpaceWeb переносом владелец/локальный Codex должен повторно определить текущий production artifact и backend совместимость; актуальный разбор — `docs/geo/BASELINE.md`.
+
 - Актуальный сайт: https://banger.su/ на SpaceWeb.
 - Опубликованный код приложения: `476c604a96a69f6e344ea298bc0553788df08dd1` (`fix: apply targeted audit corrections`). Live `release.json` подтверждает этот SHA, профиль `online-leads`, `onlineLeads:true`, погода выключена. Гарантия 12 месяцев явно утверждена владельцем; общий источник `src/data/warranty.ts`. Sitemap 74 URL, /politika перенаправляется 301 на /privacy узкой вставкой .htaccess.
 - Рабочая локальная ветка: `work/spaceweb-refresh-20261112`; рабочий каталог: `D:\Максим\Memory\Projects\BANGER.SU\Work\2026-11-12\SpaceWeb-refresh`.

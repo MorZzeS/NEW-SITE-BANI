@@ -10,7 +10,7 @@ export function ModelPrices({ model }: { model: Sauna | Home }) {
           <h2 className="text-sm text-cream/70 mb-1">{model.id === 'bg-20' ? 'Стоимость базовой комплектации' : 'Стоимость базового исполнения'}</h2>
           {construction && <p className="text-xs font-semibold text-cream/75">{construction}</p>}
         </div>
-        <p className="text-2xl sm:text-3xl font-extrabold text-cream tabular-nums whitespace-nowrap">{formatPrice(model.priceFrom)}</p>
+        <p data-model-base-price={model.priceFrom} className="text-2xl sm:text-3xl font-extrabold text-cream tabular-nums whitespace-nowrap">{formatPrice(model.priceFrom)}</p>
       </div>
       {model.id === 'bg-18' && <div className="mt-3 rounded-xl border border-gold-400/30 bg-gold-400/10 p-3" data-photo-configuration-price="657400">
         <div className="flex flex-wrap items-center justify-between gap-2">

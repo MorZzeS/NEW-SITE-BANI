@@ -1,3 +1,16 @@
+## SEO/GEO continuation — 2026-12-01
+
+- Working copy: `/workspace/new-site-bani`, branch `codex/geo-ai-current`, based on `work/github-pages-test-20261030` at `07eb46c`. Stale `main` (`d24d05f`) and old PR #2 were not changed.
+- Added `docs/geo/` continuation set: strategy, source audit, 10 article drafts, 15 competitor rows, 126 search queries, 50 AI control queries, external-platform copy, analytics cabinet instructions, local Codex handoff, owner actions, tests and monitoring docs.
+- Added Organization/WebSite, Product/Offer for 14 published models, Product BreadcrumbList, crawler rules, static output validation, a PR check and read-only production monitor.
+- Prices, published model data, approved option data, 84 color renders, calculator, PDF, forms, backend and visual styling were not changed. `check-logistics-integration.mjs` assertions were refreshed to represent the 27 Nov approved exterior options and default finish.
+- PASS: `npm test`; `npx tsc --noEmit`; test and production-root builds; static and GEO output checks in both modes; article covers; all approved price/catalog/option/configuration checks; PDF layout QA; `git diff --check` pending final rerun.
+- Test output: 163 HTML / 69 sitemap URLs / 14 Product+Offer schemas / 124 of 124 referenced export assets present. Pages output has `noindex`; production-root output has none on sitemap pages. The local production structural build used `visual-contacts` without online forms/analytics and is not a deploy artifact.
+- Read-only production monitor `2026-12-01T18:20:57Z`: 69/69 pages and 40/40 sampled images HTTP 200; no canonical/noindex errors; 12 warnings (current site lacked new schema/crawler policies). Subsequent direct request from cloud got `ECONNREFUSED`.
+- Available release records disagree: old project memory `deb3b2f`, root `PROJECT_CONTEXT.md` `476c604`, latest monitor `07eb46c`. Independently verify production artifact SHA locally before any future transfer. No portable-drive backup was made.
+- Headless browser QA across model pages/mobile is in progress. Temporary browser output stays under `/tmp`; test form submits are not sent.
+- Next: finish browser QA; stop local processes and remove generated outputs/Next.js incidental edits; rerun clean diff and commercial-data guards; commit and push this isolated branch; create new draft PR targeting `work/github-pages-test-20261030`; leave `main`, old PR #2 and SpaceWeb untouched.
+
 ## Результат тестовой публикации — 27.11.2026
 
 - Тестовый GitHub Pages обновлён до `64005dcaa2f70ab8645f55ebfc72cccb1f977661`.
@@ -379,3 +392,13 @@ WebKit не доступен в установленной среде; Chromium 
 Восемь исправленных изображений утверждены владельцем по результатам независимой визуальной проверки ChatGPT. Точный список и решение в `D:/Максим/Memory/Projects/BANGER.SU/Work/2026-11-30/option-visual-audit-fixes-003306427/VISUAL_AUDIT_FIXES_2026-11-30.md`.
 
 Следующий шаг после получения материалов — принять фото трёх отделок и пяти точных моделей печей, уточнить `wc`, `external-light`, `guard`, `stove-fireproof-boards` и `furniture`. «Паровую пушку» оставить отключённой. Сохранить текущие локальные изменения, цены, комплектации и расчёт. Полный аудит пока не повторять. SpaceWeb и production не трогать.
+## GEO continuation — 2026-12-02
+
+- Browser QA завершён на актуальной ветке: все 14 карточек загружались с HTTP 200 и соответствующей структурированной разметкой; 84/84 фасадных цвета проверены с ожиданием загрузки целевого изображения; 42 responsive сочетания (1440/768/390 px) без горизонтального переполнения; выбор и сброс опции калькулятора проверены на всех 13 карточках, где он включён. `barn-premium` намеренно без калькулятора. Runtime/console ошибок — 0.
+- Старый calculator visual QA скрипт измеряет устаревшие 31 модель/19 строк опций и прежний mobile order; его срабатывания не использованы как итоговое доказательство. Полный ручной просмотр скриншотов не выполнен.
+- Остановлен локальный Next dev; восстановлены `next-env.d.ts` и `tsconfig.json`. Generated `output/pdf/`, `tmp/`, `tsconfig.tsbuildinfo` оставлены вне stage.
+- Commit sequence: `0eb83f5` GEO implementation, `5407c2f` browser QA/PR docs, `8884f69` export build ordering, `c32cccf` Poppler install and CI fixes. Branch: `codex/geo-ai-current`.
+- Draft PR #3: https://github.com/MorZzeS/NEW-SITE-BANI/pull/3; base `work/github-pages-test-20261030`; old PR #2 and `main` untouched.
+- GitHub Actions run `46832519897` passed on SHA `c32cccf988ff14a77af164a13e72b6ce1d69a060`: build, npm tests, TypeScript, catalog/price/model checks, PDF QA, static and GEO output checks, release and export-assets checks.
+- `output/pdf/`, `tmp/`, `tsconfig.tsbuildinfo` remained unstaged. No production publish, merge, external post or paid action.
+- Next: owner review of draft PR; locally verify live production SHA and prepare portable-drive backup only before a separately approved SpaceWeb transfer.

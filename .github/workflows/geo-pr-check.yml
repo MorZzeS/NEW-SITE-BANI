@@ -1,0 +1,56 @@
+name: Verify BANGER.SU test and GEO changes
+
+on:
+  pull_request:
+    branches:
+      - work/github-pages-test-20261030
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: geo-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  verify-test-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BANGER_GITHUB_PAGES: 'true'
+      NEXT_PUBLIC_LEADS_ENDPOINT: ''
+      NEXT_PUBLIC_LEADS_CONTRACT: '3'
+      NEXT_PUBLIC_ANALYTICS_ENABLED: 'false'
+      NEXT_PUBLIC_YANDEX_METRIKA_ID: ''
+      NEXT_PUBLIC_MODEL_VIEWS_ENABLED: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: git diff --check origin/work/github-pages-test-20261030...HEAD
+      - run: npm test
+      - run: npx tsc --noEmit
+      # Some of the source-of-truth checks read exported dist-pages HTML, so
+      # generate a fresh test export before running them on a clean runner.
+      - run: npm run build
+      - run: node scripts/verify-editorial-import.mjs
+      - run: node scripts/verify-price-update.mjs
+      - run: node scripts/verify-production-catalog-unchanged.mjs
+      - run: node scripts/check-approved-option-calculations.mjs
+      - run: node scripts/verify-base-specification.mjs
+      - run: python3 scripts/verify-article-covers.py
+      - run: node scripts/check-model-option-calculator.mjs
+      - run: node scripts/check-logistics-integration.mjs
+      - name: Install Poppler tools required by PDF QA
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: npm run test:pdf-layout
+      - run: npm run check:static
+      - run: node scripts/check-geo-output.mjs test
+      - run: node scripts/check-visual-release.mjs
+      - run: node scripts/check-export-assets.mjs

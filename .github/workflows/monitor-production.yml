@@ -1,0 +1,36 @@
+name: Monitor BANGER.SU production SEO and GEO readiness
+
+on:
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: banger-production-monitor
+  cancel-in-progress: true
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check public production pages at a low request rate
+        env:
+          BANGER_MONITOR_DELAY_MS: '1000'
+          BANGER_MONITOR_REPORT_PATH: ./geo-monitor-report.json
+        run: node scripts/monitor-production.mjs
+      - name: Save structured monitor report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: banger-production-monitor-${{ github.run_id }}
+          path: ./geo-monitor-report.json
+          if-no-files-found: warn
+          retention-days: 90
