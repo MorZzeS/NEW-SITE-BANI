@@ -2,7 +2,9 @@ import { leadDocumentBundle } from './lead-consent'
 import { isOnlineLeadReleaseReady } from './lead-release-gate'
 
 /** A URL by itself is not approval to render a form that collects personal data. */
-const isGitHubPagesProject = process.env.BANGER_GITHUB_PAGES === 'true'
+// The same policy is evaluated during static rendering and in the browser bundle.
+// Use the public base path so both renders make the same decision during hydration.
+const isGitHubPagesProject = process.env.NEXT_PUBLIC_BASE_PATH === '/NEW-SITE-BANI'
 const leadsEndpointConfigured = !isGitHubPagesProject && isOnlineLeadReleaseReady(
   process.env.NEXT_PUBLIC_LEADS_ENDPOINT,
   process.env.NEXT_PUBLIC_LEADS_CONTRACT,
@@ -13,6 +15,9 @@ const analyticsConfigured = !isGitHubPagesProject
   && process.env.NEXT_PUBLIC_YANDEX_METRIKA_ID?.trim() === '111684946'
 const modelViewsConfigured = !isGitHubPagesProject
   && process.env.NEXT_PUBLIC_MODEL_VIEWS_ENABLED === 'true'
+const visitorStatsDemo = isGitHubPagesProject
+const visitorStatsConfigured = !isGitHubPagesProject
+  && process.env.NEXT_PUBLIC_SITE_VISITOR_STATS_ENABLED === 'true'
 
 export const releasePolicy = Object.freeze({
   profile: leadsEndpointConfigured ? 'online-leads' : 'visual-contacts',
@@ -20,6 +25,9 @@ export const releasePolicy = Object.freeze({
   analytics: analyticsConfigured,
   /** Server-persisted counters stay off until the SpaceWeb endpoint and DB migration are approved. */
   modelViews: modelViewsConfigured,
+  /** GitHub Pages may show clearly marked demo values; production only reads the private same-origin endpoint. */
+  visitorStatsDemo,
+  visitorStats: visitorStatsConfigured,
   /** Owner-approved supplied color renders are available on supported model cards. */
   /** Webvisor is available only after an additional visitor choice at runtime. */
   webvisor: analyticsConfigured,

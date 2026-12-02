@@ -87,9 +87,10 @@ function isApprovedModelViewPost(file, call) {
   if (!normalizedPath.endsWith('/src/lib/model-view-counter.ts') && normalizedPath !== 'src/lib/model-view-counter.ts') return false
   const [target, options] = call.arguments
   if (!target || !(ts.isStringLiteral(target) || ts.isNoSubstitutionTemplateLiteral(target)) || target.text !== '/model-views.php') return false
-  if (!options || !hasOnlyObjectProperties(options, ['method', 'credentials', 'cache', 'referrerPolicy', 'headers', 'body'])) return false
+  if (!options || !hasOnlyObjectProperties(options, ['method', 'mode', 'credentials', 'cache', 'referrerPolicy', 'headers', 'body'])) return false
   if (propertyString(options, 'method')?.toUpperCase() !== 'POST'
-      || propertyString(options, 'credentials') !== 'same-origin'
+      || propertyString(options, 'mode') !== 'same-origin'
+      || propertyString(options, 'credentials') !== 'omit'
       || propertyString(options, 'cache') !== 'no-store'
       || propertyString(options, 'referrerPolicy') !== 'no-referrer') return false
   const headers = objectProperty(options, 'headers')
@@ -183,9 +184,8 @@ function isSafeCompiledGetTarget(file, call, source) {
 }
 
 /**
- * Keep the browser's only POST transport on the reviewed lead client. Other
- * application fetches must remain GETs (or omit method, whose default is GET).
- * This prevents a second form handler from bypassing the gated endpoint.
+ * Keep lead and aggregate-model-count POSTs on their narrowly reviewed clients.
+ * All other application fetches remain GET-only, preventing extra form paths.
  */
 export function sourceLeadTransportAllowed(files) {
   let approvedLeadPostCount = 0

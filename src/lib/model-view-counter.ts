@@ -33,7 +33,8 @@ export function loadModelViewCounts(): Promise<void> {
   if (loadPromise) return loadPromise
   loadPromise = fetch('/model-views.php', {
     method: 'GET',
-    credentials: 'same-origin',
+    mode: 'same-origin',
+    credentials: 'omit',
     cache: 'no-store',
     referrerPolicy: 'no-referrer',
     headers: { Accept: 'application/json' },
@@ -58,7 +59,8 @@ export function startModelViewTracking(modelId: string): void {
   if (window.navigator.webdriver || /(?:bot|crawler|spider|headlesschrome|phantomjs|lighthouse|pagespeed|playwright|puppeteer|selenium)/i.test(window.navigator.userAgent)) return
   void fetch('/model-views.php', {
     method: 'POST',
-    credentials: 'same-origin',
+    mode: 'same-origin',
+    credentials: 'omit',
     cache: 'no-store',
     referrerPolicy: 'no-referrer',
     headers: { 'Content-Type': 'application/json; charset=utf-8', Accept: 'application/json' },

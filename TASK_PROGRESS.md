@@ -379,3 +379,56 @@ WebKit не доступен в установленной среде; Chromium 
 Восемь исправленных изображений утверждены владельцем по результатам независимой визуальной проверки ChatGPT. Точный список и решение в `D:/Максим/Memory/Projects/BANGER.SU/Work/2026-11-30/option-visual-audit-fixes-003306427/VISUAL_AUDIT_FIXES_2026-11-30.md`.
 
 Следующий шаг после получения материалов — принять фото трёх отделок и пяти точных моделей печей, уточнить `wc`, `external-light`, `guard`, `stove-fireproof-boards` и `furniture`. «Паровую пушку» оставить отключённой. Сохранить текущие локальные изменения, цены, комплектации и расчёт. Полный аудит пока не повторять. SpaceWeb и production не трогать.
+
+## 02.12.2026 — P0: онлайн-заявки блокируются до PHP
+
+Диагностика: live `GET /leads.php` отвечает стандартным Apache 403, хотя обработчик на GET должен вернуть 405, а видимый `.htaccess` содержит исключение для этого endpoint. Значит запрос блокируется до PHP. Точное эффективное правило (унаследованный Apache config или WAF/ModSecurity) пока неизвестно: Apache error logs не настроены/недоступны из панели. Статический релиз 07eb46c не менял форму/PHP; client contract 3, endpoint и production profile `online-leads` корректны.
+
+Read-only DB: 9 заявок; последняя `2026-11-25 10:46:12.789022`; после `2026-12-01` — 0. Outbox: sent=1 (12.11.2026), pending/processing/retry/dead/unknown=0. Точные дата и причина начала сбоя из этих данных не выводятся. Отправки не выполнялись; токен/получатель MAX не проверялись; Cron настроен каждую минуту, но исполнение не подтверждено.
+
+Проверенная копия webroot от 30.11 находится в `Backups/SpaceWeb/2026-11-30-before-07eb46c/`; она не включает MySQL и не подходит как свежий rollback перед изменением. Production не изменён. Перед исправлением обязательны свежий проверенный webroot + MySQL backup на D. Отчёт и готовый запрос SpaceWeb: `Work/2026-12-02/Online-leads-P0/ONLINE_LEADS_P0_2026-12-02.md`, `SPACESUPPORT_REQUEST.md`.
+
+Следующий шаг: получить от SpaceWeb конкретное правило/ID из Apache/WAF error log и минимальную узкую правку для `/leads.php`; затем сделать свежие backups на D и исправить только доказанную блокировку. После восстановления согласовать с владельцем синтетические контакты и пройти один end-to-end тест вплоть до подтверждения сообщения в MAX и `lead_success` при согласии.
+
+Дополнение: в `OnlineLeadForm.tsx` `lead_success` вызывается только после подтверждённого ответа `sendLead()`. `trackGoal` требует production host, включённый analytics profile/ID 111684946 и согласие. Фактическая передача цели сейчас не подтверждена без успешной заявки.
+
+## 02.12.2026 — продолжение P0: POST и Cron проверены
+
+- Overlay 07eb46c не содержит PHP, .htaccess, private settings или Cron; production handler/config файлы из него не могли быть перезаписаны.
+- Live leads.php (две загрузки из File Manager) и .htaccess побайтно совпадают с pre-release D backup; права/владелец live файлов соответствуют 0644 и 0755 для webroot. Необъяснённая несовместимость: digest, показанный в свойствах File Manager для leads.php, не совпадает с digest скачанного файла/backup.
+- POST с Origin: null доходит до PHP 8.4.28 и получает JSON 403 на проверке origin. Это не доказывает блокировку всех POST. Same-origin POST и реальная приёмка не тестировались. Не отправлялся дополнительный пустой same-origin body: он может записать rate bucket.
+- SpaceWeb Cron outbox включён и настроен каждую минуту; retention также присутствует каждую минуту. История выполнения недоступна в панели.
+- В БД: 9 строк; последняя 25.11.2026 10:46:12.789022; после 01.12.2026 — 0. Outbox: sent=1, остальные текущие статусы 0. Начало сбоя именно в день релиза не доказано.
+- Production, PHP, .htaccess, Cron, MySQL и MAX не изменялись. Текущий webroot+DB backup не создавался, так как правок не выполнялось; до любой production-правки он обязателен на D.
+- Следующий шаг: владелец подтверждает данные для одной явно синтетической заявки (имя/телефон и пометка TEST) либо задаёт безопасные тестовые значения. Затем проверить same-origin POST → MySQL → outbox/Cron → MAX вручную. При доказанном серверном отказе запросить у SpaceWeb конкретный Apache/WAF event и исправить узко после свежей резервной копии на D.
+
+## 02.12.2026 — P0 заявки: SpaceWeb support ticket
+- Через панель создан запрос SpaceWeb №2026120210042068, статус «В работе»; время 12:06 МСК. Вопрос передан специалистам без запроса на изменение конфигурации.
+- Панель предупредила о сроке обработки до 2 дней; точный ответ Apache/WAF пока не дан.
+- Текущий вывод: GET /leads.php возвращает Apache 403; пустой POST с Origin:null исполняется PHP и получает origin 403. Это не доказывает блокировку валидного same-origin POST. Не отправлять пустую same-origin пробу, так как обработчик может записать rate bucket.
+- Production, PHP, .htaccess, БД, Cron и MAX не менялись. Свежий полный backup не делался.
+- Следующее действие: получить у владельца конкретные синтетические имя/телефон для одной заявки. Передача направлена в banger.su и затем в MySQL/outbox/MAX. После ответа поддержки и до любого production fix сделать свежий проверенный backup webroot+MySQL на D.
+
+## 02.12.2026 — MAX API compatibility
+- Проверен полный поиск по репозиторию: bot_added/bot_removed/update_type отсутствуют; обработчика updates/user для этих событий нет. Изменение MAX с 10.12.2026 не требует правки.
+- Исходящий адаптер сверён с официальными документами: platform-api2.max.ru, Authorization header, JSON, HTTP 200 + message.body.mid; TLS checks остаются включены.
+- Подробная Obsidian-заметка/источники: D:\Максим\Memory\Projects\BANGER.SU\Work\2026-12-02\MAX_API_COMPATIBILITY_2026-12-02.md. PHP-тесты и production TLS не запускались; основной P0 и SpaceWeb ticket #2026120210042068 остаются открыты.
+
+## 02.12.2026 — Gallery test publish + visitor-counter requirements
+- Test Pages live at https://morzzes.github.io/NEW-SITE-BANI/ with SHA 4871d60ef2d4680c9ea5ca55208580d2a278b34c; Actions run 46886357219 success. Live release.json matches; lead, analytics and model counter features remain disabled on static Pages.
+- Gallery QA: 14 model pages serialized; 13 have 6 ordered colors + plan, BG-28 has one pre-existing extra image + plan. All 84 color renders retained. TypeScript/test/build and CI passed; see D:\Максим\Memory\Projects\BANGER.SU\Work\2026-12-02\Model-gallery-test\MODEL_GALLERY_AND_COUNTERS_2026-12-02.md.
+- Owner clarified global visitors display: footer bottom only, 10–11px muted eye + Сегодня: N · Всего: N, no panel. Per-model counts appear in catalog cards and beside article.
+- Metrica Reports API can report ym:s:users, filter recognized robots with ym:s:isRobot=='No', and requires OAuth metrika:read. No real counter data queried. Static GitHub Pages cannot store the OAuth credential or call the same-origin PHP endpoint. No fake counts added.
+- Existing model endpoint supports 14 IDs; client skips common crawlers/webdriver only best-effort; direct forged POST remains a server anti-abuse gap. Backend/SpaceWeb/forms untouched.
+- Next: approve/configure a secure read-only statistics source and define the cumulative period. Keep counters hidden until real data is available; no production enablement yet.
+
+## 02.12.2026 — завершение адресной проверки галереи и счётчиков
+
+- Исправлена hydration-логика тестового профиля через `NEXT_PUBLIC_BASE_PATH`; все counter fetch используют `credentials: omit`, `mode: same-origin`, `no-store`, `no-referrer`. Независимый review подтвердил исправления и строгий lead-artifact gate (45 cases; counter gate 48 checks).
+- Локальная QA: 14 моделей в Chromium; 13×7 кадров, Barn Premium 8 кадров из-за сохранённого дополнительного фото (план последний), стабильные размеры, первое изображение Orange, DAY/NIGHT, 390 px без горизонтального overflow, без JS errors/warnings. WebKit в среде не доступен.
+- `npm test`, TypeScript, GitHub Pages build, `check:static`, `check:export-assets` прошли. Build содержит 163 HTML, 7 CSS и 138 referenced assets; ошибок отсутствующих файлов нет. `tsconfig.tsbuildinfo` удалён.
+- Владелец сообщил, что форма снова видна. Реальная заявка не отправлялась; видимость формы не подтверждает сохранение в MySQL или доставку в MAX. SpaceWeb ticket #2026120210042068 и P0 проверки остаются открыты.
+- Непреодолённое ограничение model counter: прямой поддельный POST не исключён без upstream rate-limit; UA читается только transiently для bot filtering. Site Metrika endpoint и PHP/MySQL не запускались в SpaceWeb.
+- Нет production/SpaceWeb publish, commit или push. GH Pages остаётся на SHA 4871d60; рабочие локальные изменения сохранены.
+- Отчёт и снимки: `D:\Максим\Memory\Projects\BANGER.SU\Work\2026-12-02\Model-gallery-test\MODEL_GALLERY_AND_COUNTERS_2026-12-02.md`.
+- Следующий шаг: получить подтверждённую однократную synthetic lead с доставкой до MAX после ответа SpaceWeb; только затем разрешать релиз на SpaceWeb. Перед включением model counters требуется принять антинакрутку/серверный rate-limit подход.

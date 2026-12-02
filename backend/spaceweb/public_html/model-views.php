@@ -17,7 +17,7 @@ function modelViewsReply(int $status, array $value): never {
     exit;
 }
 
-function modelViewsRequestId(): ?string {
+function modelViewsModelId(): string {
     $contentType = $_SERVER['CONTENT_TYPE'] ?? '';
     if (!is_string($contentType) || !preg_match('/^application\/json(?:\s*;\s*charset=utf-8)?$/iD', $contentType)) {
         modelViewsReply(415, ['ok' => false]);
@@ -29,7 +29,8 @@ function modelViewsRequestId(): ?string {
     $body = file_get_contents('php://input', false, null, 0, MODEL_VIEW_MAX_BODY_BYTES + 1);
     if ($body === false || strlen($body) > MODEL_VIEW_MAX_BODY_BYTES) modelViewsReply(413, ['ok' => false]);
     try { $payload = json_decode($body, true, 4, JSON_THROW_ON_ERROR); } catch (Throwable) { modelViewsReply(400, ['ok' => false]); }
-    if (!is_array($payload) || array_keys($payload) !== ['modelId'] || !is_string($payload['modelId'])
+    if (!is_array($payload)) modelViewsReply(400, ['ok' => false]);
+    if (array_keys($payload) !== ['modelId'] || !is_string($payload['modelId'])
         || !preg_match('/^bg-[0-9]{2}$/D', $payload['modelId'])
         || !in_array($payload['modelId'], MODEL_VIEW_ALLOWED_IDS, true)) {
         modelViewsReply(400, ['ok' => false]);
@@ -50,13 +51,21 @@ if ($method === 'GET') {
     $bodyLength = $_SERVER['CONTENT_LENGTH'] ?? '';
     if ($bodyLength !== '' && (!ctype_digit((string)$bodyLength) || (int)$bodyLength > 0)) modelViewsReply(400, ['ok' => false]);
 } else {
-    $modelId = modelViewsRequestId();
+    $modelId = modelViewsModelId();
 }
 
 if (!in_array($_SERVER['HTTPS'] ?? '', ['on', '1'], true)) modelViewsReply(403, ['ok' => false]);
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 $fetchSite = $_SERVER['HTTP_SEC_FETCH_SITE'] ?? '';
 if ($fetchSite !== 'same-origin') modelViewsReply(403, ['ok' => false]);
+if (($_SERVER['HTTP_SEC_FETCH_MODE'] ?? '') !== 'same-origin' || ($_SERVER['HTTP_SEC_FETCH_DEST'] ?? '') !== 'empty') {
+    modelViewsReply(403, ['ok' => false]);
+}
+$userAgent = $_SERVER['HTTP_USER_AGENT'] ?? '';
+if (!is_string($userAgent) || strlen($userAgent) > 512
+    || preg_match('/(?:bot|crawler|spider|headlesschrome|phantomjs|lighthouse|pagespeed|playwright|puppeteer|selenium)/i', $userAgent)) {
+    modelViewsReply(403, ['ok' => false]);
+}
 
 $configPath = dirname(__DIR__) . '/private/config.php';
 $docroot = realpath($_SERVER['DOCUMENT_ROOT'] ?? '');
@@ -104,7 +113,10 @@ try {
         modelViewsReply(200, ['ok' => true, 'counts' => $counts]);
     }
 
-    // MySQL serializes concurrent updates to this row; every accepted page opening adds exactly one.
+    // Persist only the aggregate. The client sends one request per card opening and does not retry POSTs;
+    // no visitor/request identifiers or per-view history are stored.
+    $db->beginTransaction();
+    // MySQL applies this increment atomically; concurrent openings are not lost.
     $increment = $db->prepare('UPDATE model_view_counts SET views = views + 1 WHERE model_id = ?');
     $increment->execute([$modelId]);
     if ($increment->rowCount() !== 1) modelViewsReply(404, ['ok' => false]);
@@ -112,7 +124,9 @@ try {
     $count->execute([$modelId]);
     $views = $count->fetchColumn();
     if ((!is_string($views) && !is_int($views)) || !preg_match('/^\d+$/D', (string)$views)) throw new RuntimeException('count_read_failed');
+    $db->commit();
     modelViewsReply(200, ['ok' => true, 'modelId' => $modelId, 'views' => (int)$views]);
 } catch (Throwable) {
+    if (isset($db) && $db instanceof PDO && $db->inTransaction()) $db->rollBack();
     modelViewsReply(503, ['ok' => false]);
 }

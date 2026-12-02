@@ -1,6 +1,7 @@
 import { publishedHomes } from '@/data'
 import { PhoneLinks } from '@/components/ui/PhoneLinks'
 import { SiteSettingsButton } from '@/components/privacy/SiteSettingsButton'
+import { SiteVisitorStats } from '@/components/analytics/SiteVisitorStats'
 import Link from 'next/link'
 import { Phone, Mail, MapPin, Clock, MessageCircle } from 'lucide-react'
 import type { SiteSettings } from '@/types'
@@ -135,6 +136,9 @@ export function Footer({ settings }: Props) {
               <Link href="/soglasie-pd" className="hover:text-cream/70 transition-colors">Согласие ПДн</Link>
             </div>
           </div>
+        </div>
+        <div className="site-container pb-3 pt-1">
+          <SiteVisitorStats />
         </div>
       </div>
     </footer>
