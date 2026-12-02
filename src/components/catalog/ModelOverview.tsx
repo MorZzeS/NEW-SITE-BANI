@@ -3,6 +3,7 @@ import Image from 'next/image'
 import { ArrowDown, ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react'
 import type { Sauna, Home } from '@/types'
 import { ProductGallery } from './ProductGallery'
+import { ModelViewCount } from './ModelViewCount'
 import { ModelPrices } from './ModelPrices'
 import { siteSettings, publishedSaunas, publishedHomes } from '@/data'
 import { catalogCardImage } from '@/lib/catalog-image'
@@ -44,10 +45,13 @@ export function ModelOverview({ model }: { model: Sauna | Home }) {
       {model.id === 'bg-18' && <p className="mt-3 text-sm leading-relaxed text-cream/75" data-photo-options-note="bg-18">Визуализация показывает внешний вид модели с декоративными шпросами; проливной пол на изображении не показан. Ни проливной пол, ни два шпроса не входят в базовую комплектацию — их можно выбрать отдельно.</p>}
       </div>
       <div className="model-overview-details glass rounded-2xl p-4 sm:p-5 min-w-0">
-        <p className="text-xs font-semibold tracking-[0.12em] text-gold-400 mb-1">{model.article}</p>
+        <div className="mb-1 flex min-h-4 items-center gap-2">
+          <p className="text-xs font-semibold tracking-[0.12em] text-gold-400">{model.article}</p>
+          {isSauna && <ModelViewCount modelId={model.id} inline />}
+        </div>
         <h1 className="text-3xl sm:text-4xl font-bold text-cream mb-2">{model.name}</h1>
         <p className="text-sm text-cream/70 leading-relaxed mb-3">{model.subtitle}</p>
-        <p className={styles.changeNote}>{isSauna ? 'Выберите цвет фасада ниже. Комплектацию и планировку можно обсудить с менеджером.' : 'Комплектацию и планировку можно обсудить с менеджером.'}</p>
+        <p className={styles.changeNote}>{isSauna ? 'Переключайте цвета фасада и планировку в галерее. Комплектацию можно обсудить с менеджером.' : 'Комплектацию и планировку можно обсудить с менеджером.'}</p>
         <dl className="model-parameters model-overview-parameters mb-3">
           <div><dt>Размер</dt><dd>{model.size}</dd></div>
           <div><dt>Площадь застройки</dt><dd>{model.area} м²</dd></div>

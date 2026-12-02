@@ -51,9 +51,22 @@ function GalleryImage({ item, priority = false, full = false, contain = false, o
 
 export function ProductGallery({ items: sourceItems, title, compact = false, modelId }: Props) {
   const items = useMemo(() => sourceItems.filter((item, i) => sourceItems.findIndex((other) => other.src === item.src) === i), [sourceItems])
-  const colorVariants = useMemo(() => modelId ? approvedColorVariantsFor(modelId) : [], [modelId])
-  const [selectedColorCode, setSelectedColorCode] = useState<string | null>(null)
-  const selectedColor = colorVariants.find(variant => variant.colorCode === selectedColorCode)
+  const colorVariants = useMemo(() => modelId ? [...approvedColorVariantsFor(modelId)].sort((a, b) => a.colorCode.localeCompare(b.colorCode)) : [], [modelId])
+  const modelColorGallery = Boolean(modelId && colorVariants.length)
+  const slides = useMemo<GalleryItem[]>(() => {
+    if (!modelColorGallery) return items
+
+    const colors: GalleryItem[] = colorVariants.map(variant => ({
+      src: variant.src,
+      type: 'MAIN',
+      alt: `${variant.modelName} — цвет фасада: ${variant.colorName}`,
+      label: `Цвет: ${variant.colorName}`,
+      aspectRatio: variant.width / variant.height,
+    }))
+    const additionalPhotos = items.filter(item => item.type === 'MODEL_PHOTO')
+    const plan = items.find(item => item.type === 'PLAN')
+    return [...colors, ...additionalPhotos, ...(plan ? [plan] : [])]
+  }, [colorVariants, items, modelColorGallery])
   const [current, setCurrent] = useState(0)
   const [imageRatios, setImageRatios] = useState<Record<string, number>>({})
   const [autoplayEnabled, setAutoplayEnabled] = useState(true)
@@ -72,21 +85,14 @@ export function ProductGallery({ items: sourceItems, title, compact = false, mod
   const dialogRef = useRef<HTMLDivElement>(null)
   const [lightbox, setLightbox] = useState(false)
 
-  const single = selectedColor ? colorVariants.length <= 1 : items.length <= 1
+  const single = slides.length <= 1
 
   const go = useCallback((dir: number) => {
-    if (selectedColor && colorVariants.length > 1) {
-      setSelectedColorCode(code => {
-        const index = colorVariants.findIndex(variant => variant.colorCode === code)
-        return colorVariants[(index + dir + colorVariants.length) % colorVariants.length]?.colorCode ?? null
-      })
-      return
-    }
     setCurrent((c) => {
-      const next = items.length ? (c + dir + items.length) % items.length : 0
+      const next = slides.length ? (c + dir + slides.length) % slides.length : 0
       return next
     })
-  }, [colorVariants, items.length, selectedColor])
+  }, [slides.length])
 
   const goByUser = useCallback((dir: number) => {
     setAutoplayEnabled(false)
@@ -136,13 +142,11 @@ export function ProductGallery({ items: sourceItems, title, compact = false, mod
     }
   }, [goByUser, lightbox])
 
-  const currentItem = items.length ? items[current % items.length] : undefined
-  const displayItem: GalleryItem | undefined = selectedColor && currentItem
-    ? { src: selectedColor.src, type: 'MAIN', alt: `${currentItem.alt}, цвет ${selectedColor.colorName}`, label: `Цвет: ${selectedColor.colorName}`, aspectRatio: selectedColor.width / selectedColor.height }
-    : currentItem
+  const currentItem = slides.length ? slides[current % slides.length] : undefined
+  const displayItem: GalleryItem | undefined = currentItem
   const observedAspectRatio = displayItem ? imageRatios[displayItem.src] ?? displayItem.aspectRatio ?? (displayItem.type === 'PLAN' ? 4 / 3 : 3 / 2) : 3 / 2
   const portraitInterior = displayItem?.type === 'INTERIOR_EXAMPLE' && observedAspectRatio < 1
-  const currentAspectRatio = displayItem?.type === 'INTERIOR_EXAMPLE' ? undefined : observedAspectRatio
+  const currentAspectRatio = modelColorGallery ? 16 / 9 : displayItem?.type === 'INTERIOR_EXAMPLE' ? undefined : observedAspectRatio
   const rememberAspectRatio = useCallback((ratio: number) => {
     if (!Number.isFinite(ratio) || ratio <= 0) return
     if (!displayItem) return
@@ -162,7 +166,7 @@ export function ProductGallery({ items: sourceItems, title, compact = false, mod
   }
 
   return (
-    <div role="region" aria-label={compact ? "Фото модели" : title || "Галерея"} className={`${compact ? '' : 'mb-16'} ${interiorCarousel ? 'interior-gallery' : ''}`} data-gallery-autoplay={interiorCarousel ? (autoplayEnabled && !prefersReducedMotion ? 'enabled' : 'paused') : undefined} onPointerEnter={() => setHovered(true)} onPointerLeave={() => setHovered(false)} onFocusCapture={() => setFocused(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false) }}>
+    <div role="region" aria-label={compact ? "Фото модели" : title || "Галерея"} className={`${compact ? '' : 'mb-16'} ${interiorCarousel ? 'interior-gallery' : ''}`} data-gallery-autoplay={interiorCarousel ? (autoplayEnabled && !prefersReducedMotion ? 'enabled' : 'paused') : undefined} data-model-color-gallery={modelColorGallery ? 'true' : undefined} onPointerEnter={() => setHovered(true)} onPointerLeave={() => setHovered(false)} onFocusCapture={() => setFocused(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false) }}>
       {compact && <h2 className="sr-only">Галерея модели</h2>}
       {!compact && <h2 className="text-2xl font-bold text-cream mb-6">{title || 'Галерея'}</h2>}
 
@@ -171,7 +175,7 @@ export function ProductGallery({ items: sourceItems, title, compact = false, mod
         {!single && (
           <button
             onClick={() => goByUser(-1)}
-            aria-label={selectedColor ? 'Предыдущий цвет' : 'Назад'}
+            aria-label="Предыдущее изображение"
             className="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-black/80 transition-colors"
           >
           <ChevronLeft className="w-5 h-5" />
@@ -180,7 +184,7 @@ export function ProductGallery({ items: sourceItems, title, compact = false, mod
         {!single && (
           <button
             onClick={() => goByUser(1)}
-            aria-label={selectedColor ? 'Следующий цвет' : 'Вперёд'}
+            aria-label="Следующее изображение"
             className="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-black/80 transition-colors"
           >
             <ChevronRight className="w-5 h-5" />
@@ -196,33 +200,24 @@ export function ProductGallery({ items: sourceItems, title, compact = false, mod
           onClick={() => { if (!swipedRef.current) { setAutoplayEnabled(false); setLightbox(true) }; swipedRef.current = false }}
           {...touchHandlers}
         >
-          <GalleryImage key={displayItem.src} item={displayItem} priority={current === 0 && !interiorCarousel} contain={portraitInterior} onAspectRatio={rememberAspectRatio} />
+          <GalleryImage key={displayItem.src} item={displayItem} priority={current === 0 && !interiorCarousel} contain={modelColorGallery || portraitInterior} onAspectRatio={rememberAspectRatio} />
           {displayItem.label && (
             <div className="absolute bottom-3 left-3 bg-black/70 backdrop-blur px-3 py-1 rounded-xl text-xs text-white/90 border border-white/10">
               {displayItem.label}
             </div>
           )}
           <div className="absolute top-3 right-3 bg-black/70 backdrop-blur px-2.5 py-1 rounded-lg text-xs text-white/80 border border-white/10">
-            {selectedColor ? `${colorVariants.findIndex(variant => variant.colorCode === selectedColor.colorCode) + 1} / ${colorVariants.length}` : `${current + 1} / ${items.length}`}
+            {current + 1} / {slides.length}
           </div>
         </button>
       </div>
 
-      {colorVariants.length > 0 && <section className="mt-4 min-w-0 rounded-xl border border-cream/10 bg-graphite-950/35 p-3" aria-label="Цветовые варианты модели">
-        <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-          <h3 className="text-sm font-semibold text-cream">Цвет на выбор</h3>
-          <span className="text-xs text-cream/65" aria-live="polite">{selectedColor?.colorName ?? 'Выберите вариант'}</span>
-        </div>
-        <div role="group" aria-label="Выбрать цвет фасада" className="flex min-w-0 gap-2 overflow-x-auto pb-1">
-          <button type="button" aria-pressed={!selectedColor} aria-label="Показать фото модели" onClick={() => setSelectedColorCode(null)} className={`flex min-h-[68px] shrink-0 flex-col items-center justify-center rounded-lg border px-3 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-gold-400 focus-visible:outline-offset-2 ${!selectedColor ? 'border-gold-400 bg-gold-400/10 text-gold-300' : 'border-cream/15 text-cream/75 hover:border-cream/40'}`}>
-            Фото модели
-          </button>
-          {colorVariants.map(variant => <button key={variant.colorCode} type="button" aria-label={`Выбрать цвет фасада: ${variant.colorName}`} aria-pressed={selectedColorCode === variant.colorCode} title={variant.colorName} onClick={() => setSelectedColorCode(variant.colorCode)} className={`flex min-h-[68px] w-[88px] shrink-0 flex-col items-center justify-center gap-1 rounded-lg border p-1 transition-colors focus-visible:outline-2 focus-visible:outline-gold-400 focus-visible:outline-offset-2 ${selectedColorCode === variant.colorCode ? 'border-gold-400 bg-gold-400/10' : 'border-cream/15 hover:border-cream/40'}`}>
-            <Image src={withBasePath(variant.src)} alt="" width={72} height={40} sizes="72px" className="h-10 w-[72px] rounded object-contain" />
-            <span className="text-[10px] leading-tight text-cream/80">{variant.colorName}</span>
-          </button>)}
-        </div>
-      </section>}
+      {modelColorGallery && slides.length > 1 && <div role="group" aria-label="Переключить цвет или планировку" className="product-gallery-slide-nav">
+        {slides.map((slide, index) => <button key={`${slide.src}-${index}`} type="button" aria-label={`Показать слайд ${index + 1}: ${slide.label ?? slide.alt}`} aria-current={current === index ? 'true' : undefined} title={slide.label ?? slide.alt} onClick={() => { setAutoplayEnabled(false); setCurrent(index) }}>
+          {slide.type === 'PLAN' ? <span>План</span> : <span aria-hidden="true">{index + 1}</span>}
+        </button>)}
+        <span className="sr-only" aria-live="polite" aria-atomic="true">{displayItem.label ?? displayItem.alt}, {current + 1} из {slides.length}</span>
+      </div>}
 
       {interiorCarousel && items.length > 1 && <div className="product-gallery-autoplay-row">
         <span aria-live="polite">{prefersReducedMotion ? 'Автопрокрутка отключена настройками анимации' : autoplayEnabled ? 'Автопрокрутка включена' : 'Автопрокрутка на паузе'}</span>
@@ -233,14 +228,14 @@ export function ProductGallery({ items: sourceItems, title, compact = false, mod
       </div>}
 
       {/* Thumbnails */}
-      {!single && <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-thin">
-        {items.map((item, i) => (
+      {!modelColorGallery && !single && <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-thin">
+        {slides.map((item, i) => (
           <button
             key={i}
-            onClick={() => { setAutoplayEnabled(false); setSelectedColorCode(null); setCurrent(i) }}
+            onClick={() => { setAutoplayEnabled(false); setCurrent(i) }}
             aria-label={`Перейти к ${i + 1}`}
             className={`relative shrink-0 w-16 h-12 md:w-20 md:h-14 rounded-lg overflow-hidden border transition-opacity ${
-              i === current && !selectedColor ? 'border-gold-400' : 'border-transparent opacity-65 hover:opacity-100'
+              i === current ? 'border-gold-400' : 'border-transparent opacity-65 hover:opacity-100'
             }`}
           >
             <Image src={withBasePath(item.src)} alt={item.alt} fill className={item.type === 'PLAN' ? 'object-contain bg-white' : 'object-cover'} loading="lazy" />
@@ -256,7 +251,7 @@ export function ProductGallery({ items: sourceItems, title, compact = false, mod
             <button aria-label="Предыдущее фото" onClick={(e) => { e.stopPropagation(); goByUser(-1) }} className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-graphite-950/70 text-white flex items-center justify-center hover:bg-white/20">‹</button>
             <button aria-label="Следующее фото" onClick={(e) => { e.stopPropagation(); goByUser(1) }} className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-graphite-950/70 text-white flex items-center justify-center hover:bg-white/20">›</button>
           </>}
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-white text-sm">{selectedColor ? `${selectedColor.colorName} · ${colorVariants.findIndex(variant => variant.colorCode === selectedColor.colorCode) + 1} / ${colorVariants.length}` : `${current + 1} / ${items.length}`}</div>
+          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-white text-sm">{displayItem.label ? `${displayItem.label} · ` : ''}{current + 1} / {slides.length}</div>
           <div className="relative w-[90vw] h-[80vh]" onClick={(e) => e.stopPropagation()}>
             <GalleryImage key={displayItem.src} item={displayItem} full />
           </div>

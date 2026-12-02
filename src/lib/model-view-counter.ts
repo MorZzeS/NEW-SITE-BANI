@@ -54,6 +54,8 @@ export function loadModelViewCounts(): Promise<void> {
 /** Count one model-page opening. No browser storage, cookies, visitor IDs or consent coupling. */
 export function startModelViewTracking(modelId: string): void {
   if (!releasePolicy.modelViews || typeof window === 'undefined' || !modelIdPattern.test(modelId)) return
+  // Skip common crawlers and automated browsers without persisting or sending these values.
+  if (window.navigator.webdriver || /(?:bot|crawler|spider|headlesschrome|phantomjs|lighthouse|pagespeed|playwright|puppeteer|selenium)/i.test(window.navigator.userAgent)) return
   void fetch('/model-views.php', {
     method: 'POST',
     credentials: 'same-origin',

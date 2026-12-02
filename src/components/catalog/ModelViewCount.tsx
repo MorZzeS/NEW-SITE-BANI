@@ -15,13 +15,13 @@ export function ModelViewTracker({ modelId }: { modelId: string }) {
   return null
 }
 
-export function ModelViewCount({ modelId }: { modelId: string }) {
+export function ModelViewCount({ modelId, inline = false }: { modelId: string; inline?: boolean }) {
   useEffect(() => { void loadModelViewCounts() }, [])
   const count = useSyncExternalStore(subscribeModelViewCounts, () => getModelViewCount(modelId), () => null)
   if (count === null) return null
-  return <span className={styles.modelViews} aria-label={`Просмотров: ${count}`} title="Просмотров">
+  return <span className={inline ? styles.modelViewsInline : styles.modelViews} aria-label={`Просмотров: ${count}`} title="Просмотров">
     <Eye aria-hidden="true" size={14} />
-    <span>Просмотров</span>
+    <span className="sr-only">Просмотров: </span>
     <span>{count.toLocaleString('ru-RU')}</span>
   </span>
 }
