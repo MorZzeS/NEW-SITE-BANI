@@ -4,6 +4,7 @@
 
 - Headless Chromium прошёл по 14 карточкам; проверены canonical и Product/Breadcrumb JSON-LD, 84 цветовых переключения, 42 проверки responsive ширин и выбор/сброс калькулятора на 13 применимых карточках. Ошибок JavaScript не было.
 - Установлено, что legacy calculator visual QA проверяет устаревшие 31 модель/19 строк и прежний mobile order; его срабатывания не подменяют актуальный браузерный прогон.
+- После открытия PR CI на чистом runner выявил, что `verify-base-specification.mjs` нуждается в `dist-pages`; workflow переставлен так, чтобы build выполнялся раньше, все проверки сохранены.
 - Next dev сервер остановлен; автоматически изменённые `next-env.d.ts` и `tsconfig.json` восстановлены. Generated `output/pdf/`, `tmp/`, `tsconfig.tsbuildinfo` не предназначены для коммита.
 - Следующий шаг: commit/push `codex/geo-ai-current`, draft PR к `work/github-pages-test-20261030`; не merge/deploy.
 

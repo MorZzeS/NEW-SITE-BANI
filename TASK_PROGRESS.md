@@ -399,3 +399,4 @@ WebKit не доступен в установленной среде; Chromium 
 - Остановлен локальный Next dev; восстановлены `next-env.d.ts` и `tsconfig.json`. Generated `output/pdf/`, `tmp/`, `tsconfig.tsbuildinfo` оставлены вне stage.
 - Следующие действия: дождаться CI, записать итоговый SHA/результат, не менять `main`, не merge и не публиковать SpaceWeb.
 - Commit `0eb83f5edf5859e6701f72559de30e45d0db135a` отправлен в `origin/codex/geo-ai-current`; draft PR #3 создан: https://github.com/MorZzeS/NEW-SITE-BANI/pull/3. Проверенная база — `work/github-pages-test-20261030`; Actions `verify-test-build` запущен и ожидает завершения. Ветка содержит только ожидаемые исходники/docs; `output/pdf/`, `tmp/`, `tsconfig.tsbuildinfo` остались unstaged.
+- Первый CI run обнаружил, что `verify-base-specification.mjs` обращается к test export до `npm run build`. Workflow теперь строит export до этих проверок; тесты не удалялись и не ослаблялись. В новом run нужно подтвердить успешный результат.

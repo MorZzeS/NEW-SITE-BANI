@@ -11,6 +11,7 @@
 - Исправлены устаревшие assertions в `check-logistics-integration.mjs`: 49 действующих опций, default exterior finish и три owner-approved finish additions теперь отражены в проверке; коммерческие данные не изменялись.
 - Проверен production snapshot: 69 sitemap URL, 69/69 HTTP 200 и canonical OK, 40/40 sampled images HTTP 200; 12 предупреждений, 0 ошибок. Полный текст в локальном monitor result во время задачи; summary записан в `BASELINE.md`.
 - Headless browser QA: 14/14 актуальных карточек HTTP 200 с canonical/Product/Breadcrumb данными; 84/84 смены цвета, 42 проверки responsive ширин без overflow, калькулятор выбора/сброса — 13/13 применимых карточек; 0 JS runtime/console ошибок.
+- GitHub Actions выявил и помог исправить зависимость от локального `dist-pages`: build перенесён перед проверками, которые читают HTML export. Повторный CI для исправленного workflow ожидается.
 
 ## Пройдены
 

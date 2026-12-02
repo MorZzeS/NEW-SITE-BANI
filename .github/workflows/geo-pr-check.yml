@@ -36,6 +36,9 @@ jobs:
       - run: git diff --check origin/work/github-pages-test-20261030...HEAD
       - run: npm test
       - run: npx tsc --noEmit
+      # Some of the source-of-truth checks read exported dist-pages HTML, so
+      # generate a fresh test export before running them on a clean runner.
+      - run: npm run build
       - run: node scripts/verify-editorial-import.mjs
       - run: node scripts/verify-price-update.mjs
       - run: node scripts/verify-production-catalog-unchanged.mjs
@@ -45,7 +48,6 @@ jobs:
       - run: node scripts/check-model-option-calculator.mjs
       - run: node scripts/check-logistics-integration.mjs
       - run: npm run test:pdf-layout
-      - run: npm run build
       - run: npm run check:static
       - run: node scripts/check-geo-output.mjs test
       - run: node scripts/check-visual-release.mjs
