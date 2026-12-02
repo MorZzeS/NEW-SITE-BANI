@@ -20,13 +20,13 @@
 - `verify-price-update.mjs`, `verify-production-catalog-unchanged.mjs`, `check-approved-option-calculations.mjs`, `verify-base-specification.mjs`, `verify-editorial-import.mjs`, `verify-article-covers.py`, `check-model-option-calculator.mjs`, `check-catalog-budget-filters.mjs`, `verify-equipment-configurator.mjs`, `check-model-seo-descriptions.mjs`, `verify-option-visual-assets.mjs`, `check-logistics-integration.mjs`, `model-pdf-redesign-qa.mjs`, `check-visual-release.mjs`, `check-export-assets.mjs`.
 - `git diff --check` повторить после этой финальной документационной правки и перед commit.
 
-## Требуется завершить перед PR
+## PR открыт; остаётся завершить
 
 - Зафиксировать итоговый scope QA: headless проверки пройдены; ручной просмотр всей screenshot matrix не выполнялся.
 - Обновить `STATUS.md`/`FINAL_REPORT.md` итогом browser QA и последнего production monitor.
 - Оставить generated `output/pdf/`, `tmp/` и `tsconfig.tsbuildinfo` вне Git; восстановить автоматически отредактированные `next-env.d.ts` и `tsconfig.json` (выполнено).
 - Проверить `git diff --check`, список изменённых файлов и отсутствие изменений каталога/цен/options/images/backend.
-- Создать commit, отправить `codex/geo-ai-current`, открыть новый draft PR к `work/github-pages-test-20261030`, оставить старый PR #2 и `main` нетронутыми.
+- Draft PR #3 открыт к `work/github-pages-test-20261030`; дождаться завершения Actions и обновить ссылки/SHA в итоговом отчёте. Старый PR #2 и `main` не затронуты.
 
 ## Требует владельца / внешнего доступа
 

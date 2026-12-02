@@ -70,4 +70,4 @@
 
 ## PR
 
-Draft PR: будет добавлена ссылка и SHA после отправки текущей ветки. Целевая база — `work/github-pages-test-20261030`; PR #2 не используется.
+Draft PR #3: https://github.com/MorZzeS/NEW-SITE-BANI/pull/3. База `work/github-pages-test-20261030`; первый implementation commit `0eb83f5edf5859e6701f72559de30e45d0db135a`. На момент обновления отчёта `verify-test-build` выполняется. PR #2 не используется.

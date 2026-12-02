@@ -41,4 +41,4 @@
 
 ## Следующий шаг
 
-Перепроверить `git status` и неизменность коммерческих данных, оформить commit в `codex/geo-ai-current`, отправить ветку и открыть новый **draft PR** к `work/github-pages-test-20261030`. Не выполнять merge, Pages deploy или SpaceWeb publication.
+Draft PR #3 открыт: https://github.com/MorZzeS/NEW-SITE-BANI/pull/3, base `work/github-pages-test-20261030`, head `codex/geo-ai-current`, SHA на момент открытия `0eb83f5`. GitHub Actions `verify-test-build` выполняется. Дождаться CI и записать финальный вывод; не выполнять merge, Pages deploy или SpaceWeb publication.
