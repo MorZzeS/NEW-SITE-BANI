@@ -2,11 +2,11 @@
 
 Актуально для `codex/geo-ai-current`, созданной от каталожной ветки `work/github-pages-test-20261030` (`07eb46c`).
 
-## Завершить в текущей сессии
+## Выполнено в текущей сессии
 
-1. Повторить `git diff --check`, проверить финальный `git status` и отсутствие изменений коммерческих источников истины.
-2. Дождаться GitHub Actions `verify-test-build` для открытого draft PR #3 и зафиксировать заключение в `FINAL_REPORT.md`.
-3. Перепроверить финальный commit SHA и push состояние после документационного обновления; PR #2 и `main` оставить нетронутыми.
+1. `git diff --check` пройден; каталог/цены/options/images/backend не менялись.
+2. Ветка `codex/geo-ai-current` отправлена и draft PR #3 открыт к `work/github-pages-test-20261030`.
+3. Actions run `46832519897` на SHA `c32cccf988ff14a77af164a13e72b6ce1d69a060` прошёл все шаги.
 
 ## После draft PR
 

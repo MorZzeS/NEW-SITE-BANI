@@ -6,6 +6,7 @@
 - Установлено, что legacy calculator visual QA проверяет устаревшие 31 модель/19 строк и прежний mobile order; его срабатывания не подменяют актуальный браузерный прогон.
 - После открытия PR CI на чистом runner выявил, что `verify-base-specification.mjs` нуждается в `dist-pages`; workflow переставлен так, чтобы build выполнялся раньше, все проверки сохранены.
 - Следующий CI запуск дошёл до PDF QA и обнаружил отсутствующие системные `pdfinfo`/`pdftoppm`; workflow устанавливает `poppler-utils` перед этим тестом.
+- Actions run `46832519897` на SHA `c32cccf988ff14a77af164a13e72b6ce1d69a060` прошёл весь workflow: build, npm/TypeScript, catalog, PDF QA и SEO/static/export guards.
 - Next dev сервер остановлен; автоматически изменённые `next-env.d.ts` и `tsconfig.json` восстановлены. Generated `output/pdf/`, `tmp/`, `tsconfig.tsbuildinfo` не предназначены для коммита.
 - Следующий шаг: commit/push `codex/geo-ai-current`, draft PR к `work/github-pages-test-20261030`; не merge/deploy.
 

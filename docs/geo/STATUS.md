@@ -22,8 +22,9 @@
 - Article covers: 28/28. PDF QA: PASS; отдельный PDF/layout sweep обработал 31 модель.
 - Production монитор `2026-12-01T18:20:57Z`: 69/69 страниц HTTP 200 и canonical OK; 40/40 проверенных изображений HTTP 200; 0 ошибок, 12 предупреждений (на текущей production версии нет добавляемых robots rules и JSON-LD).
 - Headless browser QA актуальных карточек: все 14 опубликованных маршрутов ответили HTTP 200; Product/Breadcrumb JSON-LD и canonical присутствуют. Проверены 84/84 смены цвета с загрузкой изображения, 42 viewport-проверки (1440/768/390 px) без горизонтального overflow, и выбор/сброс цены на 13/13 карточках с калькулятором. Для `barn-premium` отсутствие калькулятора предусмотрено конфигурацией. Ошибок browser runtime и console не было.
-- Первый GitHub Actions запуск обнаружил порядок шагов: `verify-base-specification.mjs` запускался до генерации `dist-pages` на чистом runner. Проверка не удалялась и не ослаблялась; `npm run build` перемещён перед экспорт-зависимыми проверками. Следующий run прошёл сборку и связанные проверки, затем выявил отсутствие Poppler.
-- Следующий запуск прошёл build и проверки данных, затем выявил отсутствие `pdfinfo`/`pdftoppm` на Ubuntu runner. Workflow устанавливает `poppler-utils` перед включённым PDF QA; нужно дождаться третьего run.
+- Первый GitHub Actions run выявил, что `verify-base-specification.mjs` запускался до генерации `dist-pages`; build перенесён перед экспорт-зависимыми проверками без отключения тестов.
+- Второй run обнаружил отсутствующие на Ubuntu `pdfinfo`/`pdftoppm`; workflow устанавливает `poppler-utils` перед PDF QA.
+- Исправленный run `46832519897` на SHA `c32cccf988ff14a77af164a13e72b6ce1d69a060` завершился **success**: прошли build, `npm test`, TypeScript, модельные/ценовые проверки, PDF QA, static audit, GEO output и export assets.
 - Legacy `scripts/calculator-visual-qa/qa.mjs` не является текущим oracle: он проверяет 31 модель, старые 19 строк опций и прежний mobile order. Его 411 срабатываний не трактуются как дефекты новой версии; актуальные маршруты и сценарии проверены отдельно.
 
 ## Обязательные ограничения текущей проверки
@@ -43,4 +44,4 @@
 
 ## Следующий шаг
 
-Draft PR #3 открыт: https://github.com/MorZzeS/NEW-SITE-BANI/pull/3, base `work/github-pages-test-20261030`, head `codex/geo-ai-current`, SHA на момент открытия `0eb83f5`. GitHub Actions `verify-test-build` выполняется. Дождаться CI и записать финальный вывод; не выполнять merge, Pages deploy или SpaceWeb publication.
+Draft PR #3 открыт: https://github.com/MorZzeS/NEW-SITE-BANI/pull/3, base `work/github-pages-test-20261030`, head `codex/geo-ai-current`. Последний проверенный implementation/workflow commit `c32cccf988ff14a77af164a13e72b6ce1d69a060` прошёл Actions run `46832519897`. Ожидается только владелец-ревью; не выполнять merge, Pages deploy или SpaceWeb publication.
