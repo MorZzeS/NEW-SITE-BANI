@@ -46,7 +46,7 @@
 - Article covers: 28/28. `model-pdf-redesign-qa`: PASS, sweep 31 моделей.
 - Headless Chromium: 14 актуальных карточек HTTP 200; canonical и Product/Breadcrumb JSON-LD на карточках; все 84 цветовых варианта выбраны и загрузились; 42 проверки ширин 1440/768/390 px без горизонтального overflow; калькулятор выбран/сброшен на 13/13 моделях, где он включён. Для `barn-premium` калькулятор не предусмотрен. Browser runtime/console errors: 0.
 - Устаревший `scripts/calculator-visual-qa/qa.mjs` проверяет 31-модельную/старую опционную структуру и прежний mobile order; его 411 несоответствий не считаются результатом актуального QA. Полный ручной просмотр screenshot matrix не выполнялся.
-- Первый GitHub Actions запуск завершился ошибкой из-за запуска `verify-base-specification.mjs` до генерации `dist-pages`. Workflow исправлен переносом `npm run build` перед экспорт-зависимыми проверками; их не отключали и не ослабляли. Нужно дождаться повторного CI на последнем SHA.
+- Первый GitHub Actions запуск завершился ошибкой из-за запуска `verify-base-specification.mjs` до генерации `dist-pages`; build перенесён перед экспорт-зависимыми проверками. Следующий run прошёл build и data checks, но выявил отсутствие `pdfinfo`/`pdftoppm` на Ubuntu runner; workflow теперь устанавливает `poppler-utils` перед PDF QA. Ни одна проверка не отключена/не ослаблена; итоговый CI для последнего SHA ожидается.
 - Production live snapshot `2026-12-01T18:20:57Z`: 69/69 sitemap страниц HTTP 200 и canonical OK, 40/40 sampled images HTTP 200, 0 ошибок, 12 ожидающих устранения предупреждений — нет новых robots/Organization/Product правил на текущем live build.
 - Production build в этой сессии проверен только в безопасном default `visual-contacts` профиле без онлайн-заявок и аналитики; это не допустимый к публикации artifact.
 
@@ -71,4 +71,4 @@
 
 ## PR
 
-Draft PR #3: https://github.com/MorZzeS/NEW-SITE-BANI/pull/3. База `work/github-pages-test-20261030`; implementation commit `0eb83f5edf5859e6701f72559de30e45d0db135a`. Первый CI запуск показал порядок build/verifier, workflow исправлен; подтвердить результат на новом head SHA перед передачей. PR #2 не используется.
+Draft PR #3: https://github.com/MorZzeS/NEW-SITE-BANI/pull/3. База `work/github-pages-test-20261030`; implementation commit `0eb83f5edf5859e6701f72559de30e45d0db135a`. CI на SHA `8884f69940b2eabcf66f7690db3f33f93de00a14` показал вторую настройку чистого runner (Poppler), теперь исправленную; дождаться результата последнего run. PR #2 не используется.
