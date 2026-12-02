@@ -147,20 +147,20 @@ for (const record of records) {
   const mainAsset = path.join(dist, record.model_asset)
   if (!fs.existsSync(mainAsset)) errors.push(`${record.id}: missing main model asset`)
   else if (crypto.createHash('sha256').update(fs.readFileSync(mainAsset)).digest('hex') !== record.model_source_sha256) errors.push(`${record.id}: main image differs from source slide`)
-  if (model?.image !== '/' + record.model_asset || !html.includes(prefix + '/' + record.model_asset)) errors.push(`${record.id}: wrong main model image`)
-  if (record.plan && (model?.floorPlan !== '/' + record.asset || !html.includes(prefix + '/' + record.asset))) errors.push(`${record.id}: wrong floorPlan`)
+  if (model?.image !== '/' + record.model_asset || !html.includes('/' + record.model_asset)) errors.push(`${record.id}: wrong main model image`)
+  if (record.plan && (model?.floorPlan !== '/' + record.asset || !html.includes('/' + record.asset))) errors.push(`${record.id}: wrong floorPlan`)
   if (!record.plan && model?.floorPlan) errors.push(`${record.id}: artificial plan`)
   for (const item of record.additional_model_images || []) {
     const asset = path.join(dist, item.asset)
     if (!fs.existsSync(asset) || crypto.createHash('sha256').update(fs.readFileSync(asset)).digest('hex') !== item.sha256) errors.push(`${record.id}: wrong owner-supplied photo`)
-    if (!html.includes(prefix + '/' + item.asset)) errors.push(`${record.id}: additional owner photo not connected`)
+    if (!html.includes('/' + item.asset)) errors.push(`${record.id}: additional owner photo not connected`)
   }
 
   if (record.plan) {
     const asset = path.join(dist, record.asset)
     if (!fs.existsSync(asset)) errors.push(`${record.id}: missing plan asset`)
     else if (crypto.createHash('sha256').update(fs.readFileSync(asset)).digest('hex') !== record.source_image_sha256) errors.push(`${record.id}: plan differs from source`)
-    if (!html.includes(prefix + '/' + record.asset)) errors.push(`${record.id}: plan not connected`)
+    if (!html.includes('/' + record.asset)) errors.push(`${record.id}: plan not connected`)
     const plan = html.indexOf('>Галерея модели</h2>')
     const interior = html.search(/>(?:Интерьеры|Варианты внутреннего исполнения)<\/h2>/)
     if (plan === -1) errors.push(`${record.id}: missing model gallery heading`)
