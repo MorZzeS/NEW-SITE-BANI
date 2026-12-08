@@ -18,12 +18,15 @@ function loadTypeScriptModule(file) {
 
 const isGitHubPagesProject = process.env.BANGER_GITHUB_PAGES === 'true'
 const basePath = isGitHubPagesProject ? '/NEW-SITE-BANI' : ''
+const isStagingBuild = process.env.NEXT_PUBLIC_STAGE_BUILD === 'true' && !isGitHubPagesProject
 const analyticsRequested = process.env.NEXT_PUBLIC_ANALYTICS_ENABLED === 'true'
 const metrikaId = (process.env.NEXT_PUBLIC_YANDEX_METRIKA_ID || '').trim()
 const visitorStatsRequested = process.env.NEXT_PUBLIC_SITE_VISITOR_STATS_ENABLED === 'true'
+const modelViewsRequested = process.env.NEXT_PUBLIC_MODEL_VIEWS_ENABLED === 'true'
 if (analyticsRequested && metrikaId !== '111684946') throw new Error('Analytics may only use the owner-approved Yandex Metrika counter 111684946')
-if (isGitHubPagesProject && analyticsRequested) throw new Error('Analytics must remain disabled on GitHub Pages')
-const analyticsEnabled = !isGitHubPagesProject && analyticsRequested && metrikaId === '111684946'
+if ((isGitHubPagesProject || isStagingBuild) && analyticsRequested) throw new Error('Analytics must remain disabled on GitHub Pages and LiteHost staging')
+if (isStagingBuild && (visitorStatsRequested || modelViewsRequested)) throw new Error('Real visitor/model counters must remain disabled on LiteHost staging')
+const analyticsEnabled = !isGitHubPagesProject && !isStagingBuild && analyticsRequested && metrikaId === '111684946'
 const root = path.resolve(isGitHubPagesProject ? 'dist-pages' : 'dist')
 const files = fs.readdirSync(root, { recursive: true }).filter(name => fs.statSync(path.join(root, name)).isFile())
 const htmlFiles = files.filter(name => name.endsWith('.html'))
@@ -33,21 +36,22 @@ const leadContract = process.env.NEXT_PUBLIC_LEADS_CONTRACT || ''
 const endpointConfigured = leadsEndpoint.length > 0
 const leadDocumentBundle = buildDocuments.readLeadBuildDocuments(process.env)
 const { isOnlineLeadReleaseReady } = loadTypeScriptModule('src/lib/lead-release-gate.ts')
-const leadsEnabled = !isGitHubPagesProject && isOnlineLeadReleaseReady(leadsEndpoint, leadContract, leadDocumentBundle)
+const leadsEnabled = !isGitHubPagesProject && isOnlineLeadReleaseReady(leadsEndpoint, leadContract, leadDocumentBundle, isStagingBuild ? 'staging' : 'production')
 if (endpointConfigured && !leadsEnabled) throw new Error('Unsafe lead build: endpoint requires contract 3 and a complete approved document bundle')
 if (isGitHubPagesProject && leadsEnabled) throw new Error('Online leads must remain disabled on GitHub Pages')
-if (leadsEnabled && leadsEndpoint !== 'https://banger.su/leads.php') throw new Error('Lead endpoint must be the reviewed SpaceWeb HTTPS handler')
+if (isStagingBuild && leadsEnabled && leadsEndpoint !== 'https://ramzolotnik.ru/leads.php') throw new Error('LiteHost staging must use the exact isolated staging lead endpoint')
+if (leadsEnabled && !isStagingBuild && leadsEndpoint !== 'https://banger.su/leads.php') throw new Error('Production lead endpoint must be the reviewed SpaceWeb HTTPS handler')
 const sourceFiles = fs.readdirSync('src', { recursive: true }).filter(name => /\.(?:ts|tsx|js|jsx)$/.test(name)).map(name => ({ path: `src/${name}`.replaceAll('\\', '/'), content: fs.readFileSync(path.join('src', name), 'utf8') }))
 if (!sourceLeadTransportAllowed(sourceFiles)) throw new Error('Unsafe lead transport: browser POSTs must use the single gated SpaceWeb lead client')
 for (const file of sourceFiles) assertNoUnsafeDynamicIframes(file.content, file.path)
-const releaseProfile = leadsEnabled ? 'online-leads' : 'visual-contacts'
+const releaseProfile = leadsEnabled ? (isStagingBuild ? 'staging-online-leads' : 'online-leads') : 'visual-contacts'
 const artifactTextFiles = []
 let onlineFormCount = 0
 const leadClientSource = fs.readFileSync('src/lib/leads.ts', 'utf8')
 if (!/export const leadEndpoint = process\.env\.NEXT_PUBLIC_LEADS_ENDPOINT \|\| ''/.test(leadClientSource)) throw new Error('Lead client must use the gated lead endpoint')
 const policy = fs.readFileSync('src/lib/release-policy.ts', 'utf8')
-if (!/const leadsEndpointConfigured = !isGitHubPagesProject && isOnlineLeadReleaseReady\(/.test(policy) || !/\bonlineLeads:\s*leadsEndpointConfigured\b/.test(policy) || !/const isGitHubPagesProject = process\.env\.NEXT_PUBLIC_BASE_PATH === '\/NEW-SITE-BANI'/.test(policy) || !/const modelViewsConfigured = !isGitHubPagesProject/.test(policy) || !/modelViews:\s*modelViewsConfigured/.test(policy)) throw new Error('Unsafe release policy: online leads, analytics, and model views must be gated for GitHub Pages using a hydration-stable public path')
-if (!/const visitorStatsDemo = isGitHubPagesProject/.test(policy) || !/const visitorStatsConfigured = !isGitHubPagesProject/.test(policy) || !/visitorStatsDemo,/.test(policy) || !/visitorStats:\s*visitorStatsConfigured/.test(policy)) throw new Error('Visitor stats must use explicit demo values on GitHub Pages and a gated same-origin source in production')
+if (!policy.includes("const isStagingBuild = process.env.NEXT_PUBLIC_STAGE_BUILD === 'true' && !isGitHubPagesProject") || !policy.includes("isStagingBuild ? 'staging' : 'production'") || !/\bonlineLeads:\s*leadsEndpointConfigured\b/.test(policy) || !/const isGitHubPagesProject = process\.env\.NEXT_PUBLIC_BASE_PATH === '\/NEW-SITE-BANI'/.test(policy) || !policy.includes('const modelViewsConfigured = !isGitHubPagesProject && !isStagingBuild') || !/modelViews:\s*modelViewsConfigured/.test(policy)) throw new Error('Unsafe release policy: online leads, analytics, and model views must be gated for GitHub Pages and isolated for LiteHost staging')
+if (!/const visitorStatsDemo = isGitHubPagesProject/.test(policy) || !policy.includes('const visitorStatsConfigured = !isGitHubPagesProject && !isStagingBuild') || !/visitorStatsDemo,/.test(policy) || !/visitorStats:\s*visitorStatsConfigured/.test(policy)) throw new Error('Visitor stats must use explicit demo values on GitHub Pages and remain off on staging')
 const visitorStatsUi = fs.readFileSync('src/components/analytics/SiteVisitorStats.tsx', 'utf8')
 const modelViewUi = fs.readFileSync('src/components/catalog/ModelViewCount.tsx', 'utf8')
 const footerSource = fs.readFileSync('src/components/layout/Footer.tsx', 'utf8')
@@ -118,7 +122,7 @@ for (const name of htmlFiles) {
       for (const kind of ['checkbox', 'consent', 'policy']) verifyRenderedDocument(form, kind, name)
     }
   }
-  if (isGitHubPagesProject && !/<meta name="robots" content="noindex, (?:no)?follow"/.test(html)) throw new Error(`Test Pages build must be noindex: ${name}`)
+  if ((isGitHubPagesProject || isStagingBuild) && !/<meta name="robots" content="noindex, (?:no)?follow"/i.test(html)) throw new Error(`Test and staging builds must be noindex: ${name}`)
   if (isGitHubPagesProject && /(?:src|href|srcset|poster)=["']\/(?:_next|images|videos|favicon|icon|apple-touch)/i.test(html)) throw new Error(`Unprefixed root asset in test Pages HTML: ${name}`)
   if (isGitHubPagesProject) {
     const rootUrls = [...html.matchAll(/(?:href|src|srcset|poster)=["'](\/(?!\/)[^"']*)["']/gi)].map((match) => match[1])
@@ -134,6 +138,14 @@ if (isGitHubPagesProject) {
     const css = fs.readFileSync(path.join(root, name), 'utf8')
     if (/url\(["']?\/(?!\/)(?!NEW-SITE-BANI\/)/i.test(css)) throw new Error(`Unprefixed root URL in test Pages CSS: ${name}`)
   }
+}
+if (isStagingBuild) {
+  const robotsFile = path.join(root, 'robots.txt')
+  if (!fs.existsSync(robotsFile) || /Disallow:\s*\//i.test(fs.readFileSync(robotsFile, 'utf8'))) throw new Error('LiteHost staging robots.txt must let crawlers read page-level noindex directives')
+  const indexableStagingPage = htmlFiles.find(name => !/<meta\s+name="robots"\s+content="[^"]*noindex/i.test(fs.readFileSync(path.join(root, name), 'utf8')))
+  if (indexableStagingPage) throw new Error(`LiteHost staging page is missing noindex metadata: ${indexableStagingPage}`)
+  const sitemapFile = path.join(root, 'sitemap.xml')
+  if (!fs.existsSync(sitemapFile) || /<url>/i.test(fs.readFileSync(sitemapFile, 'utf8'))) throw new Error('LiteHost staging sitemap must not list public URLs')
 }
 function verifyRenderedDocument(root, kind, name) {
   const elements = root.querySelectorAll(`[data-lead-document="${kind}"]`)
@@ -157,6 +169,8 @@ for (const route of ['privacy', 'politika', 'cookie', 'soglasie-pd', 'soglasie-r
 }
 const sha = process.env.GITHUB_SHA || execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()
 if (!/^[a-f0-9]{40}$/.test(sha)) throw new Error('Invalid public release SHA')
-const visitorStatsMode = isGitHubPagesProject ? 'demo' : visitorStatsRequested ? 'real-source-requested' : 'disabled'
-fs.writeFileSync(path.join(root, 'release.json'), JSON.stringify({ profile: leadsEnabled ? 'online-leads' : 'visual-contacts', sha, basePath, onlineLeads: leadsEnabled, modelViews: !isGitHubPagesProject && process.env.NEXT_PUBLIC_MODEL_VIEWS_ENABLED === 'true', modelViewsDemo: isGitHubPagesProject, visitorStatsMode, analytics: analyticsEnabled, webvisor: analyticsEnabled, behaviorReplayRequiresConsent: analyticsEnabled, clickmap: analyticsEnabled, linkmap: analyticsEnabled, scrollmap: false, formAnalytics: false, weather: 'disabled', weatherTransport: 'none', embeddedYandex: automaticYandexEmbeds ? 'automatic' : false, promotionalOffer: true }) + '\n')
-console.log(`Release export PASS: ${htmlFiles.length} HTML, ${leadsEnabled ? `online lead form enabled through ${leadsEndpoint}` : 'contacts only'}, model views ${isGitHubPagesProject ? 'demo only on GitHub Pages' : process.env.NEXT_PUBLIC_MODEL_VIEWS_ENABLED === 'true' ? 'enabled' : 'disabled'}, visitor stats ${visitorStatsMode}, analytics ${analyticsEnabled ? `enabled after consent with counter ${metrikaId}; Webvisor and click/link maps require separate opt-in; scrollmap and form reports are unsupported on this SPA` : 'disabled'}, weather UI and snapshots disabled; legal acceptance required separately`)
+const visitorStatsMode = isGitHubPagesProject ? 'demo' : isStagingBuild ? 'disabled' : visitorStatsRequested ? 'real-source-requested' : 'disabled'
+const modelViewsEnabled = !isGitHubPagesProject && !isStagingBuild && modelViewsRequested
+const finalProfile = leadsEnabled ? (isStagingBuild ? 'staging-online-leads' : 'online-leads') : 'visual-contacts'
+fs.writeFileSync(path.join(root, 'release.json'), JSON.stringify({ profile: finalProfile, sha, basePath, staging: isStagingBuild, onlineLeads: leadsEnabled, modelViews: modelViewsEnabled, modelViewsDemo: isGitHubPagesProject, visitorStatsMode, analytics: analyticsEnabled, webvisor: analyticsEnabled, behaviorReplayRequiresConsent: analyticsEnabled, clickmap: analyticsEnabled, linkmap: analyticsEnabled, scrollmap: false, formAnalytics: false, weather: 'disabled', weatherTransport: 'none', embeddedYandex: automaticYandexEmbeds ? 'automatic' : false, promotionalOffer: true }) + '\n')
+console.log(`Release export PASS: ${htmlFiles.length} HTML, profile ${finalProfile}, ${leadsEnabled ? `online lead form enabled through ${leadsEndpoint}` : 'contacts only'}, model views ${isGitHubPagesProject ? 'demo only on GitHub Pages' : modelViewsEnabled ? 'enabled' : 'disabled'}, visitor stats ${visitorStatsMode}, analytics ${analyticsEnabled ? `enabled after consent with counter ${metrikaId}; Webvisor and click/link maps require separate opt-in; scrollmap and form reports are unsupported on this SPA` : 'disabled'}, weather UI and snapshots disabled; legal acceptance required separately`)

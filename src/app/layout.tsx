@@ -65,7 +65,7 @@ export const metadata: Metadata = {
       alt: 'Бани Герасимов — мобильные бани',
     }],
   },
-  robots: { index: !isGitHubPagesProject, follow: !isGitHubPagesProject },
+  robots: { index: !isGitHubPagesProject && !releasePolicy.staging, follow: !isGitHubPagesProject && !releasePolicy.staging },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

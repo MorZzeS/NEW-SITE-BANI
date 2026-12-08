@@ -13,8 +13,10 @@ function exactKeys(value, keys) {
 // Only the reviewed document snapshots are included in the client bundle.
 function readLeadBuildDocuments(env) {
   if (!env.NEXT_PUBLIC_LEADS_ENDPOINT) return { approved: false, documents: null }
-  if (env.NEXT_PUBLIC_LEADS_ENDPOINT !== 'https://banger.su/leads.php' || env.NEXT_PUBLIC_LEADS_CONTRACT !== '3') {
-    throw new Error('Online leads require the reviewed SpaceWeb endpoint and contract 3')
+  const stage = env.NEXT_PUBLIC_STAGE_BUILD === 'true' && env.BANGER_GITHUB_PAGES !== 'true'
+  const expectedEndpoint = stage ? 'https://ramzolotnik.ru/leads.php' : 'https://banger.su/leads.php'
+  if (env.NEXT_PUBLIC_LEADS_ENDPOINT !== expectedEndpoint || env.NEXT_PUBLIC_LEADS_CONTRACT !== '3') {
+    throw new Error(stage ? 'Staging leads require the exact LiteHost test endpoint and contract 3' : 'Production leads require the reviewed SpaceWeb endpoint and contract 3')
   }
   const file = env.BANGER_LEAD_DOCUMENTS_FILE
   const pin = env.BANGER_LEAD_DOCUMENTS_SHA256

@@ -1,3 +1,14 @@
+## 08.12.2026 — LiteHost staging: статический кандидат и серверный блокер
+
+- Целевой `https://ramzolotnik.ru/` публичен без Basic Auth; пока отдаёт страницу-заглушку LiteHost. Домен и корень в ISPmanager проверены. DNS основных доменов и SpaceWeb не менялись.
+- Подготовлен безопасный профиль staging: noindex/nofollow, пустой sitemap, analytics/Метрика/счётчики отключены, точный same-origin endpoint допускается только для `https://ramzolotnik.ru/leads.php` при наличии pinned legal bundle. Дополнительно подготовлен `.htaccess` с handler PHP 8.4 и запретом всех PHP/конфигураций/дампов/логов; тестовые lead fixtures должны быть закрыты.
+- Review: Security Auditor подтвердил закрытие замечаний для `.htaccess`; Legal RU проверил staging-оговорки; QA проверил локальный preview на 5 маршрутах, 1440/390 px: HTTP 200, noindex meta/header, форм и analytics-запросов нет, горизонтального overflow и ошибок нет. Публичный LiteHost ещё не обновлялся.
+- Целевая production-сборка статической части ранее прошла `npm test`, `tsc --noEmit`, `npm run build`, визуальный export gate; локальный preview сейчас на `127.0.0.1:4173`. Пакет к LiteHost ещё не собран/не загружен.
+- На LiteHost создана и заполнена база `hiadpojw_bangerstage`. Dump derivative сохранён только на D: `Work/2026-12-08-LiteHost-Migration/gv3310mail_litehost-compatible_2026-12-08.sql`, 49,881 bytes, SHA256 `CB2B0F45D349D97243FC0BF2CFDFDDF5F13B0B01BBC057B6C82492091934724C`. Импорт содержит деловые данные; строки не читались. Перед worker требуется сверить только агрегаты `environment/state` и подтвердить, что тестовый worker не захватит исторические строки.
+- Блокер для активной формы/PHP: неизвестен пароль MySQL пользователя LiteHost; `config.php` пока отсутствует. Нужен TEST-only пароль, введённый владельцем непосредственно в закрытую конфигурацию/без передачи в чат. Также нужно проверить наличие строго утверждённого и закреплённого SHA-256 пакета юридических документов: публичный `docs/legal-drafts/...` не считать одобренным автоматически. PHP/CLI runtime, расширения и TLS для аккаунта PLUTON ещё не проверены.
+- MAX: владелец явно разрешил использовать существующего бота для одной синтетической заявки «ТЕСТ LiteHost». Токен/получатель в отчёты не выводить. Включение worker запрещено до проверки БД, документов, приватных путей, PHP CLI/CA и MAX TEST назначения.
+- Следующий шаг: загрузить на staging чистую статическую сборку с `.htaccess`, без PHP/SQL/config/test fixtures; проверить реальные маршруты и noindex. Затем завершить server-side readiness без включения CRON до закрытия блокеров выше и только после изоляции тестовой очереди выполнить одну маркированную тестовую отправку.
+
 ## Результат тестовой публикации — 27.11.2026
 
 - Тестовый GitHub Pages обновлён до `64005dcaa2f70ab8645f55ebfc72cccb1f977661`.
@@ -432,3 +443,36 @@ Read-only DB: 9 заявок; последняя `2026-11-25 10:46:12.789022`; �
 - Нет production/SpaceWeb publish, commit или push. GH Pages остаётся на SHA 4871d60; рабочие локальные изменения сохранены.
 - Отчёт и снимки: `D:\Максим\Memory\Projects\BANGER.SU\Work\2026-12-02\Model-gallery-test\MODEL_GALLERY_AND_COUNTERS_2026-12-02.md`.
 - Следующий шаг: получить подтверждённую однократную synthetic lead с доставкой до MAX после ответа SpaceWeb; только затем разрешать релиз на SpaceWeb. Перед включением model counters требуется принять антинакрутку/серверный rate-limit подход.
+
+## 02.12.2026 — публикация только в тестовую ветку
+
+Коммит `a8cdede6ce7cb8ffedc65b05310658402708219d` отправлен в `work/github-pages-test-20261030` fast-forward от `4871d60`. GitHub API подтвердил ref на новый SHA, но нового Actions run не появилось; live `release.json` всё ещё сообщает `4871d60`. Локальные `npm test`, TypeScript, build и Chromium QA прошли. SpaceWeb/production не менялись. Следующий шаг: выяснить причину отсутствия Pages Actions и подтвердить тестовую публикацию; P0 доставки MAX остаётся блокером production.
+
+## 03.12.2026 — GitHub a8cdede и очередь контрольной заявки
+- По сообщению владельца: Actions run 46947028994 успешен, опубликованный release.json подтверждает a8cdede. Сборку не повторял, SpaceWeb/production не менял.
+- Read-only проверка target lead: строка PRODUCTION id=9 от 2026-11-25 есть, согласие есть, строки outbox нет; Cron не мог обработать отсутствующую запись. Не отправлял новую заявку, не изменял БД, не запускал Cron и не отправлял MAX.
+- Экспорт через phpMyAdmin не создал локальный файл; хостинговый dump запрещён регламентом. Следующий шаг: получить проверенный MySQL-дамп прямо на D, сверить MAX по ID и восстановить только отсутствующую очередь существующей записи.
+
+
+
+## 04.12.2026 — production publication a8cdede; existing lead recovery resumes
+- Published static overlay a8cdede6ce7cb8ffedc65b05310658402708219d to SpaceWeb after a verified full-site backup on D. Live release.json confirms the new SHA and online lead profile. Smoke-tested home, 14-model catalog and Barn Premium model page/gallery; form is present and was not submitted.
+- Overlay excluded PHP, .htaccess, private settings, database/config files. Temporary overlay ZIP and accidental duplicate were deleted from public_html; prior unrelated Archive.zip was left untouched. Server application settings/database/CRON/DNS were not modified.
+- Lead recovery now follows publication. Target c7edd2ae-927b-418e-8a32-5a9d47207c0f remains unrecovered; no new application or MAX message was sent. Previous read-only inspection found the production lead and consent, but no linked outbox row.
+- Current blocker: required fresh MySQL backup is not available on D. The phpMyAdmin export button produced Chrome ERR_BLOCKED_BY_CLIENT; no server-side dump was created. Do not mutate DB until a current dump is verified on D. Next exact step: save phpMyAdmin SQL export directly to Work/2026-12-04/Online-leads-recovery/gv3310mail.sql, verify size/hash/SQL archive, then inspect current lead/outbox and restore only the missing queue record. Existing export tab is open.
+- Release evidence: Work/2026-12-04/SpaceWeb-release-a8cdede/FINAL_RELEASE_AND_LEAD_RECOVERY_2026-12-04.md. Full backup and overlay hashes/sizes are recorded there. No secrets saved.
+
+## 04.12.2026 — повторная сверка существующей заявки (read-only)
+- В phpMyAdmin выполнен только SELECT по целевому request_id и сводка outbox. Результат: lead id=9, environment=PRODUCTION, consent_journal row present, linked outbox row absent. В outbox имеется только один старый state=sent; для целевой заявки состояния доставки нет.
+- Непосредственная причина отсутствия уведомления в MAX подтверждена: обработчику очереди нечего отправлять для этой заявки, поскольку связанная запись outbox отсутствует. Это не доказывает сбой MAX API или Cron. По доступным журналам нельзя доказать, почему историческая запись outbox отсутствует.
+- Владелец сообщил, что свежий SQL-экспорт сохранён в указанной папке, однако проверка D: показала, что gv3310mail.sql там отсутствует. Во всей папке проекта найден только прежний дамп от 2026-11-24, который не содержит текущую базу и не подходит как точка восстановления. В phpMyAdmin попытка экспорта ранее завершилась ERR_BLOCKED_BY_CLIENT.
+- БД не изменялась; очередь не восстановлена, MAX-сообщение не отправлялось, новую заявку не создавали. До наличия и проверки свежего SQL-дампа на D: INSERT в outbox запрещён регламентом резервирования.
+- Следующий шаг: поместить полный свежий SQL-экспорт по точному пути D:\Максим\Memory\Projects\BANGER.SU\Work\2026-12-04\Online-leads-recovery\gv3310mail.sql либо указать фактический путь. После проверки 5 таблиц, размеров и SHA256 восстановить только запись outbox для lead_id=9; затем дождаться штатного Cron, проверить MAX API/статус и запросить у владельца подтверждение получения. Новую заявку не создавать.
+
+## 08.12.2026 — LiteHost staging checkpoint / export workflow correction
+- Владелец отметил, что Codex раньше самостоятельно сохранял дампы. Ошибка была на моей стороне: экспорт открыл системное окно сохранения, а я не сверил ранее использованный путь и не нашёл уже сохранённый файл до обращения к владельцу.
+- Найден фактически сохранённый дамп: Work/2026-12-02/Online-leads-P0/gv3310mail (1).sql, 49,881 bytes, SHA-256 82A7F24208FAA2C3C84681D75DBD58E5319FF5AA914EBFA346D4A29C23849427. Структура содержит 5 таблиц, INSERT для каждой, 2 триггера. Данные заявок не просматривались. Локальной СУБД для restore drill нет; восстановление не подтверждено.
+- ISPmanager: ramzolotnik.ru указывает на www/ramzolotnik.ru, сертификат Let’s Encrypt получен, в корне только заглушка 5.03 KB, список БД пуст. Форма создания БД закрыта без отправки; default remote access не включён/не создано ничего.
+- Блокер: текущий frontend release gate принимает только https://banger.su/leads.php; тестовый endpoint ramzolotnik будет отвергнут. Не отправлять формы в production. Нужен изолированный staging build с analytics=false, protected/noindex, TEST DB и отдельным тестовым MAX bot/recipient.
+- Production, SpaceWeb, DNS и действующая база не менялись. Полная миграция и end-to-end MAX test не завершены.
+- Подробная точка продолжения: Work/2026-12-08-LiteHost-Migration/MIGRATION_STATUS_2026-12-08.md.

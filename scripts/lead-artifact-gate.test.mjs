@@ -8,6 +8,7 @@ const endpoint = 'https://banger.su/leads.php'
 check(leadArtifactFileAllowed('index.html', '<main>contacts</main>', false), true)
 check(leadArtifactFileAllowed('index.html', '<form></form>', false), false)
 check(leadArtifactFileAllowed('contacts.html', '<section data-release-profile="online-leads"><form></form></section>', true), true)
+check(leadArtifactFileAllowed('contacts.html', '<section data-release-profile="staging-online-leads"><form></form></section>', true), true)
 check(leadArtifactFileAllowed('contacts.html', '<section data-release-profile="visual-contacts"><form></form></section>', true), false)
 check(leadArtifactFileAllowed('contacts.html', '<section data-release-profile="online-leads"><form action="https://evil.example/submit"></form></section>', true), false)
 check(leadArtifactFileAllowed('contacts.html', '<section data-release-profile="online-leads"><form method="post"></form></section>', true), false)

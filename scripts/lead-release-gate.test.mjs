@@ -15,6 +15,7 @@ const { isOnlineLeadReleaseReady } = module.exports
 const validDocument = Object.freeze({ version: 'reviewed-v1', text: 'Reviewed exact text', sha256: 'a'.repeat(64) })
 const validBundle = Object.freeze({ approved: true, documents: Object.freeze({ consent: validDocument, checkbox: validDocument, policy: validDocument }) })
 const endpoint = 'https://banger.su/leads.php'
+const stageEndpoint = 'https://ramzolotnik.ru/leads.php'
 const cases = [
   ['missing endpoint', undefined, '3', validBundle, false],
   ['http endpoint', 'http://banger.su/leads.php', '3', validBundle, false],
@@ -36,7 +37,11 @@ const cases = [
   ['complete reviewed configuration', endpoint, '3', validBundle, true],
 ]
 for (const [name, url, contract, bundle, expected] of cases) assert.equal(isOnlineLeadReleaseReady(url, contract, bundle), expected, name)
-console.log(`Online lead activation gate: ${cases.length} cases PASS`)
+assert.equal(isOnlineLeadReleaseReady(stageEndpoint, '3', validBundle, 'staging'), true, 'exact staging endpoint')
+assert.equal(isOnlineLeadReleaseReady(endpoint, '3', validBundle, 'staging'), false, 'stage must not send to production')
+assert.equal(isOnlineLeadReleaseReady('https://evil.example/leads.php', '3', validBundle, 'staging'), false, 'stage rejects other hosts')
+assert.equal(isOnlineLeadReleaseReady(stageEndpoint, '3', validBundle), false, 'production gate rejects staging endpoint')
+console.log(`Online lead activation gate: ${cases.length + 4} cases PASS`)
 
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex')
 const directory = mkdtempSync(path.join(os.tmpdir(), 'lead-build-documents-'))
@@ -53,6 +58,8 @@ const archive = { approved: true, documents: { consent: testDoc, checkbox: testD
 try {
   assert.deepEqual(buildDocuments.readLeadBuildDocuments({}), { approved: false, documents: null })
   assert.deepEqual(readFixture(archive), archive)
+  assert.deepEqual(readFixture(archive, { NEXT_PUBLIC_STAGE_BUILD: 'true', NEXT_PUBLIC_LEADS_ENDPOINT: stageEndpoint }), archive)
+  assert.throws(() => readFixture(archive, { NEXT_PUBLIC_STAGE_BUILD: 'true' }), /exact LiteHost test endpoint/)
   assert.throws(() => readFixture(archive, { BANGER_LEAD_DOCUMENTS_SHA256: '' }), /pinned/)
   assert.throws(() => readFixture(archive, { BANGER_LEAD_DOCUMENTS_SHA256: '0'.repeat(64) }), /SHA256 mismatch/)
   assert.throws(() => readFixture(archive, { NEXT_PUBLIC_LEADS_ENDPOINT: 'https://example.invalid/leads' }), /endpoint/)
@@ -61,7 +68,7 @@ try {
   assert.throws(() => readFixture({ ...archive, token: 'extra-fixture-field' }), /unapproved/)
   assert.throws(() => readFixture({ ...archive, documents: { ...archive.documents, checkbox: { ...testDoc, text: testText.trimEnd() } } }), /checkbox/)
   assert.throws(() => readFixture({ ...archive, documents: { ...archive.documents, consent: { ...testDoc, version: 'has spaces' } } }), /consent/)
-  console.log('Pinned lead document build input: 10 cases PASS')
+  console.log('Pinned lead document build input: 12 cases PASS')
 } finally {
   unlinkSync(file)
   rmdirSync(directory)

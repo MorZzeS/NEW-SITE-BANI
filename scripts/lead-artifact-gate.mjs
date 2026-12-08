@@ -8,7 +8,7 @@ export function leadArtifactFileAllowed(path, content, enabled) {
   if (!path.endsWith('.html')) return true
   const hasForm = /<form\b/i.test(content)
   if (!enabled && hasForm) return false
-  if (enabled && hasForm && !content.includes('data-release-profile="online-leads"')) return false
+  if (enabled && hasForm && !/data-release-profile="(?:online-leads|staging-online-leads)"/.test(content)) return false
   if (enabled && hasForm && [...content.matchAll(/<(?:form|button|input)\b([^>]*)>/gi)].some(([, attributes]) => /\b(?:form)?action\s*=|\bmethod\s*=/i.test(attributes))) return false
   return true
 }
