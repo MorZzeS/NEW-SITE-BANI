@@ -546,3 +546,11 @@ Worker обновил только lead-artifact-gate.mjs/.test.mjs/check-visual
 - Локальная production-сборка SHA пока временно показывает базовый HEAD 4b76a445; после commit нужна повторная сборка для нового SHA и выкладка только dist-статических файлов, без PHP/.htaccess/закрытых конфигов.
 - Проверки этого этапа: полный production build PASS (163 HTML; profile online-leads; формы, модельные счётчики, посещаемость, Метрика 111684946 после consent); `npm test` PASS; release gate PASS; статические ресурсы 139/139 найдены. Ещё не проверены POST-тест формы/сохранение согласия и outbox, фактическое исполнение production CRON на новом лидe, получение production MAX владельцем, и итоговый браузерный UI после выкладки. Счётчик посещений ожидает первой штатной POST-навигации; тестовые POST намеренно не посылались.
 - Серверный read-token Метрики отсутствует; включена клиентская Метрика по согласию, не заявлять о серверной выгрузке агрегированной статистики.
+## 09.12.2026 — production deployed: 4080ebf
+
+- LiteHost banger.su is serving production SHA 4080ebf427d7336e3d5859ddfd29597b17676b63 from release.json. Live smoke passed for home, catalog, model, articles, robots and populated sitemap.
+- One authorized synthetic test lead was submitted through the hydrated production form. The site confirmed acceptance; owner confirmed the notification arrived in MAX. No historical leads were replayed.
+- Full-page SEO comparison across 163 shared HTML files showed no broad changes to titles, descriptions, canonicals, Open Graph or schema. Indexing and sitemap were restored as requested; Logomonster SEO edits were preserved.
+- Build ZIP and pre-release backup with SHA-256 are on D:; temporary host archive removed. No PHP, .htaccess, DNS or SpaceWeb changes were made by the static deployment.
+- 14 model counters and footer real counters are visible. Cabinet-side Yandex Metrika event receipt and fresh post-submit SQL snapshot were not independently captured and remain unverified.
+- Full report: D:\Максим\Memory\Projects\BANGER.SU\Work\2026-12-09\Production-completion\FINAL_RELEASE_STATUS_4080ebf.md.
