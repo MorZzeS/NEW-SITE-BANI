@@ -26,9 +26,9 @@ export const releasePolicy = Object.freeze({
   onlineLeads: leadsEndpointConfigured,
   staging: isStagingBuild,
   analytics: analyticsConfigured,
-  /** Server-persisted counters stay off until the SpaceWeb endpoint and DB migration are approved. */
+  /** Server-persisted counters stay off until the LiteHost endpoint and DB migration are approved. */
   modelViews: modelViewsConfigured,
-  /** GitHub Pages may show clearly marked demo values; production only reads the private same-origin endpoint. */
+  /** GitHub Pages shows marked demo values; production records document openings via a same-origin aggregate endpoint. */
   visitorStatsDemo,
   visitorStats: visitorStatsConfigured,
   /** Owner-approved supplied color renders are available on supported model cards. */

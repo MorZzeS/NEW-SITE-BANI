@@ -1,6 +1,21 @@
 <?php
 declare(strict_types=1);
 require dirname(__DIR__).'/private/notifier.php';
+require_once dirname(__DIR__).'/private/ca.php';
+// Exercise the file fallback even on runtimes that support CAINFO_BLOB; no network.
+$caBytes=file_get_contents(dirname(__DIR__).'/private/certs/mincifry-ca.pem');
+$caFile=null;
+try {
+ $caFile=privateCaBundleFile($caBytes,['public_root'=>__DIR__]);
+ if (file_get_contents($caFile)!==$caBytes || (fileperms($caFile)&0777)!==0600 ||
+     !pathOutsidePublicRoot($caFile,canonicalPublicRoot(['public_root'=>__DIR__]))) throw new RuntimeException('ca_file_fallback');
+ foreach ([[],['public_root'=>dirname(__DIR__).'/private'],['public_root'=>dirname(__DIR__)]] as $bad) {
+  try { $unexpected=privateCaBundleFile($caBytes,$bad); unlink($unexpected); throw new LogicException('ca_public_file_accepted'); }
+  catch (RuntimeException) {}
+ }
+} finally { if ($caFile!==null) unlink($caFile); }
+if ($caFile===null || file_exists($caFile)) throw new RuntimeException('ca_file_cleanup');
+echo "Private CA file fallback checks: 5 PASS\n";
 $cases=[
  [200,'{"message":{"body":{"mid":"synthetic-message"}}}',0,'sent'],
  [200,'{}',0,'unknown'],[429,'{}',0,'retry'],[401,'{}',0,'dead'],

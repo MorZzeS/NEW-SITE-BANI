@@ -116,7 +116,7 @@ let modelCases = 0
 for (const model of [...saunas, ...homes]) {
   const result = calculate(model, ['outdoor-lamp', 'roof-overhang-light', 'wall-point', 'panoramic-window-600-1800', 'ceiling-height'], { quantities: { 'outdoor-lamp': 3, 'roof-overhang-light': 4, 'wall-point': 2, 'panoramic-window-600-1800': 2, 'ceiling-height': 2 } })
   const includedCeilingHeight = false
-  const expectedSubtotal = 129000
+  const expectedSubtotal = /^Скандинавия(?:\s|$)/i.test(model.name) ? 85000 : 129000
   assert.equal(result.optionsSubtotal, expectedSubtotal)
   assert.equal(result.total, model.priceFrom + expectedSubtotal)
   const quantitiesByOption = Object.fromEntries(result.options.map(item => [item.id, item.quantity]))

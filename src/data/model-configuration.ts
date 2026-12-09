@@ -2,6 +2,33 @@ import type { Home, Sauna } from '@/types'
 
 export type ModelConfigurationRow = { label: string; value: string }
 
+export const SCANDINAVIA_CEILING_TEXT = '210–230 см: 210 см по нижней стороне, 230 см по верхней; входит в базовую стоимость Comfort и Premium'
+export const SCANDINAVIA_CEILING_BENEFITS = 'Высота потолка 210–230 см обеспечивает больше свободного пространства, создаёт удобные условия для работы веником и формирования парового слоя. Комфортный температурный режим зависит также от расположения полков, вентиляции, температуры и влажности.'
+
+/** Approved common Scandinavian base; this does not assign a model to Comfort or Premium. */
+export const scandinaviaBaseRows: ModelConfigurationRow[] = [
+  { label: 'Конструкция', value: 'Каркасная технология, каркас 100 мм' },
+  { label: 'Основание', value: 'Обвязочный брус, лаги, черновой и чистовой пол' },
+  { label: 'Высота потолка', value: SCANDINAVIA_CEILING_TEXT },
+  { label: 'Утепление', value: 'Минеральная вата ISOVER или URSA, 100 мм — в стенах, полу и потолке согласно конструкции модели' },
+  { label: 'Пароизоляция и ветровлагозащита', value: 'Ветровлагозащитная мембрана; пароизоляция согласно конструкции, в парной — фольгированная бумага' },
+  { label: 'Наружная отделка', value: 'Имитация бруса согласно модели' },
+  { label: 'Кровля', value: 'Односкатная крыша, профилированный металлический лист; индивидуальное исполнение — по проекту модели' },
+  { label: 'Внутренняя отделка', value: 'Комната отдыха и помывочная — хвойная вагонка; парная — осиновая вагонка класса А (при наличии соответствующих помещений)' },
+  { label: 'Парная', value: 'Осиновая вагонка класса А и осиновые полки; форма и размер по планировке' },
+  { label: 'Подготовка поверхностей', value: 'Дополнительная шлифовка полов; снятие фасок и обработка острых кромок деревянных элементов' },
+  { label: 'Наличники', value: 'Улучшенные декоративные наличники' },
+  { label: 'Защитная обработка', value: 'Пропитка полов и полков подходящими составами' },
+  { label: 'Печной узел и дымоход', value: 'Проработанный узел с учётом требований пожарной безопасности; единый стандарт безопасности Comfort и Premium' },
+  { label: 'Мебель', value: 'Стол и две лавки — в подарок' },
+  { label: 'Входные ступени', value: 'В подарок' },
+  { label: 'Оформление заказа', value: 'Официальный договор' },
+]
+
+export function isScandinaviaModel(model: Sauna | Home): boolean {
+  return 'series' in model && /^Скандинавия(?:\s|$)/i.test(model.name)
+}
+
 const pending = 'Согласуется при заказе'
 
 export function requiresBaseConfigurationConfirmation(value: string): boolean {
@@ -94,7 +121,7 @@ export function modelBaseConfiguration(model: Sauna | Home): ModelConfigurationR
       ? `${knownStove.replace(/,?\s*(бак[^,]*,?\s*)?и?\s*камни\b/gi, '').replace(/,\s*$/, '')}; точное исполнение — по спецификации модели`
       : 'Печное решение согласуется при заказе'
 
-  return [
+  const rows: ModelConfigurationRow[] = [
     { label: 'Конструкция', value: modelConstruction(model.id) },
     { label: 'Основание', value: 'Обвязочный брус, лаги, черновой и чистовой пол' },
     { label: 'Пароизоляция и ветровлагозащита', value: 'Защитные мембраны согласно технологии строительства' },
@@ -112,5 +139,11 @@ export function modelBaseConfiguration(model: Sauna | Home): ModelConfigurationR
     { label: 'Освещение', value: 'Светильники в комнате отдыха и моечной (при наличии); в парной — два специальных банных светильника по краям, без абажуров' },
     { label: 'Мебель', value: number <= 8 ? 'Стол и две лавки — в подарок' : 'Состав мебели согласуется при заказе' },
     { label: 'Входные ступени', value: 'В подарок' },
+  ]
+  if (!isScandinaviaModel(model)) return rows
+  const commonLabels = new Set(scandinaviaBaseRows.map(row => row.label))
+  return [
+    ...scandinaviaBaseRows,
+    ...rows.filter(row => !commonLabels.has(row.label)),
   ]
 }

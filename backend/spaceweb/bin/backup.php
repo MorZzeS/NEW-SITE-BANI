@@ -5,8 +5,10 @@ require dirname(__DIR__).'/private/readiness.php'; require dirname(__DIR__).'/pr
 $path=null; $db=null;
 try {
  $c=privateConfig(); if (!operationReady($c,'backup')) throw new RuntimeException('disabled'); retentionDurations($c); $key=backupKey($c);
- $dir=realpath($c['backup_dir']??''); $root=realpath(dirname(__DIR__).'/public_html');
- if (!$dir || !$root || str_starts_with($dir.DIRECTORY_SEPARATOR,$root.DIRECTORY_SEPARATOR) || !is_writable($dir)) throw new RuntimeException('private_destination_required');
+ $backupDirectory=$c['backup_dir']??null;
+ if (!is_string($backupDirectory) || $backupDirectory==='') throw new RuntimeException('private_destination_required');
+ $dir=realpath($backupDirectory); $root=canonicalPublicRoot($c);
+ if (!$dir || !pathOutsidePublicRoot($dir,$root) || !is_writable($dir)) throw new RuntimeException('private_destination_required');
  $lock=fopen(__DIR__.'/../private/backup.lock','c'); if (!$lock || !flock($lock,LOCK_EX|LOCK_NB)) throw new RuntimeException('locked');
  $finalName=backupFilename($c['environment'],gmdate('Ymd-His'),bin2hex(random_bytes(8)));
  $path=$dir.'/'.$finalName.'.partial'; $f=fopen($path,'x'); if (!$f || !chmod($path,0600)) throw new RuntimeException('private_file_required');

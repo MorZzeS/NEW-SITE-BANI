@@ -13,8 +13,9 @@ import { trackGoal } from '@/lib/analytics'
 import { withBasePath } from '@/lib/site-path'
 import styles from './EquipmentConfigurator.module.css'
 import { ConfigurationCategoryTitle, ConfigurationOption } from './ConfigurationOption'
+import { ComfortPremiumComparison } from './ComfortPremiumComparison'
 
-const equipmentOptions = enabledEquipmentOptions.filter(option => !exteriorFinishOptionIds.includes(option.id as typeof exteriorFinishOptionIds[number]))
+const equipmentOptions = enabledEquipmentOptions.filter(option => !exteriorFinishOptionIds.includes(option.id as typeof exteriorFinishOptionIds[number])).map(option => option.id === 'ceiling-height' ? { ...option, salePrice: null, description: 'Высота 210–230 см уже включена в базу Скандинавии. Увеличение сверх стандарта рассчитывается после выбора модели и подтверждения размеров и цены.' } : option)
 const popular = ['lamination', 'ermak', 'shower', 'boiler', 'led'].map(id => equipmentOptions.find(option => option.id === id)!)
 const categories = optionCategories.filter(category => equipmentOptions.some(option => option.category === category))
 function price(option: typeof enabledEquipmentOptions[number]) {
@@ -43,7 +44,7 @@ export function EquipmentConfigurator() {
   const [opened, setOpened] = useState<string[]>([])
   const calculatorStarted = useRef(false)
   const formRef = useRef<HTMLDivElement>(null)
-  const selection = equipmentSelection(selectedIds, quantities, { deliveryDistrict, deliveryAddress })
+  const selection = equipmentSelection(selectedIds, quantities, { deliveryDistrict, deliveryAddress, ceilingHeightRequiresConfirmation: true })
   const { selected, knownTotal, unpricedCount, comment } = selection
   const selectedOptionIds = new Set(selected.map(option => option.id))
   const markCalculatorStarted = () => {
@@ -77,7 +78,8 @@ export function EquipmentConfigurator() {
   return <div className={styles.page}>
     <div className={styles.shell}>
       <section className={styles.intro}><p className={styles.eyebrow}>Комплектация / База и ваши дополнения</p><h1>Базовая комплектация</h1><p className={styles.lead}>Комплектация определяется выбранной моделью и исполнением. Дополнительные опции — под ваши пожелания.</p><nav className={styles.sectionNav} aria-label="Разделы комплектации"><a className={styles.jump} href="#equipment-base-title">Что входит</a><a className={styles.jump} href="#equipment-options">Все опции <span aria-hidden="true">↓</span></a><a className={styles.jump} href="#equipment-popular-title">Популярные дополнения</a></nav></section>
-      <section className={styles.base} aria-labelledby="equipment-base-title"><header className={styles.baseHeader}><div><p className={styles.eyebrow}>01 / База</p><h2 id="equipment-base-title">Базовая комплектация мобильных бань</h2><p className={styles.note}>Таблица описывает стандартные мобильные бани. Комплектация домов «Усадьба» определяется отдельно в карточке каждой модели.</p></div><span className={styles.included}>Включено в стоимость</span></header><table className={styles.baseTable}><caption className="sr-only">Стандартная базовая комплектация мобильных бань</caption><tbody>{baseEquipmentRows.map(row => <tr key={row.label}><th scope="row">{row.label}</th><td><span>{row.value}</span>{row.gift && <small className={styles.giftBadge}>В подарок</small>}</td></tr>)}</tbody></table></section>
+      <section className={styles.base} aria-labelledby="equipment-base-title"><header className={styles.baseHeader}><div><p className={styles.eyebrow}>01 / База</p><h2 id="equipment-base-title">Базовая комплектация Скандинавии</h2><p className={styles.note}>Общая база Скандинавия Comfort и Premium. Для Барн и домов сохраняется спецификация конкретной модели.</p></div><span className={styles.included}>Включено в стоимость</span></header><table className={styles.baseTable}><caption className="sr-only">Общая базовая комплектация Скандинавии</caption><tbody>{baseEquipmentRows.map(row => <tr key={row.label}><th scope="row">{row.label}</th><td><span>{row.value}</span>{row.gift && <small className={styles.giftBadge}>В подарок</small>}</td></tr>)}</tbody></table></section>
+      <ComfortPremiumComparison />
       <InteriorExecutionGallery />
     </div>
     <section className={styles.extras} id="equipment-options" aria-labelledby="equipment-options-title"><div className={styles.inner}><p className={styles.eyebrow}>02 / Все дополнительные опции</p><h2 id="equipment-options-title">Сделайте баню под себя</h2><p className={styles.lead}>Добавьте только то, что действительно нужно — от окон и отделки до печи, душевой и инженерии.</p><p className={styles.note}>Текущие продажные цены. Окончательная совместимость и состав работ согласуются при заказе. Откройте категорию и отметьте нужные дополнения.</p>

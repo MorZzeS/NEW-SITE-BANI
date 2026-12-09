@@ -71,6 +71,20 @@ function admitLead(PDO $db, array $d, array $c, string $ipHash, ?callable $fault
 
 /** HTTPS, allowed Origin and readiness have already been checked by the endpoint. */
 function receiveLead(mixed $data, array $c, string $origin, string $remote, callable $connect): array {
+    // Staging is closed unless the exact privately pinned synthetic admission is enabled.
+    if (($c['staging_only']??false)!==false || ($c['synthetic_admission_only']??false)!==false) {
+        $expectedId=$c['synthetic_request_id']??null;
+        $expectedHash=$c['synthetic_payload_sha256']??null;
+        if (!in_array($c['staging_only']??false,[false,true],true) ||
+            ($c['environment']??null)!=='TEST' || ($c['synthetic_admission_only']??false)!==true ||
+            !is_string($expectedId) || !preg_match('/^[A-Za-z0-9_-]{16,80}$/D',$expectedId) ||
+            !is_string($expectedHash) || !preg_match('/^[a-f0-9]{64}$/D',$expectedHash) ||
+            !is_array($data) || !is_string($data['requestId']??null) ||
+            !hash_equals($expectedId,$data['requestId'])) return [403,['ok'=>false]];
+        try { $actualHash=bin2hex(leadPayloadHash($data)); }
+        catch (Throwable) { return [403,['ok'=>false]]; }
+        if (!hash_equals($expectedHash,$actualHash)) return [403,['ok'=>false]];
+    }
     $id=is_array($data)?($data['requestId']??null):null;
     if (!is_string($id) || !preg_match('/^[A-Za-z0-9_-]{16,80}$/D',$id)) {
         return leadResponse('','rejected',false);

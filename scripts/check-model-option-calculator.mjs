@@ -38,6 +38,24 @@ const calculation = compile('src/lib/model-configuration-selection.ts', { '@/lib
 const unitOnly = process.argv.includes('--unit')
 const guidance = compile('src/data/option-guidance.ts')
 const models = [...data.saunas, ...data.homes]
+for (const model of data.saunas) {
+  const ceiling = modelConfig.modelBaseConfiguration(model).find(row => row.label === 'Высота потолка')
+  if (/скандинавия/i.test(model.name)) assert.ok(ceiling?.value.includes('210–230 см') && ceiling.value.includes('базовую стоимость'), `${model.id}: Scandinavia standard ceiling range must be disclosed as included`)
+  else assert.equal(ceiling, undefined, `${model.id}: do not infer Scandinavia ceiling specs for another series`)
+}
+const publicModels = models.filter(model => model.isPublished !== false)
+assert.equal(publicModels.length, 14, 'retain the approved 14 public models')
+assert.equal(publicModels.filter(modelConfig.isScandinaviaModel).length, 13)
+for (const model of publicModels.filter(modelConfig.isScandinaviaModel)) {
+  const rows = modelConfig.modelBaseConfiguration(model)
+  assert.equal(rows.length, new Set(rows.map(row => row.label)).size, 'shared base rows must not duplicate model labels')
+  for (const label of ['Высота потолка', 'Подготовка поверхностей', 'Наличники', 'Защитная обработка', 'Мебель', 'Оформление заказа']) {
+    const value = rows.find(row => row.label === label)?.value
+    assert.ok(value && !modelConfig.requiresBaseConfigurationConfirmation(value), model.id + ': confirmed base row must be visible: ' + label)
+  }
+  assert.match(rows.find(row => row.label === 'Высота потолка').value, /210 см по нижней стороне, 230 см по верхней/)
+  assert.equal(calculation.calculateModelConfiguration(model, []).total, model.priceFrom, 'new base standard must not add a supplement')
+}
 const enabled = optionsData.additionalOptions.filter(option => option.enabled)
 assert.equal(models.length, 31, 'all 25 sauna and 6 home models must be checked')
   assert.equal(enabled.length, 48, 'global option list must contain the historical entries and approved additions/updates')
@@ -160,8 +178,8 @@ assert.equal(items.length, enabled.length - (replanningEligible ? 0 : 1) - finis
   assert.equal(calculated.selectedOptionIds.length, new Set(calculated.selectedOptionIds).size)
   assert.equal(calculated.selectedOptionIds.includes('replanning'), replanningEligible, `${model.id}: standard plan change must be included exactly for eligible saunas`)
   assert.ok(calculated.selectedOptionIds.every(id => ['available', 'unknown'].includes(items.find(item => item.option.id === id)?.status)), `${model.id}: confirmed and estimate-only options can be selected`)
-  assert.equal(calculated.unpricedCount, 3, `${model.id}: pending prices and unpriced district logistics must be disclosed; BG20 upgrades are separately priced`)
-  assert.deepEqual(JSON.parse(JSON.stringify(calculated.individualItems)), ['larch-wash', 'delivery', 'ermak-16-premium-cast-iron'])
+  assert.equal(calculated.unpricedCount, modelConfig.isScandinaviaModel(model) ? 4 : 3, `${model.id}: pending prices, new standard height and district logistics must be disclosed`)
+  assert.deepEqual(JSON.parse(JSON.stringify(calculated.individualItems)), [...(modelConfig.isScandinaviaModel(model) ? ['ceiling-height'] : []), 'larch-wash', 'delivery', 'ermak-16-premium-cast-iron'])
   assert.ok(calculated.selectedOptionIds.includes('onsite-assembly') && !calculated.selectedOptionIds.includes('crane-unload'), `${model.id}: assembly selection must not charge separate crane unloading`)
   assert.ok(calculation.configurationManagerText(calculated).includes('Предварительная сумма без позиций индивидуального расчёта, включая неподтверждённую логистику.'), `${model.id}: manager summary must carry the preliminary-total caveat`)
   assert.equal(calculation.calculateModelConfiguration(model, []).total, model.priceFrom)
@@ -189,17 +207,14 @@ assert.equal(items.length, enabled.length - (replanningEligible ? 0 : 1) - finis
   const heightZero = calculation.calculateModelConfiguration(model, ['ceiling-height'], { quantities: { 'ceiling-height': 0 } })
   assert.deepEqual(JSON.parse(JSON.stringify(heightZero.selectedOptionIds)), defaultFinishIds, '0 cm means no ceiling-height option; only the zero-price standard finish may remain')
   assert.equal(heightZero.optionsSubtotal, 0)
-  if (model.id === 'bg-20') {
-    assert.deepEqual(JSON.parse(JSON.stringify(heightTwo.selectedOptionIds)), [...defaultFinishIds, 'ceiling-height'], 'BG20 +20 cm is a separately selectable option')
-    assert.equal(heightTwo.optionsSubtotal, 44_000)
-    assert.deepEqual(JSON.parse(JSON.stringify(heightOutOfRange.selectedOptionIds)), [...defaultFinishIds, 'ceiling-height'])
-    assert.equal(heightOutOfRange.optionsSubtotal, 44_000)
-  } else {
-    assert.equal(heightTwo.options.find(option => option.id === 'ceiling-height')?.quantity, 2)
-    assert.equal(heightTwo.optionsSubtotal, 44_000, 'the maximum +20 cm option is two 22 000 RUB steps')
-    assert.equal(heightOutOfRange.options.find(option => option.id === 'ceiling-height')?.quantity, 2, 'quantity above +20 cm must be clamped')
-    assert.equal(heightOutOfRange.optionsSubtotal, 44_000)
-  }
+  const scandinavia = modelConfig.isScandinaviaModel(model)
+  const heightRow = heightTwo.options.find(option => option.id === 'ceiling-height')
+  assert.equal(heightRow?.quantity, 2)
+  assert.equal(heightRow.price, scandinavia ? null : 22_000)
+  assert.equal(heightTwo.optionsSubtotal, scandinavia ? 0 : 44_000)
+  assert.equal(heightTwo.unpricedCount, scandinavia ? 1 : 0)
+  assert.equal(heightOutOfRange.options.find(option => option.id === 'ceiling-height')?.quantity, 2)
+  assert.equal(heightOutOfRange.optionsSubtotal, scandinavia ? 0 : 44_000)
   const windowEstimate = calculation.calculateModelConfiguration(model, ['wooden-window-600'])
   assert.deepEqual(JSON.parse(JSON.stringify(windowEstimate.selectedOptionIds)), [...defaultFinishIds, 'wooden-window-600'], `${model.id}: unknown wooden-window compatibility is selectable as an estimate`)
   assert.equal(windowEstimate.total, model.priceFrom + 7_000)
@@ -256,7 +271,7 @@ assert.equal(models.find(model => model.id === 'bg-18').priceFrom, 619000, 'owne
 assert.equal(evidence('bg-19').find(row => row.option === 'boiler').status, 'included')
 assert.equal(evidence('bg-19').find(row => row.option === 'shower').status, 'included')
 for (const id of ['boiler', 'shower', 'wc', 'lamination', 'hidden-wiring', 'external-light', 'decor', 'floor', 'facade-ral', 'ceiling-height', 'outdoor-lighting', 'larch-wash', 'floating-bench', 'aspen-bench', 'steam-bench-oil']) {
-  assert.equal(evidence('bg-20').find(row => row.option === id).status, 'available', `bg-20/${id}: add-on is selectable separately from the base price`)
+  assert.equal(evidence('bg-20').find(row => row.option === id).status, id === 'ceiling-height' ? 'unknown' : 'available', `bg-20/${id}: add-on is selectable separately from the base price`)
 }
 assert.equal(evidence('bg-20').find(row => row.option === 'panoramic-window-600-1800').status, 'unknown', 'BG20 panoramic-window dimensions are not inferred from a generic panoramic-window note')
 const bg20 = models.find(model => model.id === 'bg-20')
@@ -264,7 +279,7 @@ const bg20Base = calculation.calculateModelConfiguration(bg20, [])
 assert.equal(bg20Base.total, 825_000, 'BG20 owner-approved price is the base configuration before add-ons')
 assert.deepEqual(JSON.parse(JSON.stringify(bg20Base.selectedOptionIds)), ['exterior-imitation-board'])
 const bg20Height = calculation.calculateModelConfiguration(bg20, ['ceiling-height'], { quantities: { 'ceiling-height': 2 } })
-assert.equal(bg20Height.total, 869_000, 'BG20 separately adds the confirmed +20 cm option')
+assert.equal(bg20Height.total, 825_000, 'BG20 standard 210–230 cm is included; additional height waits for confirmation')
 const bg20Bench = calculation.calculateModelConfiguration(bg20, ['floating-bench'])
 assert.equal(bg20Bench.total, 837_000, 'BG20 separately adds the owner-priced floating bench')
 assert.equal(evidence('bg-21').find(row => row.option === 'floor').status, 'included')

@@ -2,6 +2,7 @@
 declare(strict_types=1);
 return [
     'environment' => 'TEST', 'enabled' => false, 'dry_run' => true,
+    'public_root' => '', // Required absolute canonical test DocumentRoot; never infer it from a directory name.
     'origins' => [], 'consent_version' => '', 'policy_version' => '',
     'document_bundle_path' => '', 'document_bundle_sha256' => '',
     // Dedicated test bot and authorised test recipient, used only by bin/outbox.php --test.

@@ -67,16 +67,11 @@ if (!is_string($userAgent) || strlen($userAgent) > 512
     modelViewsReply(403, ['ok' => false]);
 }
 
-$configPath = dirname(__DIR__) . '/private/config.php';
-$docroot = realpath($_SERVER['DOCUMENT_ROOT'] ?? '');
-$private = realpath(dirname($configPath));
-if (!$docroot || !$private || str_starts_with($private . DIRECTORY_SEPARATOR, $docroot . DIRECTORY_SEPARATOR) || !is_file($configPath)) {
-    modelViewsReply(503, ['ok' => false]);
-}
-
-require dirname(__DIR__) . '/private/readiness.php';
+$privateDirectory = require __DIR__ . '/backend-bootstrap.php';
+require $privateDirectory . '/readiness.php';
 try {
     $c = privateConfig();
+    if (canonicalPublicRoot($c) !== realpath($_SERVER['DOCUMENT_ROOT'] ?? '')) throw new RuntimeException('public_root_mismatch');
     $origins = $c['origins'] ?? [];
     if (($c['model_views_enabled'] ?? false) !== true
         || ($c['model_views_approved'] ?? false) !== true

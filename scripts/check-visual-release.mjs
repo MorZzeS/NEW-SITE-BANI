@@ -40,9 +40,9 @@ const leadsEnabled = !isGitHubPagesProject && isOnlineLeadReleaseReady(leadsEndp
 if (endpointConfigured && !leadsEnabled) throw new Error('Unsafe lead build: endpoint requires contract 3 and a complete approved document bundle')
 if (isGitHubPagesProject && leadsEnabled) throw new Error('Online leads must remain disabled on GitHub Pages')
 if (isStagingBuild && leadsEnabled && leadsEndpoint !== 'https://ramzolotnik.ru/leads.php') throw new Error('LiteHost staging must use the exact isolated staging lead endpoint')
-if (leadsEnabled && !isStagingBuild && leadsEndpoint !== 'https://banger.su/leads.php') throw new Error('Production lead endpoint must be the reviewed SpaceWeb HTTPS handler')
+if (leadsEnabled && !isStagingBuild && leadsEndpoint !== 'https://banger.su/leads.php') throw new Error('Production lead endpoint must be the configured LiteHost HTTPS handler')
 const sourceFiles = fs.readdirSync('src', { recursive: true }).filter(name => /\.(?:ts|tsx|js|jsx)$/.test(name)).map(name => ({ path: `src/${name}`.replaceAll('\\', '/'), content: fs.readFileSync(path.join('src', name), 'utf8') }))
-if (!sourceLeadTransportAllowed(sourceFiles)) throw new Error('Unsafe lead transport: browser POSTs must use the single gated SpaceWeb lead client')
+if (!sourceLeadTransportAllowed(sourceFiles)) throw new Error('Unsafe lead transport: browser POSTs must use the single gated LiteHost lead client')
 for (const file of sourceFiles) assertNoUnsafeDynamicIframes(file.content, file.path)
 const releaseProfile = leadsEnabled ? (isStagingBuild ? 'staging-online-leads' : 'online-leads') : 'visual-contacts'
 const artifactTextFiles = []
@@ -55,7 +55,7 @@ if (!/const visitorStatsDemo = isGitHubPagesProject/.test(policy) || !policy.inc
 const visitorStatsUi = fs.readFileSync('src/components/analytics/SiteVisitorStats.tsx', 'utf8')
 const modelViewUi = fs.readFileSync('src/components/catalog/ModelViewCount.tsx', 'utf8')
 const footerSource = fs.readFileSync('src/components/layout/Footer.tsx', 'utf8')
-if (!visitorStatsUi.includes('ДЕМО') || !visitorStatsUi.includes("fetch('/metrika-stats.php'") || !visitorStatsUi.includes("credentials: 'omit'") || !visitorStatsUi.includes('text-[10px]') || !visitorStatsUi.includes('sm:text-[11px]') || !modelViewUi.includes('ДЕМО') || !footerSource.includes('<SiteVisitorStats />')) throw new Error('Visitor counters must stay muted, clearly mark preview-only demo data, omit cookies, and hide when the live endpoint is unavailable')
+if (!visitorStatsUi.includes('ДЕМО') || !visitorStatsUi.includes("fetch('/site-visits.php'") || !visitorStatsUi.includes('window.navigator.webdriver') || !visitorStatsUi.includes("credentials: 'omit'") || !visitorStatsUi.includes('text-[10px]') || !visitorStatsUi.includes('sm:text-[11px]') || !modelViewUi.includes('ДЕМО') || !footerSource.includes('<SiteVisitorStats />')) throw new Error('Visitor counters must stay muted, clearly mark preview-only demo data, skip automation, omit cookies, and hide when the live endpoint is unavailable')
 if (!/analytics:\s*analyticsConfigured\b/.test(policy) || !/NEXT_PUBLIC_ANALYTICS_ENABLED/.test(policy) || !/NEXT_PUBLIC_YANDEX_METRIKA_ID/.test(policy) || !/NEXT_PUBLIC_BASE_PATH/.test(policy)) throw new Error('Unsafe release policy: analytics must require the approved production build flags and exclude GitHub Pages')
 const analyticsSource = fs.readFileSync('src/lib/analytics.ts', 'utf8')
 const analyticsGateSource = fs.readFileSync('src/components/privacy/AnalyticsGate.tsx', 'utf8')
@@ -119,7 +119,9 @@ for (const name of htmlFiles) {
   if (name === 'test-leads.html' && !disabledTestRoute) throw new Error('Production test-leads artifact must be non-interactive and noindex')
   if (leadsEnabled && /<form\b/i.test(html)) {
     for (const form of htmlParser.parse(html).querySelectorAll('form')) {
-      for (const kind of ['checkbox', 'consent', 'policy']) verifyRenderedDocument(form, kind, name)
+      // The form renders the short checkbox disclosure. Full consent and policy documents
+      // live on their dedicated public routes and are verified below.
+      verifyRenderedDocument(form, 'checkbox', name)
     }
   }
   if ((isGitHubPagesProject || isStagingBuild) && !/<meta name="robots" content="noindex, (?:no)?follow"/i.test(html)) throw new Error(`Test and staging builds must be noindex: ${name}`)
@@ -145,7 +147,12 @@ if (isStagingBuild) {
   const indexableStagingPage = htmlFiles.find(name => !/<meta\s+name="robots"\s+content="[^"]*noindex/i.test(fs.readFileSync(path.join(root, name), 'utf8')))
   if (indexableStagingPage) throw new Error(`LiteHost staging page is missing noindex metadata: ${indexableStagingPage}`)
   const sitemapFile = path.join(root, 'sitemap.xml')
-  if (!fs.existsSync(sitemapFile) || /<url>/i.test(fs.readFileSync(sitemapFile, 'utf8'))) throw new Error('LiteHost staging sitemap must not list public URLs')
+  if (!fs.existsSync(sitemapFile)) throw new Error('LiteHost staging release must include the production canonical sitemap')
+  const sitemap = fs.readFileSync(sitemapFile, 'utf8')
+  const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gi)].map(match => match[1])
+  if (!sitemapUrls.length || sitemapUrls.some(url => !(url === 'https://banger.su' || url.startsWith('https://banger.su/')) || url.includes('ramzolotnik.ru') || url.includes('/NEW-SITE-BANI/'))) {
+    throw new Error('LiteHost staging sitemap must contain only production canonical URLs, never staging or GitHub Pages URLs')
+  }
 }
 function verifyRenderedDocument(root, kind, name) {
   const elements = root.querySelectorAll(`[data-lead-document="${kind}"]`)
@@ -159,7 +166,11 @@ for (const route of ['privacy', 'politika', 'cookie', 'soglasie-pd', 'soglasie-r
   const html = fs.readFileSync(path.join(root, name), 'utf8')
   if (leadsEnabled && route === 'soglasie-pd') {
     verifyRenderedDocument(htmlParser.parse(html), 'consent', name)
-  } else if (['privacy', 'politika'].includes(route) && (!html.includes('111684946') || !html.includes('отдельного сохранённого выбора посетителя') || !html.includes('подготовка и запуск скачивания PDF'))) {
+  }
+  if (leadsEnabled && route === 'politika') {
+    verifyRenderedDocument(htmlParser.parse(html), 'policy', name)
+  }
+  if (route === 'privacy' && (!html.includes('111684946') || !html.includes('отдельного сохранённого выбора посетителя') || !html.includes('подготовка и запуск скачивания PDF'))) {
     throw new Error('Current privacy page must explain the optional Metrika consent separately from the pinned lead form snapshot')
   } else if (route === 'cookie' && (!html.includes('111684946') || !html.includes('подготовка и запуск скачивания PDF'))) {
     throw new Error('Cookie page must describe the current analytics choice and tracked event categories')

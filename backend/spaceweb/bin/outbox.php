@@ -8,6 +8,7 @@ try {
     if (!is_file($path)) throw new RuntimeException('disabled');
     $c=require $path;
     $environment=outboxEnvironment(array_slice($argv,1),$c);
+    if (!outboxDispatchReady($c)) throw new RuntimeException('outbox_disabled');
     maxAdapterConfiguration($c);
     $lock=fopen(dirname(__DIR__).'/private/outbox.lock','c');
     if (!$lock || !flock($lock,LOCK_EX|LOCK_NB)) throw new RuntimeException('locked');

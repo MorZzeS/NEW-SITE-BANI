@@ -13,7 +13,7 @@ const captured = []
 const { jsPDF: RealPdf } = require('jspdf')
 function CapturingPdf(...args) {
   const doc = new RealPdf(...args), text = doc.text.bind(doc)
-  doc.text = (value, ...rest) => { captured.push(String(value)); return text(value, ...rest) }
+  doc.text = (value, ...rest) => { captured.push(Array.isArray(value) ? value.join('\n') : String(value)); return text(value, ...rest) }
   return doc
 }
 function compile(file, source = fs.readFileSync(path.join(root, file), 'utf8')) {
@@ -38,6 +38,8 @@ const { managerOptionName, isPreliminaryLogisticsEstimate, preliminaryOptionPric
 const { modelOptionAvailability } = load('src/lib/model-option-availability.ts')
 const models = [...data.saunas, ...data.homes]
 const baseConfiguration = load('src/data/model-configuration.ts')
+const scandinaviaModels = models.filter(baseConfiguration.isScandinaviaModel)
+assert.equal(scandinaviaModels.length, 13, 'only the 13 confirmed Scandinavian models share the new base')
 for (const model of models) {
   const rows = baseConfiguration.modelBaseConfiguration(model)
   const values = rows.map(row => row.value).join(' ')
@@ -60,10 +62,10 @@ for (const model of models) {
     }
   } else {
     const construction = rows.find(row => row.label === 'Конструкция').value
-    assert.equal(construction, 'Каркас 100 мм', model.id + ': mobile sauna construction must remain frame-only')
+    assert.equal(construction, baseConfiguration.isScandinaviaModel(model) ? 'Каркасная технология, каркас 100 мм' : 'Каркас 100 мм', model.id + ': mobile sauna construction must remain frame-only')
     assert.match(rows.find(row => row.label === 'Утепление').value, /^Минеральная вата ISOVER или URSA, 100 мм(?:$| —)/, model.id + ': mobile sauna insulation must match the approved specification')
     const furniture = rows.find(row => row.label === 'Мебель')?.value
-    if (Number(model.id.slice(3)) <= 8) assert.match(furniture ?? '', /Стол и две лавки — в подарок/)
+    if (baseConfiguration.isScandinaviaModel(model) || Number(model.id.slice(3)) <= 8) assert.match(furniture ?? '', /Стол и две лавки — в подарок/)
     else if (Number(model.id.slice(3)) <= 27) assert.ok(baseConfiguration.requiresBaseConfigurationConfirmation(furniture ?? ''), model.id + ': unverified furniture must not be called a gift')
   }
   if (model.id === 'bg-28') {
@@ -73,8 +75,8 @@ for (const model of models) {
   }
 }
 assert.equal(models.length, 31)
-assert.equal(options.length, 46)
-assert.equal(new Set(options.map(option => option.id)).size, 46)
+assert.equal(options.length, 49, 'the current option register contains 48 enabled choices and one preserved disabled item')
+assert.equal(new Set(options.map(option => option.id)).size, 49, 'the current option register must not duplicate IDs')
 assert.equal(options.find(option => option.id === 'replanning')?.salePrice, 10000)
 assert.equal(options.find(option => option.id === 'replanning')?.name, 'Изменение стандартной планировки')
 assert.equal(options.find(option => option.id === 'replanning')?.description, 'Изменение стандартной планировки бани по пожеланиям заказчика. Возможность перепланировки согласовывается индивидуально. Дополнительные материалы и сложные конструктивные изменения рассчитываются отдельно.')
@@ -103,7 +105,8 @@ for (const model of models) {
   assert.equal(assembly.total, model.priceFrom + 300_000)
   assert.equal(assembly.selectedOptionIds.includes('crane-unload'), false)
   const assemblyAndCrane = calculate(model, ['crane-unload', 'onsite-assembly'], { deliveryDistrict: 'ramenskoe' })
-  assert.deepEqual(JSON.parse(JSON.stringify(assemblyAndCrane.selectedOptionIds)), ['onsite-assembly'], model.id + ': assembly selection replaces separate crane unloading')
+  const defaultFinishIds = 'series' in model && model.slug !== 'barn-premium' ? ['exterior-imitation-board'] : []
+  assert.deepEqual(JSON.parse(JSON.stringify(assemblyAndCrane.selectedOptionIds)), [...defaultFinishIds, 'onsite-assembly'], model.id + ': assembly selection replaces separate crane unloading while preserving the zero-price base finish')
   assert.equal(assemblyAndCrane.logisticsSubtotal, 300_000)
   assert.ok(configurationManagerText(assembly).includes('ориентир 300 000 ₽'), model.id + ': assembly is presented as an estimate')
   for (const district of ['unknown', 'outside', 'ramenskoe']) {
@@ -114,10 +117,14 @@ for (const model of models) {
       assert.equal(result.logisticsSubtotal, expected)
       assert.equal(result.equipmentSubtotal, 0)
       assert.equal(result.total, model.priceFrom + expected)
-      assert.equal(result.options.length, new Set(ids).size)
-      assert.equal(result.unpricedCount, district === 'ramenskoe' ? 0 : new Set(ids).size)
+      assert.equal(result.options.length, new Set([...defaultFinishIds, ...ids]).size)
+      const expectedUnpricedCount = district === 'ramenskoe' ? 0 : [...new Set(ids)].filter(id => id === 'delivery' || id === 'crane-unload').length
+      assert.equal(result.unpricedCount, expectedUnpricedCount)
       assert.equal(result.individualItems.length, result.unpricedCount)
-      for (const option of result.options) assert.equal(option.price, district === 'ramenskoe' ? (option.id === 'delivery' ? 20000 : 25000) : null)
+      for (const option of result.options) {
+        const expectedOptionPrice = option.id === 'exterior-imitation-board' ? 0 : district === 'ramenskoe' ? (option.id === 'delivery' ? 20000 : 25000) : null
+        assert.equal(option.price, expectedOptionPrice)
+      }
       const global = equipmentSelection(ids, {}, input)
       assert.equal(global.knownTotal, expected)
       assert.equal(global.logisticsSubtotal, expected)
@@ -134,9 +141,16 @@ for (const model of models) {
   for (const steps of [1, 2, 3, 100, -3, NaN, Infinity]) {
     const expected = Number.isFinite(steps) ? Math.max(1, Math.min(2, Math.floor(steps))) : 1
     const result = calculate(model, ['ceiling-height'], { quantities: { 'ceiling-height': steps } })
-    assert.equal(result.options[0].quantity, expected)
-    assert.equal(result.optionsSubtotal, expected * 22000)
+    assert.equal(result.options.find(option => option.id === 'ceiling-height')?.quantity, expected)
+    const scandinavia = baseConfiguration.isScandinaviaModel(model)
+    assert.equal(result.options.find(option => option.id === 'ceiling-height')?.price, scandinavia ? null : 22000)
+    assert.equal(result.optionsSubtotal, scandinavia ? 0 : expected * 22000)
+    assert.equal(result.unpricedCount, scandinavia ? 1 : 0)
+    if (scandinavia) assert.equal(rows.find(row => row.option.id === 'ceiling-height').status, 'unknown')
     assert.equal(equipmentSelection(['ceiling-height'], { 'ceiling-height': steps }).knownTotal, expected * 22000)
+    const scopedEquipment = equipmentSelection(['ceiling-height'], { 'ceiling-height': steps }, { ceilingHeightRequiresConfirmation: true })
+    assert.equal(scopedEquipment.knownTotal, 0)
+    assert.equal(scopedEquipment.unpricedCount, 1)
   }
   const maximal = calculate(model, options.map(option => option.id), { deliveryDistrict: 'outside', deliveryAddress: 'А'.repeat(300), quantities: { 'ceiling-height': 2 } })
   assert.ok(configurationManagerText(maximal, true).length <= 1500, model.id + ': maximal summary must fit legacy: ' + configurationManagerText(maximal, true).length)
@@ -146,7 +160,7 @@ for (const model of models) {
   const sanitary = calculate(model, ['wc'])
   assert.equal(sanitary.optionsSubtotal, rows.find(row => row.option.id === 'wc').status === 'included' ? 0 : 20600)
   const included = rows.filter(row => row.status === 'included').map(row => row.option.id)
-  assert.equal(calculate(model, included).options.length, 0, 'included options cannot be paid twice')
+  assert.equal(calculate(model, included).options.length, defaultFinishIds.length, 'included options cannot be paid twice; only the zero-price base finish may remain')
   assert.equal(calculate(model, [], { promotionalDiscount: true }).discount, 'series' in model ? 15000 : 0)
 }
 const addressOnly = equipmentSelection([], {}, { deliveryDistrict: 'outside', deliveryAddress: 'Адрес без выбранных услуг' })
@@ -184,13 +198,22 @@ assert.ok(formSource.indexOf('mergeManagerComment(comment.trim(), managerConfigu
 const { createModelPdf } = load('src/lib/model-pdf.ts')
 const font = fs.readFileSync(path.join(root, 'public/fonts/NotoSans-Regular.ttf')).toString('base64')
 let pdfCases = 0
-for (const district of ['unknown', 'outside', 'ramenskoe']) {
+for (const pdfModel of [scandinaviaModels[0], models.find(model => model.id === 'bg-28'), data.homes[0]]) for (const district of ['unknown', 'outside', 'ramenskoe']) {
   captured.length = 0
-  const configuration = calculate(models[0], ['delivery', 'crane-unload', 'ceiling-height', 'tray', 'wooden-window-600', 'wooden-window-400', 'larch-wash', 'replanning'], { deliveryDistrict: district, deliveryAddress: 'Адрес участка 10', quantities: { 'ceiling-height': 2 } })
-  const doc = createModelPdf(models[0], configuration, { font, images: {} }, new Date('2026-11-03T12:00:00Z'))
-  const text = captured.join('\n').replace(/[\u00a0\u202f]/g, ' ')
-  for (const fragment of ['Адрес участка 10', 'Доставка', 'Разгрузка краном', 'Деревянное окно 600', 'Деревянное окно 400', 'Душевой поддон', 'Изменение стандартной планировки', 'Дополнительное оборудование', 'Доставка и адрес', '10 000', '44 000', configuration.total.toLocaleString('ru-RU').replace(/[\u00a0\u202f]/g, ' ')]) assert.ok(text.includes(fragment), district + ': PDF missing ' + fragment)
-  assert.equal(configuration.options.find(option => option.id === 'replanning')?.price, 10000, district + ': PDF must use the approved plan-change amount')
+  const configuration = calculate(pdfModel, ['delivery', 'crane-unload', 'ceiling-height', 'tray', 'wooden-window-600', 'wooden-window-400', 'larch-wash', 'replanning'], { deliveryDistrict: district, deliveryAddress: 'Адрес участка 10', quantities: { 'ceiling-height': 2 } })
+  const doc = createModelPdf(pdfModel, configuration, { font, images: {} }, new Date('2026-11-03T12:00:00Z'))
+  const text = captured.join(' ').replace(/\s+/g, ' ')
+  for (const fragment of ['Адрес участка 10', 'Доставка', 'Разгрузка краном', 'Деревянное окно 600', 'Деревянное окно 400', 'Душевой поддон', 'Дополнительное оборудование', 'Доставка и адрес', configuration.total.toLocaleString('ru-RU').replace(/[\u00a0\u202f]/g, ' ')]) assert.ok(text.includes(fragment), pdfModel.id + '/' + district + ': PDF missing ' + fragment)
+  const scandinavia = baseConfiguration.isScandinaviaModel(pdfModel)
+  assert.equal(configuration.options.find(option => option.id === 'ceiling-height')?.price, scandinavia ? null : 22000)
+  if (scandinavia) {
+    assert.ok(text.replace(/\s+/g, ' ').includes(baseConfiguration.SCANDINAVIA_CEILING_TEXT.replaceAll('–', '-')), 'Scandinavian base ceiling must reach PDF')
+    assert.ok(!text.includes('44 000'), 'Scandinavian ceiling must not add the historical surcharge')
+  } else assert.ok(text.includes('44 000'), 'Barn/home PDF must retain the historical ceiling surcharge')
+  if ('series' in pdfModel && pdfModel.slug !== 'barn-premium') {
+    assert.equal(configuration.options.find(option => option.id === 'replanning')?.price, 10000, district + ': PDF must use the approved plan-change amount')
+    assert.ok(text.includes('Изменение стандартной планировки') && text.includes('10 000'))
+  } else assert.ok(!configuration.options.some(option => option.id === 'replanning'), 'Barn Premium/home must retain their existing plan-change exclusion')
   if (configuration.unpricedCount) assert.match(text, /индивидуальный расчёт/i, district + ': missing individual-price warning')
   assert.ok(doc.getNumberOfPages() >= 2)
   assert.ok(doc.output('arraybuffer').byteLength > 10000)

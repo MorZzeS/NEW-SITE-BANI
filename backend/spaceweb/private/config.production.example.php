@@ -2,6 +2,7 @@
 declare(strict_types=1);
 return [
     'environment' => 'PRODUCTION', 'enabled' => false, 'dry_run' => true,
+    'public_root' => '', // Required absolute canonical DocumentRoot, supplied by the actual host configuration.
     'origins' => [], 'consent_version' => '', 'policy_version' => '',
     'document_bundle_path' => '', 'document_bundle_sha256' => '', // Private exact-byte approved bundle, independently pinned.
     'max_recipient_type' => '', 'max_recipient_id' => '', 'max_recipient_approved' => false,

@@ -54,7 +54,8 @@ function maxAdapterConfiguration(array $c): array {
     require_once __DIR__.'/readiness.php';
     if (!readiness($c) || ($c['dry_run']??true)!==false || ($c['notify_enabled']??false)!==true ||
         ($c['max_tls_public_ca_verified']??false)!==true) throw new RuntimeException('notifier_disabled');
-    if (!function_exists('curl_init') || !defined('CURLOPT_CAINFO_BLOB')) throw new RuntimeException('curl_unavailable');
+    if (!function_exists('curl_init') || (!defined('CURLOPT_CAINFO_BLOB') && !defined('CURLOPT_CAINFO'))) throw new RuntimeException('curl_unavailable');
+    if (!defined('CURLOPT_CAINFO_BLOB') && (!is_writable(__DIR__) || !pathOutsidePublicRoot(__DIR__,canonicalPublicRoot($c)))) throw new RuntimeException('ca_private_path');
     return maxDestination($c)+['ca'=>combinedPublicCa($c)];
 }
 function notifyMax(array $lead, array $c): array {
@@ -62,12 +63,18 @@ function notifyMax(array $lead, array $c): array {
     $adapter=maxAdapterConfiguration($c);
     $text=$lead['notification_text']??null;
     if (!is_string($text) || $text==='' || !mb_check_encoding($text,'UTF-8') || strlen(mb_convert_encoding($text,'UTF-16LE','UTF-8'))>8000) throw new RuntimeException('message_invalid');
+    $h=null; $caFile=null;
+    try {
+    $caOption=defined('CURLOPT_CAINFO_BLOB') ? constant('CURLOPT_CAINFO_BLOB') : CURLOPT_CAINFO;
+    $caValue=$adapter['ca'];
+    if (!defined('CURLOPT_CAINFO_BLOB')) $caValue=$caFile=privateCaBundleFile($adapter['ca'],$c);
     $h = curl_init('https://platform-api2.max.ru/messages?'.$adapter['recipient'].'&disable_link_preview=true');
-    curl_setopt_array($h, [CURLOPT_POST=>true, CURLOPT_POSTFIELDS=>json_encode(['text'=>$text], JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE),
+    if ($h===false) throw new RuntimeException('curl_unavailable');
+    if (!curl_setopt_array($h, [CURLOPT_POST=>true, CURLOPT_POSTFIELDS=>json_encode(['text'=>$text], JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE),
         CURLOPT_HTTPHEADER=>['Authorization: '.$adapter['token'], 'Content-Type: application/json'],
         CURLOPT_RETURNTRANSFER=>true, CURLOPT_CONNECTTIMEOUT=>5, CURLOPT_TIMEOUT=>15,
-        CURLOPT_CAINFO_BLOB=>$adapter['ca'], CURLOPT_SSL_VERIFYPEER=>true, CURLOPT_SSL_VERIFYHOST=>2, CURLOPT_FOLLOWLOCATION=>false,
-        CURLOPT_PROTOCOLS=>CURLPROTO_HTTPS, CURLOPT_MAXFILESIZE=>65536]);
+        $caOption=>$caValue, CURLOPT_SSL_VERIFYPEER=>true, CURLOPT_SSL_VERIFYHOST=>2, CURLOPT_FOLLOWLOCATION=>false,
+        CURLOPT_PROTOCOLS=>CURLPROTO_HTTPS, CURLOPT_MAXFILESIZE=>65536])) throw new RuntimeException('curl_configuration');
     // Maintained system public CA bundle PLUS fingerprint-pinned official public root; no bypass.
     $body='';
     curl_setopt($h, CURLOPT_WRITEFUNCTION, static function($handle, string $chunk) use (&$body): int {
@@ -75,8 +82,11 @@ function notifyMax(array $lead, array $c): array {
         $body.=$chunk; return strlen($chunk);
     });
     curl_exec($h); $error = curl_errno($h); $status = (int)curl_getinfo($h, CURLINFO_RESPONSE_CODE);
-    curl_close($h);
     return deliveryOutcome($status, is_string($body) ? $body : '', $error);
+    } finally {
+        if ($h instanceof CurlHandle) curl_close($h);
+        if ($caFile!==null && !unlink($caFile)) throw new RuntimeException('ca_private_cleanup');
+    }
 }
 function runOutbox(PDO $db, string $environment, callable $notify): bool {
     $db->beginTransaction();

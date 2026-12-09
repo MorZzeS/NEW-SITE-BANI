@@ -17,6 +17,9 @@ const selection = load('src/lib/equipment-selection.ts', id => {
   if (id === '@/lib/exterior-finishes') return exteriorFinishes
   throw new Error('Unexpected equipment selection dependency: ' + id)
 })
+const genericHeight = selection.equipmentSelection(['ceiling-height'], { 'ceiling-height': 2 }, { ceilingHeightRequiresConfirmation: true })
+assert.equal(genericHeight.knownTotal, 0, 'unscoped calculator must not charge for height before the model is confirmed')
+assert.equal(genericHeight.unpricedCount, 1)
 const ids = source.additionalOptions.filter(o => o.enabled).map(o => o.id)
 assert.equal(ids.length, 48)
 assert.equal(selection.equipmentSelection([...ids, ...ids, 'invalid']).selected.length, 39)
@@ -99,7 +102,7 @@ contactState = []
 assert(!renderContacts({}).some(node => node.type === 'button'), 'Empty selection has no copy control')
 console.log(`PASS: ${ids.length} selectable options (${source.additionalOptions.filter(option => option.enabled && option.salePrice > 0).length} active paid); protected historical prices, owner-approved overrides/additions, district-dependent logistics, deduplication, unpriced items, comment limit; contact-only selection transfer and clipboard success/failure. No real requests sent.`)
 
-const baseData=load('src/data/equipment.ts');let uiHook=0;const uiState=[[],{},'unknown','',[]];
+const baseData=load('src/data/equipment.ts', id => { if (id === '@/data/model-configuration') return load('src/data/model-configuration.ts'); throw Error(id) });let uiHook=0;const uiState=[[],{},'unknown','',[]];
 const uiReact={useState: initial=>{const n=uiHook++;return [uiState[n]??initial,next=>{uiState[n]=typeof next==='function'?next(uiState[n]):next}]},useRef:value=>({current:value})};
 const ui=load('src/components/catalog/EquipmentConfigurator.tsx',id=>{
  if(id==='react')return uiReact;
@@ -116,11 +119,13 @@ const ui=load('src/components/catalog/EquipmentConfigurator.tsx',id=>{
  if(id==='./DeliveryFields')return {DeliveryFields:'test-delivery-fields'};
  if(id==='./ConfigurationOption')return {ConfigurationCategoryTitle:props=>jsx('span',{children:props.name}),ConfigurationOption:props=>jsx('article',{children:jsx('input',{type:'checkbox','aria-label':'Добавить: '+props.option.name,onChange:props.onToggle})})};
  if(id==='./InteriorExecutionGallery')return {InteriorExecutionGallery:'test-interior-gallery'};
+ if(id==='./ComfortPremiumComparison')return {ComfortPremiumComparison:()=>jsx('section',{'data-comfort-premium-comparison':true})};
  if(id.endsWith('.module.css'))return {default:new Proxy({},{get:(_,key)=>String(key)})};
  throw new Error(id);
 });
 function renderUI(){uiHook=0;return nodes(ui.EquipmentConfigurator())}
 function snapshot(){const all=renderUI(),summary=all.find(n=>n.props?.['data-selected-count']!==undefined),form=all.find(n=>n.type==='test-form');return {all,summary,form}}
+assert(snapshot().all.some(node=>node.props?.['data-comfort-premium-comparison']), 'the approved Comfort/Premium comparison must appear on the equipment page')
 for(const id of ['floor','decor','ermak']){const state=snapshot();const option=source.additionalOptions.find(o=>o.id===id);const input=state.all.find(n=>n.type==='input'&&n.props['aria-label']==='Добавить: '+option.name);input.props.onChange()}
 let rendered=snapshot();assert.equal(rendered.summary.props['data-selected-count'],3);assert.equal(rendered.summary.props['data-additional-total'],33400);assert(rendered.form.props.configurationNote.includes('Проливной пол'));
 const remove=rendered.all.find(n=>n.type==='button'&&n.props['aria-label']==='Убрать: Печь Ермак 12 ПС');remove.props.onClick();rendered=snapshot();assert.equal(rendered.summary.props['data-selected-count'],2);assert.equal(rendered.summary.props['data-additional-total'],33400);

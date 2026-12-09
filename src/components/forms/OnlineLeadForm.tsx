@@ -5,6 +5,7 @@ import { publishedSaunas as saunas, publishedHomes as homes, siteSettings } from
 import { leadContract, leadDocumentBundle, verifyLeadDocumentBundle, consentEvidence } from '@/lib/lead-consent'
 import { leadEndpoint, sendLead, LeadSubmissionError, type Lead } from '@/lib/leads'
 import { leadAttemptMarker, discardRejectedLeadAttempt } from '@/lib/lead-attempt'
+import { releasePolicy } from '@/lib/release-policy'
 import { calculateModelConfiguration, configurationManagerText, mergeManagerComment, type ModelConfigurationCalculation } from '@/lib/model-configuration-selection'
 import type { DeliveryDistrict } from '@/lib/logistics'
 import { resolveLeadContext } from '@/lib/lead-context'
@@ -22,7 +23,7 @@ export function OnlineLeadForm({ modelName, configurationNote, configurationDeta
   const [name, setName] = useState(''), [phone, setPhone] = useState(''), [comment, setComment] = useState('')
   const [consent, setConsent] = useState(false), [ready, setReady] = useState(false)
   const [error, setError] = useState(''), [busy, setBusy] = useState(false)
-  const [result, setResult] = useState<{ status: 'sent' | 'accepted'; requestId: string } | null>(null)
+  const [result, setResult] = useState(false)
   const [context, setContext] = useState<Pick<Lead, 'source'|'article'|'modelKind'|'promotion'|'model'|'page'>>({ model: modelName || '', page: '' })
   const started = useRef(Date.now()), pending = useRef(false), attempt = useRef<Lead | null>(null)
   const [locked, setLocked] = useState(false)
@@ -35,11 +36,19 @@ export function OnlineLeadForm({ modelName, configurationNote, configurationDeta
     const marker = leadAttemptMarker()
     if (marker) {
       setLocked(true)
-      if (marker.state === 'accepted' || marker.state === 'sent') setResult({ status: marker.state, requestId: marker.requestId })
-      else setError(`Предыдущая попытка: ${marker.requestId || 'номер недоступен'}. Для уточнения свяжитесь с нами. Повторная отправка отключена.`)
+      if (marker.state === 'accepted' || marker.state === 'sent') setResult(true)
+      else setError('Не удалось подтвердить приём предыдущего обращения. Не отправляйте его повторно; позвоните нам или напишите в MAX.')
     }
     let cancelled = false
-    if (leadContract === 3 && location.protocol === 'https:' && /^https:\/\//.test(leadEndpoint)) {
+    let endpointMatchesCurrentOrigin = false
+    try {
+      const endpointOrigin = new URL(leadEndpoint).origin
+      const expectedOrigin = releasePolicy.staging ? 'https://ramzolotnik.ru' : 'https://banger.su'
+      endpointMatchesCurrentOrigin = location.origin === expectedOrigin && endpointOrigin === location.origin
+    } catch { endpointMatchesCurrentOrigin = false }
+    if (!endpointMatchesCurrentOrigin) {
+      setReady(false)
+    } else if (leadContract === 3 && location.protocol === 'https:' && /^https:\/\//.test(leadEndpoint)) {
       void verifyLeadDocumentBundle().then(() => { if (!cancelled) setReady(true) }).catch(() => { if (!cancelled) setReady(false) })
     } else if (leadContract !== 3) {
       setReady(location.protocol === 'https:' && /^https:\/\//.test(leadEndpoint))
@@ -96,12 +105,15 @@ export function OnlineLeadForm({ modelName, configurationNote, configurationDeta
       }
       const response = await sendLead(attempt.current)
       if (!response) throw new Error('Сервер не подтвердил сохранение заявки.')
-      setResult(response)
+      setResult(true)
       trackGoal('lead_success')
       setLocked(true)
     } catch (cause) {
-      setRejected(cause instanceof LeadSubmissionError && cause.state === 'rejected')
-      setError(cause instanceof Error ? cause.message : 'Не удалось подтвердить приём заявки. Свяжитесь с нами.')
+      const definitelyRejected = cause instanceof LeadSubmissionError && cause.state === 'rejected'
+      setRejected(definitelyRejected)
+      setError(definitelyRejected
+        ? 'Заявка не принята. Проверьте данные или свяжитесь с нами по телефону или в MAX.'
+        : 'Не удалось подтвердить приём заявки. Не отправляйте её повторно; позвоните нам или напишите в MAX.')
       if (leadAttemptMarker()) setLocked(true)
     } finally { pending.current = false; setBusy(false) }
   }
@@ -113,10 +125,8 @@ export function OnlineLeadForm({ modelName, configurationNote, configurationDeta
     displayed.promotion,
   ].filter(Boolean).join('\n')
   return <section className="glass rounded-2xl p-5 sm:p-8" tabIndex={-1} aria-label="Заявка на консультацию" data-release-profile="online-leads">
-    {result ? <div role="status" className="space-y-2 text-cream ym-hide-content" data-lead-success>
-      <h3 className="text-xl font-bold text-gold-300">Спасибо за вашу заявку!</h3>
-      <p>Наш менеджер свяжется с вами в ближайшее время, чтобы обсудить детали, ответить на ваши вопросы и помочь с выбором комплектации.</p>
-      <p className="text-sm text-cream/70">{result.status === 'sent' ? 'Уведомление менеджеру доставлено в MAX.' : 'Заявка принята и сохранена сервером. Уведомление менеджеру ожидает доставки.'} Номер заявки: {result.requestId}</p>
+    {result ? <div role="status" className="text-cream ym-hide-content" data-lead-success>
+      <p>Спасибо за вашу заявку! Наш менеджер свяжется с вами в ближайшее время.</p>
     </div> : <>
       <h2 className="text-2xl font-bold text-cream mb-3">Свяжитесь с нами</h2>
       <p className="text-sm text-cream/70 mb-4">Оставьте заявку — менеджер подтвердит комплектацию, совместимость опций и итоговую стоимость.</p>
@@ -132,13 +142,12 @@ export function OnlineLeadForm({ modelName, configurationNote, configurationDeta
         <div className="lead-honeypot" aria-hidden="true"><label>Website<input className="ym-disable-keys" name="website" tabIndex={-1} autoComplete="off" /></label></div>
         {documents ? <>
           <label className="flex gap-3 text-xs text-cream/70 items-start"><input type="checkbox" required checked={consent} onChange={e => setConsent(e.target.checked)} /><ApprovedLeadText kind="checkbox" document={documents.checkbox} /></label>
-          <details><summary>Согласие на обработку данных</summary><p className="text-sm"><ApprovedLeadText kind="consent" document={documents.consent} /></p></details>
-          <details><summary>Политика по заявке (редакция 11.11.2026)</summary><p className="text-sm"><ApprovedLeadText kind="policy" document={documents.policy} /></p></details>
+          <p className="text-xs text-cream/60">Документы: <a className="text-gold-400 underline underline-offset-2" href={withBasePath('/soglasie-pd')} target="_blank" rel="noopener noreferrer">согласие</a><span aria-hidden="true"> · </span><a className="text-gold-400 underline underline-offset-2" href={withBasePath('/politika')} target="_blank" rel="noopener noreferrer">политика</a></p>
         </> : <label className="flex gap-3 text-xs text-cream/70 items-start"><input type="checkbox" required checked={consent} onChange={e => setConsent(e.target.checked)} /><span>{LEGAL_CONSENT_TEXT} <a className="text-gold-400 underline underline-offset-2" href={withBasePath('/soglasie-pd')} target="_blank" rel="noopener noreferrer">Согласие</a> · <a className="text-gold-400 underline underline-offset-2" href={withBasePath('/politika')} target="_blank" rel="noopener noreferrer">Политика</a></span></label>}
       </fieldset>
       <button type="submit" disabled={!ready || !consent || busy || locked} className="btn-primary w-full justify-center disabled:opacity-60">{busy ? 'Отправляем заявку…' : attempt.current ? 'Повторить исходную заявку' : 'Отправить заявку'}</button>
       </form>
-      {error && <p role="alert" className="mt-3 text-sm text-cream ym-hide-content">{error}{attempt.current && ` Номер: ${attempt.current.requestId}`}</p>}
+      {error && <p role="alert" className="mt-3 text-sm text-cream ym-hide-content">{error}</p>}
       {rejected && <button type="button" className="btn-secondary mt-3" onClick={() => { if (discardRejectedLeadAttempt()) { attempt.current = null; started.current = Date.now(); setRejected(false); setError('') } }}>Изменить данные непринятой заявки</button>}
     </>}
     <div className="flex flex-wrap gap-4 mt-5 text-sm text-gold-400"><a href={`tel:${siteSettings.phone}`}>{siteSettings.phoneDisplay}</a><a href={`tel:${siteSettings.phone2}`}>{siteSettings.phoneDisplay2}</a><a href={siteSettings.max} target="_blank" rel="noopener noreferrer">MAX</a><a href={siteSettings.telegram} target="_blank" rel="noopener noreferrer">Telegram</a></div>

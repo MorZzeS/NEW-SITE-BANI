@@ -1,7 +1,8 @@
 import { deliveryDistrictLabel, isLogisticsOption, isPreliminaryLogisticsEstimate, managerOptionName, normalizeDeliveryAddress, normalizeDeliveryDistrict, preliminaryOptionPriceText, resolveOptionPrice, type DeliveryDistrict } from '@/lib/logistics'
 import { additionalOptions } from '@/data/options'
 import { DEFAULT_EXTERIOR_FINISH_ID, exteriorFinishOptionIds } from '@/lib/exterior-finishes'
-export const enabledEquipmentOptions = additionalOptions.filter(option => option.enabled)
+export type EquipmentOption = Omit<typeof additionalOptions[number], 'salePrice'> & { salePrice: number | null }
+export const enabledEquipmentOptions: EquipmentOption[] = additionalOptions.filter(option => option.enabled)
 export { DEFAULT_EXTERIOR_FINISH_ID, exteriorFinishOptionIds } from '@/lib/exterior-finishes'
 export function isExteriorFinishOption(id: string): boolean {
   return (exteriorFinishOptionIds as readonly string[]).includes(id)
@@ -40,11 +41,11 @@ export function normalizeOptionIds(ids: readonly string[]): string[] {
 export function toggleEquipmentOption(ids: readonly string[], id: string): string[] {
   return ids.includes(id) ? normalizeOptionIds(ids.filter(value => value !== id)) : normalizeOptionIds([...ids, id])
 }
-export function equipmentSelection(ids: readonly string[], quantities: Readonly<Record<string, number>> = {}, logistics: { deliveryDistrict?: DeliveryDistrict; deliveryAddress?: string } = {}) {
+export function equipmentSelection(ids: readonly string[], quantities: Readonly<Record<string, number>> = {}, logistics: { deliveryDistrict?: DeliveryDistrict; deliveryAddress?: string; ceilingHeightRequiresConfirmation?: boolean } = {}) {
   const deliveryDistrict = normalizeDeliveryDistrict(logistics.deliveryDistrict)
   const deliveryAddress = normalizeDeliveryAddress(logistics.deliveryAddress)
   const uniqueIds = new Set(normalizeOptionIds(ids))
-  const selected = enabledEquipmentOptions.filter(option => uniqueIds.has(option.id) && normalizeOptionQuantity(option, quantities[option.id]) > 0).map(option => ({ ...option, salePrice: resolveOptionPrice(option, deliveryDistrict), kind: isLogisticsOption(option.id) ? 'logistics' as const : 'equipment' as const, quantity: normalizeOptionQuantity(option, quantities[option.id]) }))
+  const selected = enabledEquipmentOptions.filter(option => uniqueIds.has(option.id) && normalizeOptionQuantity(option, quantities[option.id]) > 0).map(option => ({ ...option, salePrice: option.id === 'ceiling-height' && logistics.ceilingHeightRequiresConfirmation ? null : resolveOptionPrice(option, deliveryDistrict), kind: isLogisticsOption(option.id) ? 'logistics' as const : 'equipment' as const, quantity: normalizeOptionQuantity(option, quantities[option.id]) }))
   const subtotal = (kind?: string) => selected.filter(option => !kind || option.kind === kind).reduce((sum, option) => sum + (option.salePrice ?? 0) * option.quantity, 0)
   const knownTotal = subtotal(), equipmentSubtotal = subtotal('equipment'), logisticsSubtotal = subtotal('logistics')
   const unpricedCount = selected.filter(option => option.salePrice === null).length

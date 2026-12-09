@@ -110,6 +110,28 @@ function isFetchCall(node) {
   return ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === 'fetch'
 }
 
+function isApprovedSiteVisitPost(call) {
+  if (call.arguments.length !== 2) return false
+  const [target, options] = call.arguments
+  if (!(ts.isStringLiteral(target) || ts.isNoSubstitutionTemplateLiteral(target)) || target.text !== '/site-visits.php') return false
+  if (!hasOnlyObjectProperties(options, ['method', 'mode', 'credentials', 'cache', 'referrerPolicy', 'headers'])) return false
+  if (propertyString(options, 'method') !== 'POST'
+      || propertyString(options, 'mode') !== 'same-origin'
+      || propertyString(options, 'credentials') !== 'omit'
+      || propertyString(options, 'cache') !== 'no-store'
+      || propertyString(options, 'referrerPolicy') !== 'no-referrer') return false
+  const headers = objectProperty(options, 'headers')
+  return hasOnlyObjectProperties(headers, ['Accept', 'X-Banger-Visit'])
+    && propertyString(headers, 'Accept') === 'application/json'
+    && propertyString(headers, 'X-Banger-Visit') === '1'
+}
+
+function isApprovedSourceSiteVisitPost(file, call) {
+  const normalizedPath = file.path.replaceAll('\\', '/')
+  return (normalizedPath === 'src/components/analytics/SiteVisitorStats.tsx'
+    || normalizedPath.endsWith('/src/components/analytics/SiteVisitorStats.tsx')) && isApprovedSiteVisitPost(call)
+}
+
 function isUnsupportedFetchAccessCall(node) {
   if (!ts.isCallExpression(node)) return false
   const expression = node.expression
@@ -184,12 +206,13 @@ function isSafeCompiledGetTarget(file, call, source) {
 }
 
 /**
- * Keep lead and aggregate-model-count POSTs on their narrowly reviewed clients.
+ * Keep lead and aggregate-counter POSTs on their narrowly reviewed clients.
  * All other application fetches remain GET-only, preventing extra form paths.
  */
 export function sourceLeadTransportAllowed(files) {
   let approvedLeadPostCount = 0
   let approvedModelViewPostCount = 0
+  let approvedSiteVisitPostCount = 0
   let approvedFormCount = 0
   for (const file of files) {
     const scriptKind = /\.(?:tsx|jsx)$/.test(file.path) ? ts.ScriptKind.TSX : /\.(?:js|mjs)$/.test(file.path) ? ts.ScriptKind.JS : ts.ScriptKind.TS
@@ -208,6 +231,7 @@ export function sourceLeadTransportAllowed(files) {
           if (method !== 'POST' || !approvedTarget) allowed = false
           else approvedLeadPostCount++
         } else if (method === 'POST' && isApprovedModelViewPost(file, node)) approvedModelViewPostCount++
+        else if (method === 'POST' && isApprovedSourceSiteVisitPost(file, node)) approvedSiteVisitPostCount++
         else if (method !== 'GET' || !node.arguments[0] || !isSafeSourceGetTarget(node.arguments[0])) allowed = false
       }
       if (isUnsupportedFetchAccessCall(node)) allowed = false
@@ -242,7 +266,7 @@ export function sourceLeadTransportAllowed(files) {
     visit(source)
     if (!allowed) return false
   }
-  return approvedLeadPostCount === 1 && approvedModelViewPostCount === 1 && approvedFormCount === 1
+  return approvedLeadPostCount === 1 && approvedModelViewPostCount === 1 && approvedSiteVisitPostCount <= 1 && approvedFormCount === 1
 }
 
 function isSafeSourceGetTarget(expression) {
@@ -279,6 +303,7 @@ export function compiledLeadEndpointPresent(files, endpoint) {
         } else if (method === 'POST') {
           if (node.arguments[0] && ts.isStringLiteral(node.arguments[0]) && node.arguments[0].text === endpoint) approvedPostCount++
           else if (node.arguments[0] && ts.isStringLiteral(node.arguments[0]) && node.arguments[0].text === '/model-views.php' && isApprovedCompiledModelViewPost(node)) { /* reviewed aggregate counter transport */ }
+          else if (isNextStaticChunk(file.path) && isApprovedSiteVisitPost(node)) { /* source-bound, bodyless aggregate visit counter */ }
           else if (!isNextServerActionPost(file, node)) allowed = false
         } else if (method === 'GET') {
           if (!isSafeCompiledGetTarget(file, node, source)) allowed = false

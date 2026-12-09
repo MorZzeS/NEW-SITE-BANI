@@ -1,14 +1,12 @@
 import { MetadataRoute } from 'next'
 import { publishedSaunas as saunas, publishedHomes as homes, articles } from '@/data'
 import { projects } from '@/data/projects'
-import { releasePolicy } from '@/lib/release-policy'
 
 export const dynamic = 'force-static'
 
 const BASE_URL = 'https://banger.su'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  if (releasePolicy.staging) return []
   const now = new Date().toISOString()
 
   // Static pages

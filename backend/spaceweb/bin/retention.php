@@ -15,7 +15,9 @@ try {
  $db->commit();
  // Backup cleanup is separately enabled and approved; only generated regular files, never symlinks.
  if (($c['backup_cleanup_approved']??false)===true) {
-  $dir=realpath($c['backup_dir']??''); if (!$dir || str_starts_with($dir.DIRECTORY_SEPARATOR,realpath(dirname(__DIR__).'/public_html').DIRECTORY_SEPARATOR)) throw new RuntimeException('private_destination_required');
+  $backupDirectory=$c['backup_dir']??null;
+  if (!is_string($backupDirectory) || $backupDirectory==='') throw new RuntimeException('private_destination_required');
+  $dir=realpath($backupDirectory); if (!$dir || !pathOutsidePublicRoot($dir,canonicalPublicRoot($c))) throw new RuntimeException('private_destination_required');
   foreach (new DirectoryIterator($dir) as $file) if (!$file->isLink() && $file->isFile() && backupBelongsTo($file->getFilename(),$c['environment']) && $file->getMTime()<time()-$durations['backups']) { if (!unlink($file->getPathname())) throw new RuntimeException('cleanup_failed'); }
  }
  echo "retention_completed\n";

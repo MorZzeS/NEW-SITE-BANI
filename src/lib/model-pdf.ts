@@ -126,7 +126,7 @@ export function createModelPdf(model: Sauna | Home, configuration: ModelConfigur
   write(model.name, 19, colors.ink, 1)
   write(`${model.article || model.id} · ${model.size}${model.area ? ` · площадь застройки ${model.area} м²` : ''} · ${date.toLocaleDateString('ru-RU')}`, 8, colors.muted, 3)
 
-  const imageY = y, imageHeight = 38, imageGap = 5, imageWidth = (contentWidth - imageGap) / 2
+  const imageY = y, imageHeight = 30, imageGap = 5, imageWidth = (contentWidth - imageGap) / 2
   addContainedImage(model.image, margin, imageY, imageWidth, imageHeight, 'Фото модели')
   addContainedImage(model.floorPlan, margin + imageWidth + imageGap, imageY, imageWidth, imageHeight, 'Планировка согласуется при заказе')
   y += imageHeight + 3

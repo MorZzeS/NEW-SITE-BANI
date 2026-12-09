@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/paths.php';
 function exactKeys(mixed $value, array $keys): bool {
     if (!is_array($value) || array_is_list($value)) return false;
     $actual=array_keys($value); sort($actual); sort($keys); return $actual===$keys;
@@ -8,8 +9,8 @@ function exactKeys(mixed $value, array $keys): bool {
 function approvedDocuments(array $c): array {
     $path=$c['document_bundle_path']??''; $pin=$c['document_bundle_sha256']??'';
     if (!is_string($path) || !is_string($pin) || !preg_match('/^[a-f0-9]{64}$/D',$pin) || is_link($path) || !is_file($path) || filesize($path)>800000) throw new RuntimeException('archive_missing');
-    $real=realpath($path); $root=realpath(dirname(__DIR__).'/public_html');
-    if (!$real || !$root || str_starts_with($real,$root.DIRECTORY_SEPARATOR)) throw new RuntimeException('archive_public');
+    $root=canonicalPublicRoot($c);
+    if (!pathOutsidePublicRoot($path,$root)) throw new RuntimeException('archive_public');
     $bytes=file_get_contents($path);
     if ($bytes===false || !hash_equals($pin,hash('sha256',$bytes))) throw new RuntimeException('archive_pin');
     $bundle=json_decode($bytes,true,8,JSON_THROW_ON_ERROR);

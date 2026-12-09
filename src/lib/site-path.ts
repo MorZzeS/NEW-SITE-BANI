@@ -1,6 +1,6 @@
 
 
-// Production/SpaceWeb is rooted at /; the isolated GitHub Pages test build
+// Production/LiteHost is rooted at /; the isolated GitHub Pages test build
 // gets its project subpath at build time through next.config.js.
 export const basePath = process.env.NEXT_PUBLIC_BASE_PATH || ''
 

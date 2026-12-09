@@ -5,8 +5,9 @@ header('Cache-Control: no-store');
 header('Referrer-Policy: no-referrer');
 header('X-Content-Type-Options: nosniff');
 
-require dirname(__DIR__) . '/private/readiness.php';
-require dirname(__DIR__) . '/private/metrika-stats.php';
+$privateDirectory = require __DIR__ . '/backend-bootstrap.php';
+require $privateDirectory . '/readiness.php';
+require $privateDirectory . '/metrika-stats.php';
 
 function metrikaStatsReply(int $status, array $value): never {
     http_response_code($status);
@@ -52,6 +53,7 @@ if (!is_string($userAgent) || strlen($userAgent) > 512
 
 try {
     $config = privateConfig();
+    if (canonicalPublicRoot($config) !== realpath($_SERVER['DOCUMENT_ROOT'] ?? '')) throw new RuntimeException('public_root_mismatch');
     $origins = $config['origins'] ?? [];
     $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
     if (($config['environment'] ?? '') !== 'PRODUCTION'
@@ -79,13 +81,6 @@ try {
     $today = (new DateTimeImmutable('now', $timezone))->format('Y-m-d');
     $start = DateTimeImmutable::createFromFormat('!Y-m-d', $periodStart, $timezone);
     if (!$start || $start->format('Y-m-d') !== $periodStart || $periodStart > $today) metrikaStatsReply(503, ['ok' => false]);
-
-    $docroot = realpath($_SERVER['DOCUMENT_ROOT'] ?? '');
-    $private = realpath(dirname(__DIR__) . '/private');
-    $configPath = dirname(__DIR__) . '/private/config.php';
-    if (!$docroot || !$private || str_starts_with($private . DIRECTORY_SEPARATOR, $docroot . DIRECTORY_SEPARATOR) || !is_file($configPath)) {
-        metrikaStatsReply(503, ['ok' => false]);
-    }
 
     $db = operationDb($config);
     $nowUtc = new DateTimeImmutable('now', new DateTimeZone('UTC'));

@@ -10,7 +10,7 @@ function syntheticBundleFile(): array {
     $path=tempnam(sys_get_temp_dir(),'spaceweb-doc-test-');
     $bytes=json_encode(['approved'=>true,'documents'=>syntheticDocuments()],JSON_THROW_ON_ERROR);
     file_put_contents($path,$bytes);
-    return ['document_bundle_path'=>$path,'document_bundle_sha256'=>hash('sha256',$bytes)];
+    return ['public_root'=>__DIR__,'document_bundle_path'=>$path,'document_bundle_sha256'=>hash('sha256',$bytes)];
 }
 function syntheticLead(int $now): array {
     $d=['contractVersion'=>3,'requestId'=>'synthetic-request-12345678','name'=>'Synthetic User','phone'=>'+7 900 000-00-00','model'=>'Synthetic Model','page'=>'https://test.invalid/form','comment'=>'Synthetic only','createdAt'=>DateTimeImmutable::createFromFormat('U.v',sprintf('%.3f',$now/1000))->setTimezone(new DateTimeZone('UTC'))->format('Y-m-d\TH:i:s.v\Z'),'consent'=>true,'website'=>'','startedAt'=>$now-5000,'source'=>'Карточка модели','article'=>'TEST-001','configuration'=>'','promotion'=>'','modelKind'=>'bath','purposeCode'=>'inquiry_response','action'=>'unchecked_checkbox_then_submit'];
