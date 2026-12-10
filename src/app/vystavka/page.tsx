@@ -1,14 +1,16 @@
+import { defaultOpenGraph } from '@/lib/site-metadata'
 import { siteSettings } from '@/data'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
+import { withBasePath } from '@/lib/site-path'
 import { Phone, MessageCircle, Send, CheckCircle } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Выставка — Бани Герасимов',
   description: 'Посетите выставочный образец мобильной бани вживую. Запишитесь на просмотр.',
   alternates: { canonical: 'https://banger.su/vystavka' },
-  openGraph: {
+  openGraph: { ...defaultOpenGraph,
     url: 'https://banger.su/vystavka',
     title: 'Выставка — Бани Герасимов',
     description: 'Посетите выставочный образец мобильной бани вживую. Запишитесь на просмотр.',
@@ -32,14 +34,14 @@ export default function VystavkaPage() {
             <h2 className="text-2xl font-bold text-cream mb-4">Что можно посмотреть вживую</h2>
             <ul className="space-y-3 text-sm text-cream/70">
               <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-gold-400 shrink-0 mt-0.5" /><span>Полностью собранная мобильная баня с комплектацией (печь, душ, отделка)</span></li>
-              <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-gold-400 shrink-0 mt-0.5" /><span>Интерьер парной — липа, осина, базальтовое утепление, вентиляция</span></li>
-              <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-gold-400 shrink-0 mt-0.5" /><span>Печь Каменка-2 и ЭТНА 18 — демонстрация работы и нагрева</span></li>
-              <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-gold-400 shrink-0 mt-0.5" /><span>Душевая кабина + бойлер 50 л — пример установки в реальном модуле</span></li>
+              <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-gold-400 shrink-0 mt-0.5" /><span>Варианты отделки парной и полков — в соответствии с комплектацией конкретного образца</span></li>
+              <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-gold-400 shrink-0 mt-0.5" /><span>Печь и дымоход, установленные на выставочном образце</span></li>
+              <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-gold-400 shrink-0 mt-0.5" /><span>Водоснабжение, душевая и бойлер — если они предусмотрены комплектацией образца</span></li>
               <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-gold-400 shrink-0 mt-0.5" /><span>Отделка: варианты цветов фасада и внутренних поверхностей</span></li>
             </ul>
           </div>
-          <div className="relative aspect-[4/3] rounded-3xl overflow-hidden glass-card">
-            <Image src="/images/interiors/vizual-gostinnaya-5.jpg" alt="Выставочный образец — интерьер" fill className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" />
+          <div className="relative aspect-[4/3] rounded-3xl overflow-hidden bg-[var(--color-surface-2)]">
+            <Image src={withBasePath('/images/interiors/vizual-gostinnaya-5.jpg')} alt="Выставочный образец — интерьер" fill className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" />
             <div className="absolute bottom-4 left-4 right-4">
               <div className="glass-dark rounded-2xl px-4 py-3 text-sm text-cream/80">
                 <strong>Выставочный образец</strong> — модель в сборе под контролем мастера
@@ -49,14 +51,14 @@ export default function VystavkaPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
-          <div className="glass rounded-3xl overflow-hidden relative aspect-[4/3]">
-            <Image src="/images/interiors/parnaya-2-.jpg" alt="Парная выставка" fill className="object-cover" sizes="33vw" />
+          <div className="rounded-3xl overflow-hidden relative aspect-[4/3] bg-[var(--color-surface-2)]">
+            <Image src={withBasePath('/images/interiors/parnaya-2-.jpg')} alt="Парная выставка" fill className="object-cover" sizes="33vw" />
           </div>
-          <div className="glass rounded-3xl overflow-hidden relative aspect-[4/3]">
-            <Image src="/images/interiors/pech-2.jpg" alt="Печь выставка" fill className="object-cover" sizes="33vw" />
+          <div className="rounded-3xl overflow-hidden relative aspect-[4/3] bg-[var(--color-surface-2)]">
+            <Image src={withBasePath('/images/interiors/pech-2.jpg')} alt="Печь выставка" fill className="object-cover" sizes="33vw" />
           </div>
-          <div className="glass rounded-3xl overflow-hidden relative aspect-[4/3]">
-            <Image src="/images/interiors/dushevoy-plus-.jpg" alt="Душ выставка" fill className="object-cover" sizes="33vw" />
+          <div className="rounded-3xl overflow-hidden relative aspect-[4/3] bg-[var(--color-surface-2)]">
+            <Image src={withBasePath('/images/interiors/dushevoy-plus-.jpg')} alt="Душ выставка" fill className="object-cover" sizes="33vw" />
           </div>
         </div>
 
@@ -76,7 +78,7 @@ export default function VystavkaPage() {
             <a href={`tel:${siteSettings.phone2}`} className="btn-secondary px-6 py-3 text-sm">{siteSettings.phoneDisplay2}</a>
           </div>
           <div className="mt-6 pt-6 border-t border-white/10 text-xs text-cream/40">
-            <p>Адрес выставочного зала и режим работы будут опубликованы после подтверждения владельцем. Для записи на просмотр используйте кнопки связи выше.</p>
+            <p>Адрес и удобное время просмотра согласуем при записи. Свяжитесь с нами, чтобы договориться о посещении выставочного образца</p>
           </div>
         </section>
       </div>

@@ -158,11 +158,12 @@
       "slug": "banya-8x24-u-klienta",
       "title": "Баня „Скандинавия“ 8 × 2,4 м нашего клиента",
       "pageHeading": "Баня „Скандинавия“ 8 × 2,4 м нашего клиента",
-      "description": "Баня «Скандинавия» размером 8 × 2,4 м выполнена в базовой комплектации. Дополнительно установлены бойлер и освещение под полками. По информации владельца компании, баня эксплуатируется уже два года, и клиент доволен баней.",
+      "description": "Баня «Скандинавия» размером 8 × 2,4 м изготовлена по индивидуальному заказу: базовая комплектация дополнена выбранными клиентом опциями ещё на производстве. Это не доработки после установки. На объекте установлены проливные полы в парной и моечной, скрытая электрика, бойлер, подсветка полков, абажуры, ограждение печи и тропический душ. Внешняя отделка окрашена по палитре RAL в цвет основного дома. Баня эксплуатируется около двух лет, и выбранное исполнение полностью устраивает клиента.",
       "order": 1,
       "visible": true,
       "evidence": "owner-confirmed",
       "caseType": "client-case",
+      "showBaseEquipment": true,
       "coverMediaId": "client-8x24-01",
       "characteristics": [],
       "media": [
@@ -334,26 +335,350 @@
       ],
       "clientCase": {
         "size": "8 × 2,4 м",
-        "base": "Базовая комплектация",
-        "duration": "Эксплуатируется два года",
+        "base": "Базовая комплектация «Скандинавии» с дополнительными опциями при изготовлении",
+        "duration": "Около двух лет в эксплуатации",
         "selectedExtras": [
+          "Проливные полы в парной и моечной",
+          "Скрытая электрика",
           "Бойлер",
-          "Подсветка полков"
+          "Подсветка полков",
+          "Абажуры в парной",
+          "Ограждение печи",
+          "Тропический душ",
+          "Окраска внешней отделки по RAL в цвет основного дома"
         ],
-        "ownerFeedback": "По информации владельца компании, клиент доволен баней."
+        "ownerFeedback": "По обратной связи клиента, баня полностью устраивает его в повседневной эксплуатации."
       },
-      "cardDescription": "Базовая комплектация, бойлер и подсветка под полками. Баня эксплуатируется два года."
+      "cardDescription": "Базовая комплектация и восемь опций, заказанных при изготовлении. Около двух лет успешной эксплуатации.",
+      "executionConfirmed": true
+    },
+    {
+      "id": "client-6x26",
+      "slug": "banya-6x26-proekt-klienta",
+      "title": "Фото бани одного из наших клиентов",
+      "pageHeading": "Фото бани одного из наших клиентов",
+      "model": "Баня 6 × 2,6 м",
+      "description": "Реализованный проект по индивидуальному заказу: баня 6 × 2,6 м с отделкой парной липовой вагонкой, липовыми полками и проливными полами с сухим затвором.",
+      "order": 999,
+      "visible": false,
+      "evidence": "owner-confirmed",
+      "caseType": "client-case",
+      "projectCategory": "bathhouse",
+      "executionConfirmed": true,
+      "coverMediaId": "client-6x26-11",
+      "characteristics": [
+        {
+          "label": "Наружная отделка",
+          "value": "Имитация бруса, краска Belinka № 14, наличники цвета графит"
+        },
+        {
+          "label": "Кровля",
+          "value": "Матовый профнастил цвета графит"
+        },
+        {
+          "label": "Печь",
+          "value": "«Этна 18»"
+        },
+        {
+          "label": "Полы и слив",
+          "value": "Гидроизоляция, сухой затвор и три подъёмных щита из лиственницы в парной"
+        },
+        {
+          "label": "Освещение и вентиляция",
+          "value": "Большие соляные абажуры по углам и вентиляция по схеме БАСТУ"
+        }
+      ],
+      "media": [
+        {
+          "id": "client-6x26-01",
+          "src": "/images/works/client-6x26/client-6x26-01.webp",
+          "thumbnail": "/images/works/client-6x26/client-6x26-01-thumb.webp",
+          "alt": "Баня 6 × 2,6 м — парная и полки",
+          "caption": "Парная и полки",
+          "kind": "photo",
+          "order": 1,
+          "width": 2400,
+          "height": 1350,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        },
+        {
+          "id": "client-6x26-02",
+          "src": "/images/works/client-6x26/client-6x26-02.webp",
+          "thumbnail": "/images/works/client-6x26/client-6x26-02-thumb.webp",
+          "alt": "Баня 6 × 2,6 м — деталь деревянного пола",
+          "caption": "Деталь деревянного пола",
+          "kind": "photo",
+          "order": 2,
+          "width": 2400,
+          "height": 1350,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        },
+        {
+          "id": "client-6x26-03",
+          "src": "/images/works/client-6x26/client-6x26-03.webp",
+          "thumbnail": "/images/works/client-6x26/client-6x26-03-thumb.webp",
+          "alt": "Баня 6 × 2,6 м — интерьер у печи",
+          "caption": "Интерьер у печи",
+          "kind": "photo",
+          "order": 3,
+          "width": 1350,
+          "height": 2400,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        },
+        {
+          "id": "client-6x26-04",
+          "src": "/images/works/client-6x26/client-6x26-04.webp",
+          "thumbnail": "/images/works/client-6x26/client-6x26-04-thumb.webp",
+          "alt": "Баня 6 × 2,6 м — интерьер и оконный проём",
+          "caption": "Интерьер и оконный проём",
+          "kind": "photo",
+          "order": 4,
+          "width": 1350,
+          "height": 2400,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        },
+        {
+          "id": "client-6x26-05",
+          "src": "/images/works/client-6x26/client-6x26-05.webp",
+          "thumbnail": "/images/works/client-6x26/client-6x26-05-thumb.webp",
+          "alt": "Баня 6 × 2,6 м — полки в парной",
+          "caption": "Полки в парной",
+          "kind": "photo",
+          "order": 5,
+          "width": 2400,
+          "height": 1350,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        },
+        {
+          "id": "client-6x26-06",
+          "src": "/images/works/client-6x26/client-6x26-06.webp",
+          "thumbnail": "/images/works/client-6x26/client-6x26-06-thumb.webp",
+          "alt": "Баня 6 × 2,6 м — парная с другого ракурса",
+          "caption": "Парная с другого ракурса",
+          "kind": "photo",
+          "order": 6,
+          "width": 2400,
+          "height": 1350,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        },
+        {
+          "id": "client-6x26-07",
+          "src": "/images/works/client-6x26/client-6x26-07.webp",
+          "thumbnail": "/images/works/client-6x26/client-6x26-07-thumb.webp",
+          "alt": "Баня 6 × 2,6 м — деталь наружной отделки и окна",
+          "caption": "Деталь наружной отделки и окна",
+          "kind": "photo",
+          "order": 7,
+          "width": 2400,
+          "height": 1350,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        },
+        {
+          "id": "client-6x26-08",
+          "src": "/images/works/client-6x26/client-6x26-08.webp",
+          "thumbnail": "/images/works/client-6x26/client-6x26-08-thumb.webp",
+          "alt": "Баня 6 × 2,6 м — внешний вид бани с торца",
+          "caption": "Внешний вид бани с торца",
+          "kind": "photo",
+          "order": 8,
+          "width": 1350,
+          "height": 2400,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        },
+        {
+          "id": "client-6x26-09",
+          "src": "/images/works/client-6x26/client-6x26-09.webp",
+          "thumbnail": "/images/works/client-6x26/client-6x26-09-thumb.webp",
+          "alt": "Баня 6 × 2,6 м — фасад бани и вход",
+          "caption": "Фасад бани и вход",
+          "kind": "photo",
+          "order": 9,
+          "width": 2400,
+          "height": 1350,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        },
+        {
+          "id": "client-6x26-10",
+          "src": "/images/works/client-6x26/client-6x26-10.webp",
+          "thumbnail": "/images/works/client-6x26/client-6x26-10-thumb.webp",
+          "alt": "Баня 6 × 2,6 м — баня с углового ракурса",
+          "caption": "Баня с углового ракурса",
+          "kind": "photo",
+          "order": 10,
+          "width": 2400,
+          "height": 1350,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        },
+        {
+          "id": "client-6x26-11",
+          "src": "/images/works/client-6x26/client-6x26-11.webp",
+          "thumbnail": "/images/works/client-6x26/client-6x26-11-thumb.webp",
+          "alt": "Баня 6 × 2,6 м — общий вид бани и входа",
+          "caption": "Общий вид бани и входа",
+          "kind": "photo",
+          "order": 11,
+          "width": 2400,
+          "height": 1350,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        },
+        {
+          "id": "client-6x26-12",
+          "src": "/images/works/client-6x26/client-6x26-12.webp",
+          "thumbnail": "/images/works/client-6x26/client-6x26-12-thumb.webp",
+          "alt": "Баня 6 × 2,6 м — внутреннее пространство",
+          "caption": "Внутреннее пространство",
+          "kind": "photo",
+          "order": 12,
+          "width": 2400,
+          "height": 1350,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        },
+        {
+          "id": "client-6x26-13",
+          "src": "/images/works/client-6x26/client-6x26-13.webp",
+          "thumbnail": "/images/works/client-6x26/client-6x26-13-thumb.webp",
+          "alt": "Баня 6 × 2,6 м — печь и интерьер парной",
+          "caption": "Печь и интерьер парной",
+          "kind": "photo",
+          "order": 13,
+          "width": 1350,
+          "height": 2400,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        }
+      ],
+      "storySections": [
+        {
+          "heading": "Липовая отделка парной",
+          "paragraphs": [
+            "Стены парной отделаны вагонкой из липы с выразительным естественным рисунком древесины. Липовые полки поддерживают единый тёплый стиль интерьера."
+          ]
+        },
+        {
+          "heading": "Защита древесины и организованный слив",
+          "paragraphs": [
+            "Полки, стены и полы обработаны специализированными маслами для соответствующих поверхностей. Проливные полы выполнены со сливом через сухой затвор, который препятствует проникновению запаха из канализации."
+          ]
+        }
+      ],
+      "specificationGroups": [
+        {
+          "heading": "Подтверждённые особенности исполнения",
+          "items": [
+            {
+              "label": "Стены парной",
+              "value": "Вагонка из липы с естественным рисунком древесины"
+            },
+            {
+              "label": "Полки",
+              "value": "Липа, обработанная специализированным маслом для полков"
+            },
+            {
+              "label": "Защита древесины",
+              "value": "Стены и полы обработаны маслами, предназначенными для соответствующих поверхностей в бане"
+            },
+            {
+              "label": "Полы и слив",
+              "value": "Проливные полы с гидроизоляцией и сливом через сухой затвор от запаха из канализации"
+            },
+            {
+              "label": "Съёмный настил",
+              "value": "Три подъёмных щита из лиственницы в парной"
+            }
+          ]
+        },
+        {
+          "heading": "Фасад, кровля и печной узел",
+          "items": [
+            {
+              "label": "Наружная отделка",
+              "value": "Имитация бруса, окрашенная краской Belinka № 14"
+            },
+            {
+              "label": "Акценты",
+              "value": "Наличники цвета графит"
+            },
+            {
+              "label": "Кровля",
+              "value": "Матовый профнастил цвета графит"
+            },
+            {
+              "label": "Печь",
+              "value": "«Этна 18»"
+            },
+            {
+              "label": "Огнезащита",
+              "value": "Огнестойкие плиты вокруг печи на каркасе из алюминиевого профиля; внутри каркаса — огнестойкое одеяло"
+            },
+            {
+              "label": "Освещение",
+              "value": "Большие соляные абажуры по углам"
+            },
+            {
+              "label": "Вентиляция",
+              "value": "Вентиляция по схеме БАСТУ"
+            }
+          ]
+        }
+      ],
+      "clientCase": {
+        "size": "6 × 2,6 м",
+        "base": "",
+        "duration": "",
+        "selectedExtras": [],
+        "ownerFeedback": ""
+      },
+      "cardDescription": "Реализованный проект по индивидуальному заказу. Фото бани одного из наших клиентов, 6 × 2,6 м.",
+      "redirectTo": "skandinaviya-premium-individualnyy-proekt-6x26"
     },
     {
       "id": "terrace-evening-temp",
       "slug": "banya-s-terrasoi-vecherniy-svet",
       "title": "Баня с террасой в вечернем освещении",
       "pageHeading": "Баня с террасой в вечернем освещении",
-      "description": "Выставочный образец. Вечернее освещение подчёркивает архитектуру бани и уют террасы.",
-      "order": 2,
+      "description": "Вечернее освещение подчёркивает архитектуру бани и уют террасы.",
+      "order": 3,
       "visible": true,
       "evidence": "illustrative",
-      "caseType": "showroom-example",
+      "caseType": "photo-example",
       "temporaryNote": "Вечернее освещение подчёркивает архитектуру бани и уют террасы.",
       "coverMediaId": "work-6211",
       "characteristics": [],
@@ -374,7 +699,924 @@
           }
         }
       ],
-      "cardDescription": "Выставочный образец в вечернем освещении."
+      "cardDescription": "Баня с террасой в вечернем освещении."
+    },
+    {
+      "id": "project-standard-7",
+      "slug": "skandinaviya-standart-7-individual",
+      "title": "Скандинавия Стандарт 7 — индивидуальное исполнение",
+      "pageHeading": "Скандинавия Стандарт 7 — индивидуальное исполнение",
+      "model": "Скандинавия Стандарт 7",
+      "description": "Индивидуальный проект мобильной бани «Скандинавия Стандарт 7» размером 7 × 2,3 м. Светло-серая наружная отделка, отдельная планировка и материалы оформления парной собраны в одной подборке.",
+      "order": 5,
+      "visible": true,
+      "evidence": "owner-confirmed",
+      "caseType": "client-case",
+      "projectCategory": "bathhouse",
+      "executionConfirmed": false,
+      "coverMediaId": "individual-standard-exterior-render",
+      "characteristics": [],
+      "media": [
+        {
+          "id": "individual-standard-exterior-render",
+          "src": "/images/works/projects/individual-standard/exterior-render.webp",
+          "thumbnail": "/images/works/projects/individual-standard/exterior-render-thumb.webp",
+          "alt": "Проектная визуализация «Скандинавия Стандарт 7»",
+          "caption": "Проектная визуализация.",
+          "kind": "catalog-render",
+          "order": 1,
+          "width": 983,
+          "height": 738,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        },
+        {
+          "id": "individual-standard-plan",
+          "src": "/images/works/projects/individual-standard/plan.webp",
+          "thumbnail": "/images/works/projects/individual-standard/plan-thumb.webp",
+          "alt": "Планировка «Скандинавия Стандарт 7» 7 × 2,3 м",
+          "caption": "План-схема индивидуального проекта.",
+          "kind": "plan",
+          "order": 2,
+          "width": 1010,
+          "height": 423,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        },
+        {
+          "id": "individual-standard-interior-reference",
+          "src": "/images/works/projects/individual-standard/interior-reference.webp",
+          "thumbnail": "/images/works/projects/individual-standard/interior-reference-thumb.webp",
+          "alt": "Референс отделки парной из материалов проекта",
+          "caption": "Референс интерьера из проектных материалов.",
+          "kind": "reference",
+          "order": 3,
+          "width": 734,
+          "height": 413,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        }
+      ],
+      "clientCase": {
+        "size": "7 × 2,3 м",
+        "base": "Индивидуальная комплектация модели «Скандинавия»",
+        "duration": "",
+        "selectedExtras": [
+          "Проливной пол в моечной",
+          "Скрытая электрика",
+          "Дополнительные светильники и розетки",
+          "Односкатный навес и дополнительное основание"
+        ],
+        "ownerFeedback": "",
+        "gifts": []
+      },
+      "cardDescription": "Светло-серое исполнение, индивидуальная планировка и заказные конструктивные решения.",
+      "storySections": [
+        {
+          "heading": "Индивидуальная планировка",
+          "paragraphs": [
+            "Для проекта подготовили отдельный план трёх помещений. Габариты модели — 7 × 2,3 м; на схеме указаны ориентировочные площади комнаты отдыха, моечной и парной."
+          ]
+        },
+        {
+          "heading": "Сдержанный внешний облик",
+          "paragraphs": [
+            "В проекте предусмотрена светло-серая имитация бруса с белыми декоративными элементами и графитовыми металлическими деталями. Односкатная кровля завершает спокойную современную композицию."
+          ]
+        }
+      ],
+      "specificationGroups": [
+        {
+          "heading": "Каркас и теплоизоляция",
+          "items": [
+            {
+              "label": "Каркас",
+              "value": "Сухая деревянная конструкция 100 мм"
+            },
+            {
+              "label": "Утепление",
+              "value": "Минеральная вата 100 мм в стенах, полу и потолке"
+            },
+            {
+              "label": "Защита",
+              "value": "Пароизоляция и ветровлагозащита"
+            }
+          ]
+        },
+        {
+          "heading": "Отделка и оснащение по проекту",
+          "items": [
+            {
+              "label": "Парная",
+              "value": "Осиновая вагонка класса А и осиновые полки"
+            },
+            {
+              "label": "Комната отдыха",
+              "value": "Хвойная вагонка"
+            },
+            {
+              "label": "Печь",
+              "value": "«Ермак»; точная модификация в договоре не указана"
+            },
+            {
+              "label": "Наружная отделка",
+              "value": "Светло-серая имитация бруса с белыми декоративными элементами"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "project-premium-6x26",
+      "slug": "skandinaviya-premium-individualnyy-proekt-6x26",
+      "title": "Скандинавия Премиум 6 × 2,6 м",
+      "pageHeading": "Скандинавия 6 × 2,6 м — индивидуальный проект",
+      "model": "Скандинавия 6 × 2,6 м",
+      "description": "Реализованный проект по индивидуальному заказу: каркасная баня «Скандинавия» размером 6 × 2,6 м. Парная отделана липовой вагонкой с естественным рисунком; полки и лавочка также сделаны из липы и обработаны подходящими маслами. Проливной пол выполнен с гидроизоляцией и сухим затвором от запахов из канализации, в парной установлены три подъёмных щита из лиственницы. Фотографии показывают фасад, интерьер, печь, доставку и установку объекта.",
+      "order": 0,
+      "visible": true,
+      "evidence": "owner-confirmed",
+      "caseType": "client-case",
+      "projectCategory": "bathhouse",
+      "executionConfirmed": true,
+      "coverMediaId": "client-6x26-09",
+      "characteristics": [
+        {
+          "label": "Планировка",
+          "value": "Парная слева — 5,19 м²; помещение справа — 7,23 м²"
+        },
+        {
+          "label": "Наружная отделка",
+          "value": "Имитация бруса, краска Belinka № 14, наличники цвета графит"
+        },
+        {
+          "label": "Кровля",
+          "value": "Матовый профнастил цвета графит"
+        },
+        {
+          "label": "Печь",
+          "value": "ЭТНА Стандарт 18 (Панорама) М"
+        },
+        {
+          "label": "Полы и слив",
+          "value": "Проливной пол с гидроизоляцией, сухим затвором и тремя подъёмными щитами из лиственницы в парной"
+        },
+        {
+          "label": "Освещение и вентиляция",
+          "value": "Крупные соляные абажуры по углам; вентиляция по схеме Басту"
+        }
+      ],
+      "media": [
+        {
+          "id": "client-6x26-09",
+          "src": "/images/works/client-6x26/client-6x26-09.webp",
+          "thumbnail": "/images/works/client-6x26/client-6x26-09-thumb.webp",
+          "alt": "Фасад бани «Скандинавия» 6 × 2,6 м, прямой ракурс",
+          "caption": "Фасад прямо",
+          "kind": "photo",
+          "order": 1,
+          "width": 2400,
+          "height": 1350,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        },
+        {
+          "id": "client-6x26-11",
+          "src": "/images/works/client-6x26/client-6x26-11.webp",
+          "thumbnail": "/images/works/client-6x26/client-6x26-11-thumb.webp",
+          "alt": "Баня «Скандинавия» 6 × 2,6 м на участке, входная зона",
+          "caption": "Общий вид и входная зона",
+          "kind": "photo",
+          "order": 2,
+          "width": 2400,
+          "height": 1350,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        },
+        {
+          "id": "client-6x26-10",
+          "src": "/images/works/client-6x26/client-6x26-10.webp",
+          "thumbnail": "/images/works/client-6x26/client-6x26-10-thumb.webp",
+          "alt": "Баня «Скандинавия» 6 × 2,6 м с углового ракурса",
+          "caption": "Угловой ракурс фасада",
+          "kind": "photo",
+          "order": 3,
+          "width": 2400,
+          "height": 1350,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        },
+        {
+          "id": "client-6x26-08",
+          "src": "/images/works/client-6x26/client-6x26-08.webp",
+          "thumbnail": "/images/works/client-6x26/client-6x26-08-thumb.webp",
+          "alt": "Баня «Скандинавия» 6 × 2,6 м, вид с торца",
+          "caption": "Вид с торца",
+          "kind": "photo",
+          "order": 4,
+          "width": 1350,
+          "height": 2400,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        },
+        {
+          "id": "client-6x26-07",
+          "src": "/images/works/client-6x26/client-6x26-07.webp",
+          "thumbnail": "/images/works/client-6x26/client-6x26-07-thumb.webp",
+          "alt": "Окно и наружная отделка бани «Скандинавия» 6 × 2,6 м",
+          "caption": "Деталь окна и наружной отделки",
+          "kind": "photo",
+          "order": 5,
+          "width": 2400,
+          "height": 1350,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        },
+        {
+          "id": "premium-production-photo",
+          "src": "/images/works/projects/premium/production-photo.webp",
+          "thumbnail": "/images/works/projects/premium/production-photo-thumb.webp",
+          "alt": "Баня «Скандинавия» на производственной площадке перед отправкой",
+          "caption": "На производственной площадке",
+          "kind": "photo",
+          "order": 6,
+          "width": 1160,
+          "height": 900,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        },
+        {
+          "id": "premium-delivery-photo",
+          "src": "/images/works/projects/premium/delivery-photo.webp",
+          "thumbnail": "/images/works/projects/premium/delivery-photo-thumb.webp",
+          "alt": "Доставка бани «Скандинавия» 6 × 2,6 м на участок",
+          "caption": "Доставка на участок",
+          "kind": "photo",
+          "order": 7,
+          "width": 1000,
+          "height": 840,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        },
+        {
+          "id": "premium-installation-photo",
+          "src": "/images/works/projects/premium/installation-photo.webp",
+          "thumbnail": "/images/works/projects/premium/installation-photo-thumb.webp",
+          "alt": "Установка бани «Скандинавия» 6 × 2,6 м на участке",
+          "caption": "Установка бани",
+          "kind": "photo",
+          "order": 8,
+          "width": 1600,
+          "height": 900,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        },
+        {
+          "id": "premium-installed-photo",
+          "src": "/images/works/projects/premium/installed-photo.webp",
+          "thumbnail": "/images/works/projects/premium/installed-photo-thumb.webp",
+          "alt": "Баня «Скандинавия» 6 × 2,6 м после установки",
+          "caption": "После установки на участке",
+          "kind": "photo",
+          "order": 9,
+          "width": 1600,
+          "height": 900,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        },
+        {
+          "id": "client-6x26-12",
+          "src": "/images/works/client-6x26/client-6x26-12.webp",
+          "thumbnail": "/images/works/client-6x26/client-6x26-12-thumb.webp",
+          "alt": "Внутреннее помещение бани с отделкой и стиральной машиной",
+          "caption": "Внутреннее помещение и бытовая зона",
+          "kind": "photo",
+          "order": 10,
+          "width": 2400,
+          "height": 1350,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        },
+        {
+          "id": "client-6x26-01",
+          "src": "/images/works/client-6x26/client-6x26-01.webp",
+          "thumbnail": "/images/works/client-6x26/client-6x26-01-thumb.webp",
+          "alt": "Внутренний вид бани: деревянная отделка, окно и полки",
+          "caption": "Интерьер с окном и полками",
+          "kind": "photo",
+          "order": 11,
+          "width": 2400,
+          "height": 1350,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        },
+        {
+          "id": "client-6x26-04",
+          "src": "/images/works/client-6x26/client-6x26-04.webp",
+          "thumbnail": "/images/works/client-6x26/client-6x26-04-thumb.webp",
+          "alt": "Внутреннее помещение: оконный проём и деревянная отделка",
+          "caption": "Интерьер у окна",
+          "kind": "photo",
+          "order": 12,
+          "width": 1350,
+          "height": 2400,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        },
+        {
+          "id": "client-6x26-05",
+          "src": "/images/works/client-6x26/client-6x26-05.webp",
+          "thumbnail": "/images/works/client-6x26/client-6x26-05-thumb.webp",
+          "alt": "Липовые полки в парной бани «Скандинавия»",
+          "caption": "Липовые полки в парной",
+          "kind": "photo",
+          "order": 13,
+          "width": 2400,
+          "height": 1350,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        },
+        {
+          "id": "client-6x26-06",
+          "src": "/images/works/client-6x26/client-6x26-06.webp",
+          "thumbnail": "/images/works/client-6x26/client-6x26-06-thumb.webp",
+          "alt": "Деталь липовых полков и пола в парной",
+          "caption": "Деталь полков и пола",
+          "kind": "photo",
+          "order": 14,
+          "width": 2400,
+          "height": 1350,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        },
+        {
+          "id": "client-6x26-13",
+          "src": "/images/works/client-6x26/client-6x26-13.webp",
+          "thumbnail": "/images/works/client-6x26/client-6x26-13-thumb.webp",
+          "alt": "Печь ЭТНА 18 в парной бани «Скандинавия» 6 × 2,6 м",
+          "caption": "Печь в парной",
+          "kind": "photo",
+          "order": 15,
+          "width": 1350,
+          "height": 2400,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        },
+        {
+          "id": "client-6x26-03",
+          "src": "/images/works/client-6x26/client-6x26-03.webp",
+          "thumbnail": "/images/works/client-6x26/client-6x26-03-thumb.webp",
+          "alt": "Печной узел и интерьер бани «Скандинавия»",
+          "caption": "Печной узел и интерьер",
+          "kind": "photo",
+          "order": 16,
+          "width": 1350,
+          "height": 2400,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        },
+        {
+          "id": "client-6x26-02",
+          "src": "/images/works/client-6x26/client-6x26-02.webp",
+          "thumbnail": "/images/works/client-6x26/client-6x26-02-thumb.webp",
+          "alt": "Деталь деревянного пола в бане «Скандинавия»",
+          "caption": "Деталь деревянного пола",
+          "kind": "photo",
+          "order": 17,
+          "width": 2400,
+          "height": 1350,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        },
+        {
+          "id": "premium-plan",
+          "src": "/images/works/projects/premium/plan.webp",
+          "thumbnail": "/images/works/projects/premium/plan-thumb.webp",
+          "alt": "Планировка бани «Скандинавия Премиум» 6 × 2,6 м",
+          "caption": "План-схема индивидуального проекта.",
+          "kind": "plan",
+          "order": 18,
+          "width": 1542,
+          "height": 838,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        },
+        {
+          "id": "premium-exterior-render",
+          "src": "/images/works/projects/premium/exterior-render.webp",
+          "thumbnail": "/images/works/projects/premium/exterior-render-thumb.webp",
+          "alt": "Первоначальная визуализация «Скандинавия Премиум»",
+          "caption": "Первоначальная проектная визуализация.",
+          "kind": "catalog-render",
+          "order": 19,
+          "width": 1154,
+          "height": 769,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        }
+      ],
+      "clientCase": {
+        "size": "6 × 2,6 м",
+        "base": "",
+        "duration": "",
+        "selectedExtras": [],
+        "ownerFeedback": ""
+      },
+      "cardDescription": "Индивидуальный проект 6 × 2,6 м: фасад, липовая парная, печной узел и водоотведение.",
+      "storySections": [
+        {
+          "heading": "Планировка и конструкция",
+          "paragraphs": [
+            "Габариты бани — 6 × 2,6 м. По плану парная площадью 5,19 м² расположена слева, комната отдыха площадью 7,23 м² — справа. Передняя стена — 2200 мм, задняя — 2000 мм; односкатная крыша имеет уклон назад."
+          ]
+        },
+        {
+          "heading": "Липовая отделка парной",
+          "paragraphs": [
+            "Стены парной отделаны вагонкой из липы с естественным рисунком древесины. Полки и лавочка также выполнены из липы. Для стен, полков и полов применены масла, предназначенные для соответствующих поверхностей."
+          ]
+        },
+        {
+          "heading": "Полы и водоотведение",
+          "paragraphs": [
+            "В парной выполнен проливной пол с гидроизоляцией. Водоотведение организовано через сухой затвор, который препятствует проникновению запаха из канализации. В парной установлены три подъёмных щита из лиственницы."
+          ]
+        },
+        {
+          "heading": "Печь и защита",
+          "paragraphs": [
+            "Установлена печь ЭТНА Стандарт 18 (Панорама) М. Вокруг печи смонтированы огнеупорные плиты на каркасе из алюминиевого профиля; внутри каркаса размещено огнеупорное одеяло."
+          ]
+        },
+        {
+          "heading": "Наружная отделка, освещение и вентиляция",
+          "paragraphs": [
+            "Фасад обшит имитацией бруса и окрашен краской Belinka № 14; наличники и матовая профилированная кровля выполнены в цвете графит. В интерьере установлены крупные соляные абажуры по углам и вентиляция по схеме Басту."
+          ]
+        }
+      ],
+      "specificationGroups": [
+        {
+          "heading": "Планировка и конструкция",
+          "items": [
+            {
+              "label": "Габариты",
+              "value": "6 × 2,6 м"
+            },
+            {
+              "label": "Парная",
+              "value": "5,19 м², расположена слева по плану"
+            },
+            {
+              "label": "Комната отдыха",
+              "value": "7,23 м², расположена справа по плану"
+            },
+            {
+              "label": "Высота стен",
+              "value": "Передняя — 2200 мм, задняя — 2000 мм"
+            },
+            {
+              "label": "Кровля",
+              "value": "Односкатная, уклон назад"
+            }
+          ]
+        },
+        {
+          "heading": "Отделка и оборудование",
+          "items": [
+            {
+              "label": "Стены парной",
+              "value": "Вагонка из липы с естественным рисунком древесины"
+            },
+            {
+              "label": "Полки и лавочка",
+              "value": "Липа"
+            },
+            {
+              "label": "Защита древесины",
+              "value": "Поверхности обработаны маслами, предназначенными для стен, полков и полов"
+            },
+            {
+              "label": "Наружная отделка",
+              "value": "Имитация бруса, окраска Belinka № 14, наличники цвета графит"
+            },
+            {
+              "label": "Кровля",
+              "value": "Матовый профнастил цвета графит"
+            },
+            {
+              "label": "Печь",
+              "value": "ЭТНА Стандарт 18 (Панорама) М"
+            },
+            {
+              "label": "Защита печного узла",
+              "value": "Огнеупорные плиты на каркасе из алюминиевого профиля; внутри — огнеупорное одеяло"
+            },
+            {
+              "label": "Пол и водоотведение",
+              "value": "Проливной пол с гидроизоляцией, сухим затвором и тремя подъёмными щитами из лиственницы в парной"
+            },
+            {
+              "label": "Освещение и вентиляция",
+              "value": "Крупные соляные абажуры по углам; вентиляция по схеме Басту"
+            }
+          ]
+        }
+      ],
+      "videos": [
+        {
+          "id": "premium-unloading-yard",
+          "src": "/images/works/projects/premium/unloading-yard.mp4",
+          "poster": "/images/works/projects/premium/unloading-yard-poster.webp",
+          "alt": "Разгрузка на производственной площадке",
+          "caption": "Разгрузка на производственной площадке",
+          "width": 1280,
+          "height": 794
+        },
+        {
+          "id": "premium-unloading-lift",
+          "src": "/images/works/projects/premium/unloading-lift.mp4",
+          "poster": "/images/works/projects/premium/unloading-lift-poster.webp",
+          "alt": "Подъём бани краном на участке",
+          "caption": "Подъём бани краном на участке",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "id": "premium-installation-overview",
+          "src": "/images/works/projects/premium/installation-overview.mp4",
+          "poster": "/images/works/projects/premium/installation-overview-poster.webp",
+          "alt": "Установка бани — общий вид",
+          "caption": "Установка бани — общий вид",
+          "width": 1280,
+          "height": 720
+        }
+      ]
+    },
+    {
+      "id": "project-comfort-blockhouse",
+      "slug": "skandinaviya-komfort-blokhaus-individualnyy-proekt",
+      "title": "Скандинавия Комфорт — отделка блок-хаусом",
+      "pageHeading": "Скандинавия Комфорт — блок-хаус",
+      "model": "Скандинавия Комфорт",
+      "description": "Мобильная баня «Скандинавия Комфорт» 6 × 2,4 м в индивидуальном исполнении с горизонтальным блок-хаусом. В галерее — реальные фотографии погрузки, доставки и установки, а также первоначальная визуализация.",
+      "order": 7,
+      "visible": true,
+      "evidence": "owner-confirmed",
+      "caseType": "client-case",
+      "projectCategory": "bathhouse",
+      "executionConfirmed": true,
+      "coverMediaId": "comfort-blockhouse-installation-photo",
+      "characteristics": [],
+      "media": [
+        {
+          "id": "comfort-blockhouse-loading-photo",
+          "src": "/images/works/projects/comfort-blockhouse/loading-photo.webp",
+          "thumbnail": "/images/works/projects/comfort-blockhouse/loading-photo-thumb.webp",
+          "alt": "Погрузка бани с отделкой блок-хаусом",
+          "caption": "Погрузка на производственной площадке.",
+          "kind": "photo",
+          "order": 1,
+          "width": 1600,
+          "height": 900,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        },
+        {
+          "id": "comfort-blockhouse-delivery-photo",
+          "src": "/images/works/projects/comfort-blockhouse/delivery-photo.webp",
+          "thumbnail": "/images/works/projects/comfort-blockhouse/delivery-photo-thumb.webp",
+          "alt": "«Скандинавия Комфорт» с блок-хаусом перед доставкой",
+          "caption": "Баня с отделкой блок-хаусом перед доставкой.",
+          "kind": "photo",
+          "order": 2,
+          "width": 1600,
+          "height": 900,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        },
+        {
+          "id": "comfort-blockhouse-installation-photo",
+          "src": "/images/works/projects/comfort-blockhouse/installation-photo.webp",
+          "thumbnail": "/images/works/projects/comfort-blockhouse/installation-photo-thumb.webp",
+          "alt": "Установка «Скандинавия Комфорт» с блок-хаусом",
+          "caption": "Установка бани на участке.",
+          "kind": "photo",
+          "order": 3,
+          "width": 1130,
+          "height": 830,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        },
+        {
+          "id": "comfort-blockhouse-exterior-render",
+          "src": "/images/works/projects/comfort-blockhouse/exterior-render.webp",
+          "thumbnail": "/images/works/projects/comfort-blockhouse/exterior-render-thumb.webp",
+          "alt": "Первоначальная визуализация бани с блок-хаусом",
+          "caption": "Первоначальная проектная визуализация.",
+          "kind": "catalog-render",
+          "order": 4,
+          "width": 1092,
+          "height": 468,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        }
+      ],
+      "clientCase": {
+        "size": "6 × 2,4 м",
+        "base": "Индивидуальная комплектация модели «Скандинавия»",
+        "duration": "",
+        "selectedExtras": [
+          "Горизонтальный блок-хаус с выраженной деревянной фактурой",
+          "Индивидуальные решения наружной отделки"
+        ],
+        "ownerFeedback": ""
+      },
+      "cardDescription": "Баня 6 × 2,4 м с фактурной отделкой блок-хаусом. Фото и видео доставки и установки.",
+      "storySections": [
+        {
+          "heading": "Акцент на фактуре",
+          "paragraphs": [
+            "В проектном задании для этой «Скандинавии» предусмотрен горизонтальный блок-хаус вместо стандартной имитации бруса. Такое решение меняет характер фасада, сохраняя узнаваемую архитектуру модели."
+          ]
+        }
+      ],
+      "specificationGroups": [
+        {
+          "heading": "Подтверждённые проектные решения",
+          "items": [
+            {
+              "label": "Каркас",
+              "value": "Утеплённая каркасная конструкция 100 мм"
+            },
+            {
+              "label": "Утепление",
+              "value": "Минеральная вата 100 мм"
+            },
+            {
+              "label": "Защита",
+              "value": "Пароизоляция и ветровлагозащита"
+            },
+            {
+              "label": "Отделка парной",
+              "value": "Осиновая вагонка и осиновые полки"
+            },
+            {
+              "label": "Комната отдыха",
+              "value": "Хвойная вагонка"
+            }
+          ]
+        }
+      ],
+      "videos": [
+        {
+          "id": "comfort-blockhouse-delivery-arrival",
+          "src": "/images/works/projects/comfort-blockhouse/delivery-arrival.mp4",
+          "poster": "/images/works/projects/comfort-blockhouse/delivery-arrival-poster.webp",
+          "alt": "Доставка бани с отделкой блок-хаусом",
+          "caption": "Доставка бани с отделкой блок-хаусом",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "id": "comfort-blockhouse-installation-lift",
+          "src": "/images/works/projects/comfort-blockhouse/installation-lift.mp4",
+          "poster": "/images/works/projects/comfort-blockhouse/installation-lift-poster.webp",
+          "alt": "Подъём и установка бани с блок-хаусом",
+          "caption": "Подъём и установка бани с блок-хаусом",
+          "width": 1280,
+          "height": 720
+        }
+      ]
+    },
+    {
+      "id": "showroom-sauna-7x23",
+      "slug": "skandinaviya-7-vystavochnyy-obrazets",
+      "title": "Скандинавия 7 × 2,3 м — выставочный образец",
+      "pageHeading": "Скандинавия — выставочный образец",
+      "model": "Скандинавия",
+      "description": "Выставочный образец мобильной бани «Скандинавия» 7 × 2,3 м. Фотографии показывают фронтальный фасад с входом, сочетание дерева и графитовых деталей, а также торцевые стороны.",
+      "order": 8,
+      "visible": true,
+      "evidence": "owner-confirmed",
+      "caseType": "showroom-example",
+      "projectCategory": "bathhouse",
+      "coverMediaId": "showroom-sauna-front-photo",
+      "characteristics": [],
+      "media": [
+        {
+          "id": "showroom-sauna-front-photo",
+          "src": "/images/works/projects/showroom-sauna/front-photo.webp",
+          "thumbnail": "/images/works/projects/showroom-sauna/front-photo-thumb.webp",
+          "alt": "Фронтальный фасад выставочной бани «Скандинавия»",
+          "caption": "Фронтальный фасад выставочного образца.",
+          "kind": "photo",
+          "order": 1,
+          "width": 1445,
+          "height": 900,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        },
+        {
+          "id": "showroom-sauna-side-photo",
+          "src": "/images/works/projects/showroom-sauna/side-photo.webp",
+          "thumbnail": "/images/works/projects/showroom-sauna/side-photo-thumb.webp",
+          "alt": "Выставочная баня — торцевой и фронтальный фасады",
+          "caption": "Выставочный образец — вид со стороны входа.",
+          "kind": "photo",
+          "order": 2,
+          "width": 1600,
+          "height": 900,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        },
+        {
+          "id": "showroom-sauna-exhibition-example",
+          "src": "/images/works/projects/showroom-sauna/exhibition-example.webp",
+          "thumbnail": "/images/works/projects/showroom-sauna/exhibition-example-thumb.webp",
+          "alt": "Выставочная баня — другой торцевой фасад",
+          "caption": "Выставочный образец — другой торцевой фасад.",
+          "kind": "photo",
+          "order": 3,
+          "width": 1600,
+          "height": 900,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        }
+      ],
+      "cardDescription": "Выставочная баня 7 × 2,3 м: фронтальный фасад и другие ракурсы.",
+      "storySections": [
+        {
+          "heading": "Наружное исполнение",
+          "paragraphs": [
+            "Деревянная отделка дополнена графитовыми вставками и вертикальными рейками. Панорамные двери и окна хорошо видны на фронтальном ракурсе; в галерее можно рассмотреть образец с разных сторон."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "showroom-mobile-home",
+      "slug": "mobilnyy-dom-dlya-dachi-i-glempinga",
+      "title": "Мобильный дом для дачи и глэмпинга",
+      "pageHeading": "Мобильный дом — выставочный образец",
+      "description": "Отдельный от банных моделей выставочный образец мобильного домика. Его можно рассматривать для дачного отдыха, гостевого размещения или территории глэмпинга; конкретная комплектация уточняется для каждого проекта.",
+      "order": 9,
+      "visible": true,
+      "evidence": "owner-confirmed",
+      "caseType": "showroom-example",
+      "projectCategory": "mobile-home",
+      "coverMediaId": "mobile-home-front-photo",
+      "characteristics": [],
+      "media": [
+        {
+          "id": "mobile-home-front-photo",
+          "src": "/images/works/projects/mobile-home/front-photo.webp",
+          "thumbnail": "/images/works/projects/mobile-home/front-photo-thumb.webp",
+          "alt": "Фронтальный фасад выставочного мобильного дома",
+          "caption": "Фронтальный фасад выставочного мобильного дома.",
+          "kind": "photo",
+          "order": 1,
+          "width": 1600,
+          "height": 900,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        },
+        {
+          "id": "mobile-home-front-detail",
+          "src": "/images/works/projects/mobile-home/front-detail.webp",
+          "thumbnail": "/images/works/projects/mobile-home/front-detail-thumb.webp",
+          "alt": "Вход и отделка выставочного мобильного дома",
+          "caption": "Вход и сочетание материалов фасада.",
+          "kind": "photo",
+          "order": 2,
+          "width": 1190,
+          "height": 900,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        },
+        {
+          "id": "mobile-home-side-photo",
+          "src": "/images/works/projects/mobile-home/side-photo.webp",
+          "thumbnail": "/images/works/projects/mobile-home/side-photo-thumb.webp",
+          "alt": "Торцевой фасад мобильного дома",
+          "caption": "Торцевой фасад с окном.",
+          "kind": "photo",
+          "order": 3,
+          "width": 1050,
+          "height": 900,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        },
+        {
+          "id": "mobile-home-showroom-photo",
+          "src": "/images/works/projects/mobile-home/showroom-photo.webp",
+          "thumbnail": "/images/works/projects/mobile-home/showroom-photo-thumb.webp",
+          "alt": "Обратная сторона мобильного дома",
+          "caption": "Обратная сторона мобильного дома.",
+          "kind": "photo",
+          "order": 4,
+          "width": 1600,
+          "height": 900,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        },
+        {
+          "id": "mobile-home-plan",
+          "src": "/images/works/projects/mobile-home/plan.webp",
+          "thumbnail": "/images/works/projects/mobile-home/plan-thumb.webp",
+          "alt": "План-схема выставочного мобильного дома",
+          "caption": "План-схема из материалов выставочного образца.",
+          "kind": "plan",
+          "order": 5,
+          "width": 1051,
+          "height": 543,
+          "focalPoint": {
+            "x": 50,
+            "y": 50
+          }
+        }
+      ],
+      "cardDescription": "Фронтальный фасад, фотографии с разных сторон и планировка выставочного мобильного дома.",
+      "storySections": [
+        {
+          "heading": "Возможные сценарии",
+          "paragraphs": [
+            "Мобильный формат подходит для дачного отдыха, гостевого размещения и размещения на территории глэмпинга. На странице показан выставочный образец, не отдельный клиентский кейс."
+          ]
+        },
+        {
+          "heading": "План-схема образца",
+          "paragraphs": [
+            "Изображение планировки приведено как часть материалов выставочного образца. Конструкцию, инженерные системы и комплектацию необходимо согласовывать под конкретную задачу."
+          ]
+        }
+      ]
     }
   ]
 }

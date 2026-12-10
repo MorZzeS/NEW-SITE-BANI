@@ -4,6 +4,9 @@ import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { ArrowRight, X } from 'lucide-react'
 import styles from './ExitIntentOffer.module.css'
+import { releasePolicy } from '@/lib/release-policy'
+import { withBasePath } from '@/lib/site-path'
+import { markEngagementPromptShown, wasEngagementPromptShown } from '@/lib/engagement-prompt'
 
 type ExitIntentOfferProps = {
   /** Called when the visitor chooses to continue to the contact flow. */
@@ -45,7 +48,7 @@ export function ExitIntentOffer({
     let moved = false
 
     const canShow = () => {
-      if (!eligible || open || shownThisVisit.current || document.querySelector('[data-site-preferences-notice], dialog[open], [aria-modal="true"]')) return false
+      if (!eligible || open || shownThisVisit.current || wasEngagementPromptShown() || document.querySelector('[data-site-preferences-notice], dialog[open], [aria-modal="true"]')) return false
       try {
         const saved = window.localStorage.getItem(storageKey)
         if (saved === null) return true
@@ -64,6 +67,7 @@ export function ExitIntentOffer({
     const onPointerLeave = (event: MouseEvent) => {
       if (isTouchDevice() || !moved || event.relatedTarget !== null || event.clientY > 8 || !canShow()) return
       shownThisVisit.current = true
+      markEngagementPromptShown()
       previousFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
       setOpen(true)
     }
@@ -151,7 +155,7 @@ export function ExitIntentOffer({
         <button type="button" className={styles.action} onClick={() => {
           setOpen(false)
           if (onRequest) onRequest()
-          else window.location.assign('/kontakty')
+          else window.location.assign(withBasePath(releasePolicy.onlineLeads ? '/kontakty?source=exit-intent&from=' + encodeURIComponent(location.pathname) + '#zayavka' : '/kontakty'))
         }}>
           {label}
           <ArrowRight aria-hidden="true" size={17} strokeWidth={1.7} />

@@ -1,5 +1,22 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/paths.php';
+/** A per-request CA file, never in the shared system temp or a served root. */
+function privateCaBundleFile(string $ca, array $c): string {
+ $directory=realpath(__DIR__);
+ if (!$directory || !pathOutsidePublicRoot($directory,canonicalPublicRoot($c))) throw new RuntimeException('ca_private_path');
+ $path=$directory.'/ca-'.bin2hex(random_bytes(16)).'.pem'; $handle=false;
+ $mask=umask(0077);
+ try { $handle=fopen($path,'x+b'); } finally { umask($mask); }
+ if ($handle===false) throw new RuntimeException('ca_private_file');
+ try {
+  if (!chmod($path,0600)) throw new RuntimeException('ca_private_mode');
+  clearstatcache(true,$path);
+  if ((fileperms($path)&0777)!==0600 || fwrite($handle,$ca)!==strlen($ca) || !fflush($handle)) throw new RuntimeException('ca_private_write');
+ } catch (Throwable $e) { fclose($handle); unlink($path); throw $e; }
+ fclose($handle);
+ return $path;
+}
 const OFFICIAL_CA_PIN='d26d2d0231b7c39f92cc738512ba54103519e4405d68b5bd703e9788ca8ecf31';
 function pemCertificates(string $pem): array {
  $pins=[];

@@ -1,18 +1,20 @@
+import { defaultOpenGraph } from '@/lib/site-metadata'
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { saunas, homes } from '@/data'
+import { publishedSaunas as saunas, publishedHomes as homes } from '@/data'
 import { Factory, Award, Users, Truck } from 'lucide-react'
-import { YandexReviewsWidget } from '@/components/integrations/YandexReviewsWidget'
-import { YandexMapEmbed } from '@/components/integrations/YandexMapEmbed'
+import { CompanyLocations } from '@/components/sections/CompanyLocations'
+import { withBasePath } from '@/lib/site-path'
+import styles from './About.module.css'
 
 export const metadata: Metadata = {
   title: 'О нас — Бани Герасимов',
-  description: 'Производитель мобильных бань с 2026 года. Собственное производство в Московской области, доставка и установка по Москве и регионам Центральной России.',
+  description: 'Надёжный производитель мобильных бань. Работаем с 2024 года. Собственное производство в городе Раменское, доставка по Москве и регионам Центральной России.',
   alternates: { canonical: 'https://banger.su/o-kompanii' },
-  openGraph: {
+  openGraph: { ...defaultOpenGraph,
     url: 'https://banger.su/o-kompanii',
     title: 'О нас — Бани Герасимов',
-    description: 'Производитель мобильных бань с 2026 года. Собственное производство в Московской области, доставка и установка по Москве и регионам Центральной России.',
+    description: 'Надёжный производитель мобильных бань. Работаем с 2024 года. Собственное производство в городе Раменское, доставка по Москве и регионам Центральной России.',
   },
 }
 
@@ -20,7 +22,7 @@ export const metadata: Metadata = {
 // Цифры (модели, сотрудники, год основания) подтверждены владельцем.
 // Не генерировать и не менять без согласия владельца.
 const companyFacts = {
-  founded: '2026',
+  founded: '2024',
   saunas: saunas.length,
   homes: homes.length,
   team: 8,
@@ -30,16 +32,16 @@ const companyFacts = {
 
 const stats = [
   { value: String(companyFacts.saunas), label: 'Модели бань' },
-  { value: String(companyFacts.homes), label: 'Модели домов' },
+  ...(companyFacts.homes > 0 ? [{ value: String(companyFacts.homes), label: 'Модели домов' }] : []),
   { value: '8', label: 'Человек в команде' },
-  { value: '2026', label: 'Основание' },
+  { value: companyFacts.founded, label: 'Основание' },
 ]
 
 const values = [
   { icon: Factory, title: 'Производство', desc: 'Собственный цех. Полный цикл: от распиловки леса до финальной сборки.' },
   { icon: Award, title: 'Качество', desc: 'Все материалы проходят контроль. Натуральная древесина, сертифицированный утеплитель.' },
   { icon: Users, title: 'Команда', desc: '8 специалистов с профильным образованием. Каждый отвечает за свой участок.' },
-  { icon: Truck, title: 'Доставка', desc: 'Работаем по Москве и регионам Центральной России. Установка под ключ в срок от 3 дней.' },
+  { icon: Truck, title: 'Доставка', desc: 'Доставляем готовые мобильные бани и устанавливаем их на подготовленное основание. Срок зависит от условий участка и объёма работ' },
 ]
 
 export default function OKompaniiPage() {
@@ -48,24 +50,23 @@ export default function OKompaniiPage() {
       <div className="site-container">
         <div className="text-center mb-8">
           <div className="section-tag mb-4">О нас</div>
-          <h1 className="text-5xl font-extrabold text-cream mb-4">Бани Герасимов</h1>
+          <h1 className={`${styles.title} font-extrabold text-cream mb-4`}>Бани Герасимов</h1>
           <p className="text-xl text-cream/60 max-w-2xl mx-auto leading-relaxed">
-            Производитель мобильных бань с {companyFacts.founded} года. Делаем бани, которые греют, радуют и служат десятилетиями.
+            Производитель мобильных бань с {companyFacts.founded} года. Собственное производство — город Раменское.
           </p>
         </div>
 
         {/* Hero image */}
-        <div className="about-photo relative aspect-video rounded-3xl overflow-hidden mb-5">
-          <Image src="/images/showroom/exhibition.webp" alt="Наша выставка бань в Раменском" fill className="object-cover object-center" sizes="(max-width: 768px) 100vw, 80vw" />
-          <div className="absolute inset-0 bg-gradient-to-t from-graphite-950/60 to-transparent" />
+        <div className={`${styles.photo} about-photo relative overflow-hidden mb-5`}>
+          <Image src={withBasePath('/images/showroom/exhibition.webp')} alt="Наша выставка бань в Раменском" fill className="object-cover" sizes="(min-width: 1280px) 1216px, 100vw" />
         </div>
 
         {/* Story */}
-        <div className="about-story glass rounded-3xl p-6 md:p-8 mb-5">
-            <h2 className="text-3xl font-bold text-cream mb-4">Наша история</h2>
-            <div className="space-y-4 text-cream/70 leading-relaxed">
+        <div id="production" className={`${styles.story} about-story glass mb-5 site-anchor`}>
+            <h2 className="text-3xl font-bold text-cream">Наша история</h2>
+            <div className="space-y-3 text-cream/70 leading-relaxed">
               <p>
-                Компания «Бани Герасимов» основана в 2026 году. Начали с небольшой мастерской в Раменском и одной модели — Исток 4. Сегодня в нашем каталоге {companyFacts.saunas} моделей мобильных бань и {companyFacts.homes} моделей домов серии Усадьба, собственное производство и команда из 8 специалистов.
+                Надёжный производитель мобильных бань. Работаем с 2024 года. Собственное производство — город Раменское. Сегодня в нашем каталоге {companyFacts.saunas} моделей мобильных бань{companyFacts.homes > 0 ? ` и ${companyFacts.homes} моделей домов серии Усадьба` : ''}. Над проектами работает команда из {companyFacts.team} специалистов.
               </p>
               <p>
                 Мы работаем только с натуральной древесиной, сертифицированными утеплителями и проверенной фурнитурой. Каждая баня собирается вручную с контролем качества на каждом этапе — от распиловки до финальной отделки.
@@ -76,7 +77,7 @@ export default function OKompaniiPage() {
             </div>
         </div>
 
-        <div className="about-values grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="about-values grid grid-cols-1 sm:grid-cols-2 sm:auto-rows-fr lg:grid-cols-4 gap-4">
           {[values[0], values[2], values[1], values[3]].map(({ icon: Icon, title, desc }) => (
             <div key={title} className="glass-card p-5">
               <Icon aria-hidden="true" className="w-6 h-6 text-gold-400 mb-3" />
@@ -85,7 +86,7 @@ export default function OKompaniiPage() {
             </div>
           ))}
         </div>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
+        <div className={`grid grid-cols-1 gap-4 mt-4 ${stats.length === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3"}`}>
           {stats.map((stat) => (
             <div key={stat.label} className="glass-card p-5 text-center">
               <div className="text-3xl font-black text-gradient mb-2">{stat.value}</div>
@@ -94,19 +95,7 @@ export default function OKompaniiPage() {
           ))}
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-2">
-          <YandexReviewsWidget
-            embedUrl="https://yandex.ru/maps-reviews-widget/68540156780?comments"
-            businessUrl="https://yandex.ru/maps/-/CXRRzYpj"
-            description="Откройте карточку компании на Яндекс Картах и ознакомьтесь с отзывами клиентов."
-          />
-          <YandexMapEmbed
-            embedUrl="https://yandex.ru/map-widget/v1/?ol=biz&oid=68540156780&z=16"
-            routeUrl="https://yandex.ru/maps/?rtext=~55.555417%2C38.273997&rtt=auto"
-            mapUrl="https://yandex.ru/maps/-/CXRRzYpj"
-            title="Выставка и производство на карте"
-          />
-        </div>
+        <CompanyLocations />
       </div>
     </div>
   )

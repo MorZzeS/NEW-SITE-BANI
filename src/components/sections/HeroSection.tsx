@@ -1,5 +1,5 @@
 'use client'
-import { SocialBlock } from '@/components/ui/SocialBlock'
+import { HeroContactDisclosure } from '@/components/ui/HeroContactDisclosure'
 
 
 import Link from 'next/link'
@@ -8,6 +8,7 @@ import { useEffect, useState } from 'react'
 import { HeroVideoAction } from '@/components/ui/HeroVideoAction'
 import { HeroTrustReveal } from '@/components/ui/HeroTrustReveal'
 import { homepageHeroImages } from '@/data/homepage'
+import { withBasePath } from '@/lib/site-path'
 import { ArrowRight } from 'lucide-react'
 
 const BathVideoViewer = dynamic(() => import('@/components/ui/BathVideoViewer'), { ssr: false })
@@ -32,7 +33,7 @@ export function HeroSection() {
       if (!alternateLoad) {
         const image = new window.Image()
         image.fetchPriority = priority
-        image.src = homepageHeroImages[alternate]
+        image.src = withBasePath(homepageHeroImages[alternate])
         alternateLoad = image.decode().catch((error) => {
           alternateLoad = null
           throw error
@@ -74,63 +75,49 @@ export function HeroSection() {
           className="hero-theme-render absolute inset-0"
           role="img"
           aria-label="Визуализация нашей бани на природе"
-          style={heroTheme ? { backgroundImage: `url('${homepageHeroImages[heroTheme.initial]}')` } : undefined}
+          style={heroTheme ? { backgroundImage: `url('${withBasePath(homepageHeroImages[heroTheme.initial])}')` } : undefined}
         />
         <div
           className="hero-theme-alternate absolute inset-0"
           aria-hidden="true"
           data-visible={heroTheme !== null && heroTheme.active !== heroTheme.initial}
-          style={heroTheme?.alternateReady ? { backgroundImage: `url('${homepageHeroImages[heroTheme.initial === 'light' ? 'dark' : 'light']}')` } : undefined}
+          style={heroTheme?.alternateReady ? { backgroundImage: `url('${withBasePath(homepageHeroImages[heroTheme.initial === 'light' ? 'dark' : 'light'])}')` } : undefined}
         />
       </div>
 
       {/* Content */}
       <div className="relative z-10 flex flex-col min-h-screen">
         {/* Main hero content — pushed down from nav */}
-        <div className="hero-main-content flex-1 flex items-center pt-28 pb-8 md:pb-10">
-          <div className="site-container w-full">
-            <div className="flex flex-col xl:flex-row items-start justify-between gap-8">
-              {/* Left: Text content */}
-              <div className="max-w-xl xl:max-w-2xl">
+        <div className="hero-main-content flex-1 flex items-stretch pb-3 md:pb-4">
+          <div className="site-container w-full flex flex-col">
+            <div className="hero-copy">
                 {/* Headline */}
                 <h1
-                  className="hero-headline hero-reveal text-[40px] sm:text-5xl xl:text-[64px] font-bold leading-[1.08] tracking-tight mb-5"
+                  className="hero-headline hero-reveal font-bold tracking-tight"
                   style={{ animationDelay: '0.12s' }}
                 >
-                  <span>Мобильные бани</span>
-                  <br />
-                  <span>и дома под ключ</span>
+                  <span>Мобильные бани</span>{' '}<span>под ключ</span>
                 </h1>
 
                 {/* Subheading */}
-                <p
-                  className="hero-subheading hero-reveal text-base sm:text-lg leading-relaxed mb-6 max-w-md"
-                  style={{ animationDelay: '0.22s' }}
-                >
-                  Современные, тёплые, надёжные.<br />
-                  Доставим и установим по Москве и регионам Центральной России.
-                </p>
-
-                {/* CTAs */}
-                <div className="hero-actions hero-reveal flex flex-col items-stretch gap-3" style={{ animationDelay: '0.32s' }}>
-                  <Link href="/katalog/bani" className="btn-primary justify-center text-sm px-7 py-3.5">
-                    Смотреть каталог
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                  <HeroVideoAction onClick={() => setVideoOpen(true)} />
+                <div className="hero-subheading hero-reveal" style={{ animationDelay: '0.22s' }}>
+                  <p>Собственное производство — город Раменское</p>
+                  <p>Производитель мобильных бань с 2024 года</p>
                 </div>
               </div>
-
-              <SocialBlock compact />
+            <div className="hero-actions hero-reveal relative flex flex-col items-stretch gap-3" style={{ animationDelay: '0.32s' }}>
+              <Link href="/katalog/bani" className="btn-primary justify-center text-sm px-7 py-3.5">
+                Смотреть каталог <ArrowRight className="w-4 h-4" />
+              </Link>
+              <HeroVideoAction onClick={() => setVideoOpen(true)} />
+              <HeroContactDisclosure />
             </div>
           </div>
         </div>
 
-        {/* Bottom: approved Glass Reveal trust strip */}
+        {/* Four equal trust items stay at the bottom of the hero. */}
         <div className="relative z-10 pb-6">
-          <div className="site-container">
-            <HeroTrustReveal />
-          </div>
+          <div className="site-container"><HeroTrustReveal /></div>
         </div>
       </div>
       {videoOpen && <BathVideoViewer onClose={() => setVideoOpen(false)} />}

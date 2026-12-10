@@ -1,0 +1,65 @@
+name: Build and Deploy BANGER.SU Test Pages
+
+on:
+  push:
+    branches:
+      - work/github-pages-test-20261030
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-test
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/work/github-pages-test-20261030'
+    runs-on: ubuntu-latest
+    env:
+      BANGER_GITHUB_PAGES: 'true'
+      # Public preview is intentionally isolated from production SpaceWeb/MySQL/MAX.
+      # Production lead activation is verified separately; preview sends no applications.
+      NEXT_PUBLIC_LEADS_ENDPOINT: ''
+      NEXT_PUBLIC_LEADS_CONTRACT: '3'
+      NEXT_PUBLIC_ANALYTICS_ENABLED: 'false'
+      NEXT_PUBLIC_YANDEX_METRIKA_ID: ''
+      NEXT_PUBLIC_MODEL_VIEWS_ENABLED: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Preserve published identities/options; permit only the exact owner-approved model prices listed in the guard.
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npx tsc --noEmit
+      - run: node scripts/verify-editorial-import.mjs
+      - run: node scripts/check-approved-option-calculations.mjs
+      - run: node scripts/verify-production-catalog-unchanged.mjs
+      - run: npm run build
+      - run: node scripts/verify-base-specification.mjs
+      - run: python3 scripts/verify-article-covers.py
+      - run: node scripts/check-model-option-calculator.mjs
+      - run: npm run check:static
+      - run: node scripts/check-visual-release.mjs
+      - name: Upload test Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist-pages
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy test Pages artifact
+        id: deployment
+        uses: actions/deploy-pages@v4

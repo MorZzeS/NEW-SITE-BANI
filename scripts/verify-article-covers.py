@@ -5,6 +5,9 @@ from pathlib import Path
 from html.parser import HTMLParser
 
 root = Path(__file__).resolve().parents[1]
+is_pages = __import__('os').environ.get('BANGER_GITHUB_PAGES') == 'true'
+dist_dir = root / ('dist-pages' if is_pages else 'dist')
+base_path = '/NEW-SITE-BANI' if is_pages else ''
 
 
 class Page(HTMLParser):
@@ -29,22 +32,24 @@ class Page(HTMLParser):
             self.main = False
 
 
-manifest = json.loads((root / 'docs/article-covers-source.json').read_text(encoding='utf-8'))
-assert hashlib.sha256(Path(manifest['source']).read_bytes()).hexdigest() == manifest['source_sha256']
-listing = Page((root / 'dist/poleznoe.html').read_text(encoding='utf-8'))
-assert len(listing.images) == len(manifest['covers']) == 21
-for cover in manifest['covers']:
-    slug = cover['slug']
-    assert hashlib.sha256((root / cover['output']).read_bytes()).hexdigest() == cover['output_sha256'], slug
-    page = Page((root / f'dist/poleznoe/{slug}.html').read_text(encoding='utf-8'))
-    path = f'/images/articles/{slug}-cover.webp'
-    assert any(image['src'].endswith(path) and image['alt'] == cover['alt'] for image in listing.images), slug
-    assert page.meta['og:image'] == page.meta['twitter:image'] == 'https://banger.su' + path, slug
+manifest = json.loads((root / 'docs/editorial-assets/2026-11-26/article-assets-manifest.json').read_text(encoding='utf-8'))
+source_articles = json.loads((root / 'docs/editorial-assets/2026-11-26/articles.json').read_text(encoding='utf-8'))
+provided = {article['slug']: article for article in manifest['articles']}
+articles = {article['slug']: article for article in source_articles}
+generated = manifest['productionIllustration']
+listing = Page((dist_dir / 'poleznoe.html').read_text(encoding='utf-8'))
+assert len(listing.images) == len(articles) == 28
+for slug, article in articles.items():
+    cover = generated if slug == generated['slug'] else provided[slug]
+    output = root / cover['target']
+    expected_hash = cover['sha256'].lower()
+    assert hashlib.sha256(output.read_bytes()).hexdigest() == expected_hash, slug
+    page = Page((dist_dir / f'poleznoe/{slug}.html').read_text(encoding='utf-8'))
+    image_path = '/' + cover['target'].removeprefix('public/')
+    alt = generated['alt'] if slug == generated['slug'] else article['alt']
+    listing_path = base_path + image_path
+    assert any(image['src'] == listing_path and image['alt'] == alt for image in listing.images), slug
+    assert page.meta['og:image'] == page.meta['twitter:image'] == 'https://banger.su' + image_path, slug
     assert page.meta['twitter:card'] == 'summary_large_image', slug
     assert page.meta['og:image:width'] == str(cover['width']) and page.meta['og:image:height'] == str(cover['height']), slug
-visuals = json.loads((root / 'docs/article-visual-sources.json').read_text(encoding='utf-8'))
-for visual in visuals['visuals']:
-    assert hashlib.sha256(Path(visual['source']).read_bytes()).hexdigest() == visual['source_sha256']
-    for output in visual['outputs']:
-        assert hashlib.sha256((root / output['file']).read_bytes()).hexdigest() == output['sha256']
-print('PASS: 21/21 approved covers, listing, OG/Twitter; source files unchanged.')
+print(f'PASS: {len(articles)}/{len(articles)} current package covers, listing, OG/Twitter metadata and image hashes.')

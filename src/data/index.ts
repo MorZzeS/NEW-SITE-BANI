@@ -15,442 +15,453 @@ export const siteSettings: SiteSettings = {
 }
 
 export const saunas: Sauna[] = [
-  { id: 'bg-01', slug: 'istok-4', name: "Исток 4", article: "БГ-01", series: 'Исток', collection: 'Модульная коллекция', subtitle: "Компактный формат с парной и комнатой отдыха.", description: "Компактный формат с парной и комнатой отдыха.", image: "/images/catalog/bg-01/model.png", images: ["/images/catalog/bg-01/model.png"], floorPlan: '/images/plans/bg-01.png', size: "4 × 2,4 м", area: 9.6, priceFrom: 397500, priceVariants: ["Брус: 410 500 ₽"], tags: [], isPopular: true, specs: [{"label": "Размер", "value": "4 × 2,4 м"}, {"label": "Площадь застройки", "value": "9,6 м²"}, {"label": "Исполнение", "value": "Каркас 100 мм"}], features: ["Парная и зона отдыха", "Каркас 100 мм или брус 90 × 140 мм", "Осиновая отделка парной и полки", "Печь «Каменка-2», бак и камни", "Освещение, стол и две лавки", "Пол и потолок: утепление 50 мм по базовой спецификации"], hasBathroom: false, hasTerrace: false, hasShower: false, interiorImages: ['/images/interiors/parnaya-2-.jpg','/images/interiors/pomiv-.jpg',] },
-  { id: 'bg-02', slug: 'istok-terra-5', name: "Исток Терра 5", article: "БГ-02", series: 'Исток', collection: 'Модульная коллекция', subtitle: "Двухзонная баня с отдельным входным крыльцом. По исходному плану: модуль 5 м и крыльцо 1 м.", description: "Двухзонная баня с отдельным входным крыльцом. По исходному плану: модуль 5 м и крыльцо 1 м.", image: "/images/catalog/bg-02/model.png", images: ["/images/catalog/bg-02/model.png"], floorPlan: '/images/plans/bg-02.png', size: "5 × 2,4 м + крыльцо", area: 12.0, priceFrom: 456000, priceVariants: ["Брус: 469 000 ₽"], tags: [], specs: [{"label": "Размер", "value": "5 × 2,4 м + крыльцо"}, {"label": "Площадь застройки", "value": "12,0 м²"}, {"label": "Исполнение", "value": "Каркас 100 мм"}], features: ["Парная и зона отдыха", "Каркас 100 мм или брус 90 × 140 мм", "Осиновая отделка парной и полки", "Печь «Каменка-2», бак и камни", "Освещение, стол и две лавки", "Пол и потолок: утепление 50 мм по базовой спецификации"], hasBathroom: false, hasTerrace: true, hasShower: false },
-  { id: 'bg-03', slug: 'istok-5', name: "Исток 5", article: "БГ-03", series: 'Исток', collection: 'Модульная коллекция', subtitle: "Дополнительное пространство в простом прямоугольном модуле.", description: "Дополнительное пространство в простом прямоугольном модуле.", image: "/images/catalog/bg-03/model.png", images: ["/images/catalog/bg-03/model.png"], floorPlan: '/images/plans/bg-03.png', size: "5 × 2,4 м", area: 12.0, priceFrom: 449500, priceVariants: ["Брус: 462 500 ₽"], tags: [], specs: [{"label": "Размер", "value": "5 × 2,4 м"}, {"label": "Площадь застройки", "value": "12,0 м²"}, {"label": "Исполнение", "value": "Каркас 100 мм"}], features: ["Парная и зона отдыха", "Каркас 100 мм или брус 90 × 140 мм", "Осиновая отделка парной и полки", "Печь «Каменка-2», бак и камни", "Освещение, стол и две лавки", "Пол и потолок: утепление 50 мм по базовой спецификации"], hasBathroom: false, hasTerrace: false, hasShower: false },
-  { id: 'bg-04', slug: 'istok-6', name: "Исток 6", article: "БГ-04", series: 'Исток', collection: 'Модульная коллекция', subtitle: "Увеличенный модуль с парной и зоной отдыха.", description: "Увеличенный модуль с парной и зоной отдыха.", image: "/images/catalog/bg-04/model.png", images: ["/images/catalog/bg-04/model.png"], floorPlan: '/images/plans/bg-04.png', size: "6 × 2,4 м", area: 14.4, priceFrom: 469000, priceVariants: ["Брус: 475 500 ₽"], tags: [], isPopular: true, specs: [{"label": "Размер", "value": "6 × 2,4 м"}, {"label": "Площадь застройки", "value": "14,4 м²"}, {"label": "Исполнение", "value": "Каркас 100 мм"}], features: ["Парная и зона отдыха", "Каркас 100 мм или брус 90 × 140 мм", "Осиновая отделка парной и полки", "Печь «Каменка-2», бак и камни", "Освещение, стол и две лавки", "Пол и потолок: утепление 50 мм по базовой спецификации"], hasBathroom: false, hasTerrace: false, hasShower: false },
-  { id: 'bg-05', slug: 'istok-semeynyy-7', name: "Исток Семейный 7", article: "БГ-05", series: 'Исток', collection: 'Модульная коллекция', subtitle: "Раздельные зоны и вход со стороны длинного фасада.", description: "Раздельные зоны и вход со стороны длинного фасада.", image: "/images/catalog/bg-05/model.png", images: ["/images/catalog/bg-05/model.png"], floorPlan: '/images/plans/bg-05.png', size: "7 × 2,4 м", area: 16.8, priceFrom: 501500, priceVariants: ["Брус: 514 500 ₽"], tags: [], isPopular: true, specs: [{"label": "Размер", "value": "7 × 2,4 м"}, {"label": "Площадь застройки", "value": "16,8 м²"}, {"label": "Исполнение", "value": "Каркас 100 мм"}], features: ["Парная и зона отдыха", "Каркас 100 мм или брус 90 × 140 мм", "Осиновая отделка парной и полки", "Печь «Каменка-2», бак и камни", "Освещение, стол и две лавки", "Пол и потолок: утепление 50 мм по базовой спецификации"], hasBathroom: true, hasTerrace: false, hasShower: false },
-  { id: 'bg-06', slug: 'istok-semeynyy-7r', name: "Исток Семейный 7R", article: "БГ-06", series: 'Исток', collection: 'Модульная коллекция', subtitle: "Альтернативное расположение помещений: парная справа на плане.", description: "Альтернативное расположение помещений: парная справа на плане.", image: "/images/catalog/bg-06/model.png", images: ["/images/catalog/bg-06/model.png"], floorPlan: '/images/plans/bg-06.png', size: "7 × 2,4 м", area: 16.8, priceFrom: 501500, priceVariants: ["Брус: 514 500 ₽"], tags: [], specs: [{"label": "Размер", "value": "7 × 2,4 м"}, {"label": "Площадь застройки", "value": "16,8 м²"}, {"label": "Исполнение", "value": "Каркас 100 мм"}], features: ["Парная и зона отдыха", "Каркас 100 мм или брус 90 × 140 мм", "Осиновая отделка парной и полки", "Печь «Каменка-2», бак и камни", "Освещение, стол и две лавки", "Пол и потолок: утепление 50 мм по базовой спецификации"], hasBathroom: true, hasTerrace: false, hasShower: true },
-  { id: 'bg-07', slug: 'istok-prostor-7', name: "Исток Простор 7", article: "БГ-07", series: 'Исток', collection: 'Модульная коллекция', subtitle: "Другая пропорция помещений в семиметровом модуле.", description: "Другая пропорция помещений в семиметровом модуле.", image: "/images/catalog/bg-07/model.png", images: ["/images/catalog/bg-07/model.png"], floorPlan: '/images/plans/bg-07.png', size: "7 × 2,4 м", area: 16.8, priceFrom: 495000, priceVariants: ["Брус: 508 000 ₽"], tags: [], specs: [{"label": "Размер", "value": "7 × 2,4 м"}, {"label": "Площадь застройки", "value": "16,8 м²"}, {"label": "Исполнение", "value": "Каркас 100 мм"}], features: ["Парная и зона отдыха", "Каркас 100 мм или брус 90 × 140 мм", "Осиновая отделка парной и полки", "Печь «Каменка-2», бак и камни", "Освещение, стол и две лавки", "Пол и потолок: утепление 50 мм по базовой спецификации"], hasBathroom: false, hasTerrace: false, hasShower: false },
-  { id: 'bg-08', slug: 'istok-8', name: "Исток 8", article: "БГ-08", series: 'Исток', collection: 'Модульная коллекция', subtitle: "Самый длинный модуль серии с отдельными зонами отдыха и парения.", description: "Самый длинный модуль серии с отдельными зонами отдыха и парения.", image: "/images/catalog/bg-08/model.png", images: ["/images/catalog/bg-08/model.png"], floorPlan: '/images/plans/bg-08.png', size: "8 × 2,4 м", area: 19.2, priceFrom: 586000, priceVariants: ["Брус: 625 000 ₽"], tags: [], isPopular: true, specs: [{"label": "Размер", "value": "8 × 2,4 м"}, {"label": "Площадь застройки", "value": "19,2 м²"}, {"label": "Исполнение", "value": "Каркас 100 мм"}], features: ["Парная и зона отдыха", "Каркас 100 мм или брус 90 × 140 мм", "Осиновая отделка парной и полки", "Печь «Каменка-2», бак и камни", "Освещение, стол и две лавки", "Пол и потолок: утепление 50 мм по базовой спецификации"], hasBathroom: false, hasTerrace: false, hasShower: false },
-  { id: 'bg-09', slug: 'skandinaviya-mini-45', name: "Скандинавия Мини 4,5", article: "БГ-09", series: 'Скандинавия', collection: 'Скандинавская коллекция', subtitle: "Компактная баня с входной площадкой.", description: "Компактная баня с входной площадкой.", image: "/images/catalog/bg-09/model.png", images: ["/images/catalog/bg-09/model.png"], floorPlan: '/images/plans/bg-09.png', size: "4,5 × 2,4 м", area: 10.8, priceFrom: 560000, priceVariants: ["Брус: 573 000 ₽"], tags: [], specs: [{"label": "Размер", "value": "4,5 × 2,4 м"}, {"label": "Площадь застройки", "value": "10,8 м²"}, {"label": "Исполнение", "value": "Каркас 100 мм"}], features: ["Парная и зона отдыха", "Каркас 100 мм или брус 90 × 140 мм", "ПВХ-окна и входная ПВХ-дверь", "Стеклянные двери мокрых зон по проекту", "Печь Ермак 12, бак 55 л, камни", "Пол и потолок: утепление 100 мм"], hasBathroom: false, hasTerrace: true, hasShower: false },
-  { id: 'bg-10', slug: 'skandinaviya-start-6', name: "Скандинавия Старт+ 6", article: "БГ-10", series: 'Скандинавия', collection: 'Скандинавская коллекция', subtitle: "Крытое крыльцо, комната отдыха и парная. Две основные внутренние зоны в шестиметровом формате.", description: "Крытое крыльцо, комната отдыха и парная. Две основные внутренние зоны в шестиметровом формате.", image: "/images/catalog/bg-10/model.png", images: ["/images/catalog/bg-10/model.png"], floorPlan: '/images/plans/bg-10.png', size: "6 × 2,4 м", area: 14.4, priceFrom: 592500, priceVariants: ["Брус: 605 500 ₽"], tags: [], isPopular: true, specs: [{"label": "Размер", "value": "6 × 2,4 м"}, {"label": "Площадь застройки", "value": "14,4 м²"}, {"label": "Исполнение", "value": "Каркас 100 мм"}], features: ["Парная и зона отдыха", "Каркас 100 мм или брус 90 × 140 мм", "ПВХ-окна и входная ПВХ-дверь", "Стеклянные двери мокрых зон по проекту", "Печь Ермак 12, бак 55 л, камни", "Пол и потолок: утепление 100 мм"], hasBathroom: false, hasTerrace: true, hasShower: false },
-  { id: 'bg-11', slug: 'skandinaviya-start-65', name: "Скандинавия Старт+ 6,5", article: "БГ-11", series: 'Скандинавия', collection: 'Скандинавская коллекция', subtitle: "Три помещения и небольшой запас пространства у входа.", description: "Три помещения и небольшой запас пространства у входа.", image: "/images/catalog/bg-11/model.png", images: ["/images/catalog/bg-11/model.png"], floorPlan: '/images/plans/bg-11.png', size: "6,5 × 2,4 м", area: 15.6, priceFrom: 625000, priceVariants: ["Брус: 638 000 ₽"], tags: [], specs: [{"label": "Размер", "value": "6,5 × 2,4 м"}, {"label": "Площадь застройки", "value": "15,6 м²"}, {"label": "Исполнение", "value": "Каркас 100 мм"}], features: ["Парная и зона отдыха", "Каркас 100 мм или брус 90 × 140 мм", "ПВХ-окна и входная ПВХ-дверь", "Стеклянные двери мокрых зон по проекту", "Печь Ермак 12, бак 55 л, камни", "Пол и потолок: утепление 100 мм"], hasBathroom: false, hasTerrace: true, hasShower: false },
-  { id: 'bg-12', slug: 'skandinaviya-standart-7', name: "Скандинавия Стандарт 7", article: "БГ-12", series: 'Скандинавия', collection: 'Скандинавская коллекция', subtitle: "Комната отдыха, моечная и парная в одном модуле.", description: "Комната отдыха, моечная и парная в одном модуле.", image: "/images/catalog/bg-12/model.png", images: ["/images/catalog/bg-12/model.png"], floorPlan: '/images/plans/bg-12.png', size: "7 × 2,4 м", area: 16.8, priceFrom: 631500, priceVariants: ["Брус: 644 500 ₽"], tags: [], isPopular: true, specs: [{"label": "Размер", "value": "7 × 2,4 м"}, {"label": "Площадь застройки", "value": "16,8 м²"}, {"label": "Исполнение", "value": "Каркас 100 мм"}], features: ["Парная и зона отдыха", "Каркас 100 мм или брус 90 × 140 мм", "ПВХ-окна и входная ПВХ-дверь", "Стеклянные двери мокрых зон по проекту", "Печь Ермак 12, бак 55 л, камни", "Пол и потолок: утепление 100 мм"], hasBathroom: false, hasTerrace: true, hasShower: false },
-  { id: 'bg-13', slug: 'skandinaviya-standart-75', name: "Скандинавия Стандарт+ 7,5", article: "БГ-13", series: 'Скандинавия', collection: 'Скандинавская коллекция', subtitle: "Удлинённая версия с разделением основных зон.", description: "Удлинённая версия с разделением основных зон.", image: "/images/catalog/bg-13/model.png", images: ["/images/catalog/bg-13/model.png"], floorPlan: '/images/plans/bg-13.png', size: "7,5 × 2,4 м", area: 18.0, priceFrom: 657500, priceVariants: ["Брус: 670 500 ₽"], tags: [], specs: [{"label": "Размер", "value": "7,5 × 2,4 м"}, {"label": "Площадь застройки", "value": "18,0 м²"}, {"label": "Исполнение", "value": "Каркас 100 мм"}], features: ["Парная и зона отдыха", "Каркас 100 мм или брус 90 × 140 мм", "ПВХ-окна и входная ПВХ-дверь", "Стеклянные двери мокрых зон по проекту", "Печь Ермак 12, бак 55 л, камни", "Пол и потолок: утепление 100 мм"], hasBathroom: false, hasTerrace: true, hasShower: false },
-  { id: 'bg-14', slug: 'skandinaviya-komfort-6', name: "Скандинавия Комфорт 6", article: "БГ-14", series: 'Скандинавия', collection: 'Скандинавская коллекция', subtitle: "Боковой вход и отдельная моечная зона.", description: "Боковой вход и отдельная моечная зона.", image: "/images/catalog/bg-14/model.png", images: ["/images/catalog/bg-14/model.png"], floorPlan: '/images/plans/bg-14.png', size: "6 × 2,4 м", area: 14.4, priceFrom: 631500, priceVariants: ["Брус: 644 500 ₽"], tags: [], isPopular: true, specs: [{"label": "Размер", "value": "6 × 2,4 м"}, {"label": "Площадь застройки", "value": "14,4 м²"}, {"label": "Исполнение", "value": "Каркас 100 мм"}], features: ["Парная и зона отдыха", "Каркас 100 мм или брус 90 × 140 мм", "ПВХ-окна и входная ПВХ-дверь", "Стеклянные двери мокрых зон по проекту", "Печь Ермак 12, бак 55 л, камни", "Пол и потолок: утепление 100 мм"], hasBathroom: false, hasTerrace: false, hasShower: true },
-  { id: 'bg-15', slug: 'skandinaviya-komfort-8', name: "Скандинавия Комфорт 8", article: "БГ-15", series: 'Скандинавия', collection: 'Скандинавская коллекция', subtitle: "Просторный формат с входной площадкой.", description: "Просторный формат с входной площадкой.", image: "/images/catalog/bg-15/model.png", images: ["/images/catalog/bg-15/model.png"], floorPlan: '/images/plans/bg-15.png', size: "8 × 2,4 м", area: 19.2, priceFrom: 716000, priceVariants: ["Брус: 729 000 ₽"], tags: [], specs: [{"label": "Размер", "value": "8 × 2,4 м"}, {"label": "Площадь застройки", "value": "19,2 м²"}, {"label": "Исполнение", "value": "Каркас 100 мм"}], features: ["Парная и зона отдыха", "Каркас 100 мм или брус 90 × 140 мм", "ПВХ-окна и входная ПВХ-дверь", "Стеклянные двери мокрых зон по проекту", "Печь Ермак 12, бак 55 л, камни", "Пол и потолок: утепление 100 мм"], hasBathroom: false, hasTerrace: true, hasShower: true },
-  { id: 'bg-16', slug: 'skandinaviya-komfort-plus-6', name: "Скандинавия Комфорт+ 6", article: "БГ-16", series: 'Скандинавия', collection: 'Скандинавская коллекция', subtitle: "Комната отдыха, моечная, парная и санузел по плану.", description: "Комната отдыха, моечная, парная и санузел по плану.", image: "/images/catalog/bg-16/model.png", images: ["/images/catalog/bg-16/model.png"], floorPlan: '/images/plans/bg-16.png', size: "6 × 2,4 м", area: 14.4, priceFrom: 625000, priceVariants: ["Брус: 638 000 ₽"], tags: [], specs: [{"label": "Размер", "value": "6 × 2,4 м"}, {"label": "Площадь застройки", "value": "14,4 м²"}, {"label": "Исполнение", "value": "Каркас 100 мм"}], features: ["Парная и зона отдыха", "Каркас 100 мм или брус 90 × 140 мм", "ПВХ-окна и входная ПВХ-дверь", "Стеклянные двери мокрых зон по проекту", "Печь Ермак 12, бак 55 л, камни", "Пол и потолок: утепление 100 мм"], hasBathroom: true, hasTerrace: false, hasShower: true },
-  { id: 'bg-17', slug: 'skandinaviya-komfort-plus-7', name: "Скандинавия Комфорт+ 7", article: "БГ-17", series: 'Скандинавия', collection: 'Скандинавская коллекция', subtitle: "Расширенная планировка с санузлом и отдельной моечной.", description: "Расширенная планировка с санузлом и отдельной моечной.", image: "/images/catalog/bg-17/model.png", images: ["/images/catalog/bg-17/model.png"], floorPlan: '/images/plans/bg-17.png', size: "7 × 2,4 м", area: 16.8, priceFrom: 683500, priceVariants: ["Брус: 696 500 ₽"], tags: [], specs: [{"label": "Размер", "value": "7 × 2,4 м"}, {"label": "Площадь застройки", "value": "16,8 м²"}, {"label": "Исполнение", "value": "Каркас 100 мм"}], features: ["Парная и зона отдыха", "Каркас 100 мм или брус 90 × 140 мм", "ПВХ-окна и входная ПВХ-дверь", "Стеклянные двери мокрых зон по проекту", "Печь Ермак 12, бак 55 л, камни", "Пол и потолок: утепление 100 мм"], hasBathroom: true, hasTerrace: false, hasShower: true },
-  { id: 'bg-18', slug: 'sever-layt-4', name: "Север Лайт 4", article: "БГ-18", series: 'Север', collection: 'Северная коллекция', subtitle: "Вариант индивидуального исполнения. Внешний вид показан в визуализации.", description: "Вариант индивидуального исполнения. Внешний вид показан в визуализации.", image: "/images/catalog/bg-18/model.png", images: ["/images/catalog/bg-18/model.png"], floorPlan: '/images/plans/bg-18.png', size: "4 × 2,4 м", area: 9.6, priceFrom: 604200, tags: [], specs: [{"label": "Размер", "value": "4 × 2,4 м"}, {"label": "Площадь застройки", "value": "9,6 м²"}, {"label": "Исполнение", "value": "Представленное исполнение"}], features: ["Скрытая электрика и уличная подсветка", "Абажуры и ограждение печи", "Шпросы на окнах и двери"], hasBathroom: false, hasTerrace: false, hasShower: false },
-  { id: 'bg-19', slug: 'sever-terra-65', name: "Север Терра 6,5", article: "БГ-19", series: 'Север', collection: 'Северная коллекция', subtitle: "Вариант индивидуального исполнения. Внешний вид показан в визуализации.", description: "Вариант индивидуального исполнения. Внешний вид показан в визуализации.", image: "/images/catalog/bg-19/model.png", images: ["/images/catalog/bg-19/model.png"], floorPlan: '/images/plans/bg-19.png', size: "6,5 × 2,4 м", area: 15.6, priceFrom: 738100, tags: [], specs: [{"label": "Размер", "value": "6,5 × 2,4 м"}, {"label": "Площадь застройки", "value": "15,6 м²"}, {"label": "Исполнение", "value": "Представленное исполнение"}], features: ["Скрытая электрика и уличная подсветка", "Ламинация окон и двери", "Тропический душ и бойлер 50 л", "Профлист в цвете графит"], hasBathroom: true, hasTerrace: false, hasShower: true },
-  { id: 'bg-20', slug: 'sever-rezidents-7', name: "Север Резиденс 7", article: "БГ-20", series: 'Север', collection: 'Северная коллекция', subtitle: "Вариант индивидуального исполнения. Внешний вид показан в визуализации.", description: "Вариант индивидуального исполнения. Внешний вид показан в визуализации.", image: "/images/catalog/bg-20/model.png", images: ["/images/catalog/bg-20/model.png"], floorPlan: '/images/plans/bg-20.png', size: "7 × 2,4 м", area: 16.8, priceFrom: 1024100, tags: [], specs: [{"label": "Размер", "value": "7 × 2,4 м"}, {"label": "Площадь застройки", "value": "16,8 м²"}, {"label": "Исполнение", "value": "Представленное исполнение"}], features: ["Скрытая электрика и подсветка", "Ламинация окон и двери", "Тропический душ и бойлер 50 л", "Санузел и декоративные рейки"], hasBathroom: true, hasTerrace: false, hasShower: true },
-  { id: 'bg-21', slug: 'sever-panorama-8', name: "Север Панорама 8", article: "БГ-21", series: 'Север', collection: 'Северная коллекция', subtitle: "Вариант индивидуального исполнения. Внешний вид показан в визуализации.", description: "Вариант индивидуального исполнения. Внешний вид показан в визуализации.", image: "/images/catalog/bg-21/model.png", images: ["/images/catalog/bg-21/model.png"], floorPlan: '/images/plans/bg-21.png', size: "8 × 2,4 м", area: 19.2, priceFrom: 861600, tags: [], isPopular: true, specs: [{"label": "Размер", "value": "8 × 2,4 м"}, {"label": "Площадь застройки", "value": "19,2 м²"}, {"label": "Исполнение", "value": "Представленное исполнение"}], features: ["Скрытая электрика и подсветка", "Бойлер 50 л и обливное устройство", "Проливной пол в парной и мойке", "Декоративные рейки"], hasBathroom: true, hasTerrace: false, hasShower: true },
-  { id: 'bg-22', slug: 'istok-grafit-4', name: "Исток Графит 4", article: "БГ-22", series: 'Исток', collection: 'Модульная коллекция', subtitle: "Вариант индивидуального исполнения. Внешний вид показан в визуализации.", description: "Вариант индивидуального исполнения. Внешний вид показан в визуализации.", image: "/images/catalog/bg-22/model.png", images: ["/images/catalog/bg-22/model.png"], floorPlan: '/images/plans/bg-22.png', size: "4 × 2,4 м", area: 9.6, priceFrom: 432600, tags: [], specs: [{"label": "Размер", "value": "4 × 2,4 м"}, {"label": "Площадь застройки", "value": "9,6 м²"}, {"label": "Исполнение", "value": "Представленное исполнение"}], features: ["Вывод трубы в крышу", "Ограждение печи", "Декоративные рейки", "Утепление: каменная вата 100 мм"], hasBathroom: false, hasTerrace: false, hasShower: false },
-  { id: 'bg-23', slug: 'istok-teplo-6', name: "Исток Тепло 6", article: "БГ-23", series: 'Исток', collection: 'Модульная коллекция', subtitle: "Вариант индивидуального исполнения. Внешний вид показан в визуализации.", description: "Вариант индивидуального исполнения. Внешний вид показан в визуализации.", image: "/images/catalog/bg-23/model.png", images: ["/images/catalog/bg-23/model.png"], floorPlan: '/images/plans/bg-23.png', size: "6 × 2,4 м", area: 14.4, priceFrom: 519700, tags: [], specs: [{"label": "Размер", "value": "6 × 2,4 м"}, {"label": "Площадь застройки", "value": "14,4 м²"}, {"label": "Исполнение", "value": "Представленное исполнение"}], features: ["Вывод трубы в крышу", "Стеклянная дверь в парной", "Проливной пол в мойке", "Утепление: каменная вата 100 мм"], hasBathroom: false, hasTerrace: false, hasShower: false },
-  { id: 'bg-24', slug: 'istok-stil-7', name: "Исток Стиль 7", article: "БГ-24", series: 'Исток', collection: 'Модульная коллекция', subtitle: "Вариант индивидуального исполнения. Внешний вид показан в визуализации.", description: "Вариант индивидуального исполнения. Внешний вид показан в визуализации.", image: "/images/catalog/bg-24/model.png", images: ["/images/catalog/bg-24/model.png"], floorPlan: '/images/plans/bg-24.png', size: "7 × 2,4 м", area: 16.8, priceFrom: 596400, tags: [], specs: [{"label": "Размер", "value": "7 × 2,4 м"}, {"label": "Площадь застройки", "value": "16,8 м²"}, {"label": "Исполнение", "value": "Представленное исполнение"}], features: ["Печь Ермак 12", "Стеклянная дверь в парной", "Металлическая входная дверь", "Декоративные рейки, цвет графит", "Вывод крана в мойку"], hasBathroom: false, hasTerrace: false, hasShower: false },
-  { id: 'bg-28', slug: 'barn-premium', name: "Барн Премиум", article: "БГ-28", series: 'Барн', collection: 'Премиум', subtitle: "Гостиная, душевая, парная и крытое крыльцо. Флагманское исполнение для загородного отдыха.", description: "Гостиная, душевая, парная и крытое крыльцо. Флагманское исполнение для загородного отдыха.", image: "/images/catalog/bg-28/model.png", images: ["/images/catalog/bg-28/model.png", "/images/catalog/bg-28/owner-render.png"], floorPlan: '/images/plans/bg-28.png', size: "8 × 2,4 м", area: 19.2, priceFrom: 1420000, tags: [], isPopular: true, specs: [{"label": "Размер", "value": "8 × 2,4 м"}, {"label": "Площадь застройки", "value": "19,2 м²"}, {"label": "Исполнение", "value": "Представленное исполнение"}], features: ["Чугунная печь ЭТНА 18 и бак 30 л", "Душевая кабина и бойлер 50 л", "Скрытая электрика и сантехника", "Утепление 100 мм", "Масло на полках и полах парной"], interiorImages: ["/images/gallery/barn-premium/image1.jpeg", "/images/gallery/barn-premium/image2.jpeg", "/images/gallery/barn-premium/image3.jpeg", "/images/gallery/barn-premium/image4.jpeg", "/images/gallery/barn-premium/image5.jpeg", "/images/gallery/barn-premium/image6.jpeg", "/images/gallery/barn-premium/image7.jpeg", "/images/gallery/barn-premium/image8.jpeg", "/images/gallery/barn-premium/image9.jpeg", "/images/gallery/barn-premium/image10.jpeg", "/images/gallery/barn-premium/image11.jpeg", "/images/gallery/barn-premium/image12.jpeg", "/images/gallery/barn-premium/image13.jpeg", "/images/gallery/barn-premium/image14.jpeg", "/images/gallery/barn-premium/image15.jpeg"], hasBathroom: false, hasTerrace: true, hasShower: true },
+  { isPublished: false, id: 'bg-01', slug: 'istok-4', name: "Исток 4", article: "БГ-01", series: 'Исток', collection: 'Модульная коллекция', subtitle: "Компактный формат с парной и комнатой отдыха.", description: "Компактный формат с парной и комнатой отдыха.", image: "/images/catalog/bg-01/model.png", images: ["/images/catalog/bg-01/model.png"], floorPlan: '/images/plans/bg-01.png', size: "4 × 2,4 м", area: 9.6, priceFrom: 412500, tags: [], isPopular: true, specs: [{"label": "Размер", "value": "4 × 2,4 м"}, {"label": "Площадь застройки", "value": "9,6 м²"}, {"label": "Исполнение", "value": "Каркас 100 мм"}], features: ["Парная и зона отдыха", "Каркас 100 мм или брус 90 × 140 мм", "Осиновая отделка парной и полки", "Печь «Каменка-2», бак и камни", "Освещение, стол и две лавки", "Пол и потолок: утепление 50 мм по базовой спецификации"], hasBathroom: false, hasTerrace: false, hasShower: false, interiorImages: ['/images/interiors/parnaya-2-.jpg','/images/interiors/pomiv-.jpg',] },
+  { isPublished: false, id: 'bg-02', slug: 'istok-terra-5', name: "Исток Терра 5", article: "БГ-02", series: 'Исток', collection: 'Модульная коллекция', subtitle: "Двухзонная баня с отдельным входным крыльцом. По исходному плану: модуль 5 м и крыльцо 1 м.", description: "Двухзонная баня с отдельным входным крыльцом. По исходному плану: модуль 5 м и крыльцо 1 м.", image: "/images/catalog/bg-02/model.png", images: ["/images/catalog/bg-02/model.png"], floorPlan: '/images/plans/bg-02.png', size: "5 × 2,4 м + крыльцо", area: 12.0, priceFrom: 471000, tags: [], specs: [{"label": "Размер", "value": "5 × 2,4 м + крыльцо"}, {"label": "Площадь застройки", "value": "12,0 м²"}, {"label": "Исполнение", "value": "Каркас 100 мм"}], features: ["Парная и зона отдыха", "Каркас 100 мм или брус 90 × 140 мм", "Осиновая отделка парной и полки", "Печь «Каменка-2», бак и камни", "Освещение, стол и две лавки", "Пол и потолок: утепление 50 мм по базовой спецификации"], hasBathroom: false, hasTerrace: true, hasShower: false },
+  { isPublished: false, id: 'bg-03', slug: 'istok-5', name: "Исток 5", article: "БГ-03", series: 'Исток', collection: 'Модульная коллекция', subtitle: "Дополнительное пространство в простом прямоугольном модуле.", description: "Дополнительное пространство в простом прямоугольном модуле.", image: "/images/catalog/bg-03/model.png", images: ["/images/catalog/bg-03/model.png"], floorPlan: '/images/plans/bg-03.png', size: "5 × 2,4 м", area: 12.0, priceFrom: 464500, tags: [], specs: [{"label": "Размер", "value": "5 × 2,4 м"}, {"label": "Площадь застройки", "value": "12,0 м²"}, {"label": "Исполнение", "value": "Каркас 100 мм"}], features: ["Парная и зона отдыха", "Каркас 100 мм или брус 90 × 140 мм", "Осиновая отделка парной и полки", "Печь «Каменка-2», бак и камни", "Освещение, стол и две лавки", "Пол и потолок: утепление 50 мм по базовой спецификации"], hasBathroom: false, hasTerrace: false, hasShower: false },
+  { isPublished: false, id: 'bg-04', slug: 'istok-6', name: "Исток 6", article: "БГ-04", series: 'Исток', collection: 'Модульная коллекция', subtitle: "Увеличенный модуль с парной и зоной отдыха.", description: "Увеличенный модуль с парной и зоной отдыха.", image: "/images/catalog/bg-04/model.png", images: ["/images/catalog/bg-04/model.png"], floorPlan: '/images/plans/bg-04.png', size: "6 × 2,4 м", area: 14.4, priceFrom: 484000, tags: [], isPopular: true, specs: [{"label": "Размер", "value": "6 × 2,4 м"}, {"label": "Площадь застройки", "value": "14,4 м²"}, {"label": "Исполнение", "value": "Каркас 100 мм"}], features: ["Парная и зона отдыха", "Каркас 100 мм или брус 90 × 140 мм", "Осиновая отделка парной и полки", "Печь «Каменка-2», бак и камни", "Освещение, стол и две лавки", "Пол и потолок: утепление 50 мм по базовой спецификации"], hasBathroom: false, hasTerrace: false, hasShower: false },
+  { isPublished: false, id: 'bg-05', slug: 'istok-semeynyy-7', name: "Исток Семейный 7", article: "БГ-05", series: 'Исток', collection: 'Модульная коллекция', subtitle: "Раздельные зоны и вход со стороны длинного фасада.", description: "Раздельные зоны и вход со стороны длинного фасада.", image: "/images/catalog/bg-05/model.png", images: ["/images/catalog/bg-05/model.png"], floorPlan: '/images/plans/bg-05.png', size: "7 × 2,4 м", area: 16.8, priceFrom: 516500, tags: [], isPopular: true, specs: [{"label": "Размер", "value": "7 × 2,4 м"}, {"label": "Площадь застройки", "value": "16,8 м²"}, {"label": "Исполнение", "value": "Каркас 100 мм"}], features: ["Парная и зона отдыха", "Каркас 100 мм или брус 90 × 140 мм", "Осиновая отделка парной и полки", "Печь «Каменка-2», бак и камни", "Освещение, стол и две лавки", "Пол и потолок: утепление 50 мм по базовой спецификации"], hasBathroom: true, hasTerrace: false, hasShower: false },
+  { isPublished: false, id: 'bg-06', slug: 'istok-semeynyy-7r', name: "Исток Семейный 7R", article: "БГ-06", series: 'Исток', collection: 'Модульная коллекция', subtitle: "Альтернативное расположение помещений: парная справа на плане.", description: "Альтернативное расположение помещений: парная справа на плане.", image: "/images/catalog/bg-06/model.png", images: ["/images/catalog/bg-06/model.png"], floorPlan: '/images/plans/bg-06.png', size: "7 × 2,4 м", area: 16.8, priceFrom: 516500, tags: [], specs: [{"label": "Размер", "value": "7 × 2,4 м"}, {"label": "Площадь застройки", "value": "16,8 м²"}, {"label": "Исполнение", "value": "Каркас 100 мм"}], features: ["Парная и зона отдыха", "Каркас 100 мм или брус 90 × 140 мм", "Осиновая отделка парной и полки", "Печь «Каменка-2», бак и камни", "Освещение, стол и две лавки", "Пол и потолок: утепление 50 мм по базовой спецификации"], hasBathroom: true, hasTerrace: false, hasShower: true },
+  { isPublished: false, id: 'bg-07', slug: 'istok-prostor-7', name: "Исток Простор 7", article: "БГ-07", series: 'Исток', collection: 'Модульная коллекция', subtitle: "Другая пропорция помещений в семиметровом модуле.", description: "Другая пропорция помещений в семиметровом модуле.", image: "/images/catalog/bg-07/model.png", images: ["/images/catalog/bg-07/model.png"], floorPlan: '/images/plans/bg-07.png', size: "7 × 2,4 м", area: 16.8, priceFrom: 510000, tags: [], specs: [{"label": "Размер", "value": "7 × 2,4 м"}, {"label": "Площадь застройки", "value": "16,8 м²"}, {"label": "Исполнение", "value": "Каркас 100 мм"}], features: ["Парная и зона отдыха", "Каркас 100 мм или брус 90 × 140 мм", "Осиновая отделка парной и полки", "Печь «Каменка-2», бак и камни", "Освещение, стол и две лавки", "Пол и потолок: утепление 50 мм по базовой спецификации"], hasBathroom: false, hasTerrace: false, hasShower: false },
+  { isPublished: false, id: 'bg-08', slug: 'istok-8', name: "Исток 8", article: "БГ-08", series: 'Исток', collection: 'Модульная коллекция', subtitle: "Самый длинный модуль серии с отдельными зонами отдыха и парения.", description: "Самый длинный модуль серии с отдельными зонами отдыха и парения.", image: "/images/catalog/bg-08/model.png", images: ["/images/catalog/bg-08/model.png"], floorPlan: '/images/plans/bg-08.png', size: "8 × 2,4 м", area: 19.2, priceFrom: 601000, tags: [], isPopular: true, specs: [{"label": "Размер", "value": "8 × 2,4 м"}, {"label": "Площадь застройки", "value": "19,2 м²"}, {"label": "Исполнение", "value": "Каркас 100 мм"}], features: ["Парная и зона отдыха", "Каркас 100 мм или брус 90 × 140 мм", "Осиновая отделка парной и полки", "Печь «Каменка-2», бак и камни", "Освещение, стол и две лавки", "Пол и потолок: утепление 50 мм по базовой спецификации"], hasBathroom: false, hasTerrace: false, hasShower: false },
+  { isPublished: true, id: 'bg-09', slug: 'skandinaviya-mini-45', name: "Скандинавия 4,5 В", article: "БГ-09", series: 'Скандинавия', collection: 'Скандинавская коллекция', subtitle: "Компактная баня с входной площадкой.", description: "Компактная баня с входной площадкой.", image: "/images/catalog/bg-09/model.png", images: ["/images/catalog/bg-09/model.png"], floorPlan: '/images/plans/bg-09.png', size: "4,5 × 2,4 м", area: 10.8, priceFrom: 575000, tags: [], specs: [{"label": "Размер", "value": "4,5 × 2,4 м"}, {"label": "Площадь застройки", "value": "10,8 м²"}, {"label": "Исполнение", "value": "Каркас 100 мм"}], features: ["Парная и зона отдыха", "Каркас 100 мм", "ПВХ-окна и входная ПВХ-дверь", "Стеклянные двери мокрых зон по проекту", "Печь Ермак 12, бак 55 л, камни", "Пол и потолок: утепление 100 мм"], hasBathroom: false, hasTerrace: true, hasShower: false },
+  { isPublished: true, id: 'bg-10', slug: 'skandinaviya-start-6', name: "Скандинавия 6 В", article: "БГ-10", series: 'Скандинавия', collection: 'Скандинавская коллекция', subtitle: "Крытое крыльцо, комната отдыха и парная. Две основные внутренние зоны в шестиметровом формате.", description: "Крытое крыльцо, комната отдыха и парная. Две основные внутренние зоны в шестиметровом формате.", image: "/images/catalog/bg-10/model.png", images: ["/images/catalog/bg-10/model.png"], floorPlan: '/images/plans/bg-10.png', size: "6 × 2,4 м", area: 14.4, priceFrom: 607000, tags: [], isPopular: true, specs: [{"label": "Размер", "value": "6 × 2,4 м"}, {"label": "Площадь застройки", "value": "14,4 м²"}, {"label": "Исполнение", "value": "Каркас 100 мм"}], features: ["Парная и зона отдыха", "Каркас 100 мм", "ПВХ-окна и входная ПВХ-дверь", "Стеклянные двери мокрых зон по проекту", "Печь Ермак 12, бак 55 л, камни", "Пол и потолок: утепление 100 мм"], hasBathroom: false, hasTerrace: true, hasShower: false },
+  { isPublished: true, id: 'bg-11', slug: 'skandinaviya-start-65', name: "Скандинавия 6,5 Д-В", article: "БГ-11", series: 'Скандинавия', collection: 'Скандинавская коллекция', subtitle: "Три помещения и небольшой запас пространства у входа.", description: "Три помещения и небольшой запас пространства у входа.", image: "/images/catalog/bg-11/model.png", images: ["/images/catalog/bg-11/model.png"], floorPlan: '/images/plans/bg-11.png', size: "6,5 × 2,4 м", area: 15.6, priceFrom: 640000, tags: [], specs: [{"label": "Размер", "value": "6,5 × 2,4 м"}, {"label": "Площадь застройки", "value": "15,6 м²"}, {"label": "Исполнение", "value": "Каркас 100 мм"}], features: ["Парная и зона отдыха", "Каркас 100 мм", "ПВХ-окна и входная ПВХ-дверь", "Стеклянные двери мокрых зон по проекту", "Печь Ермак 12, бак 55 л, камни", "Пол и потолок: утепление 100 мм"], hasBathroom: false, hasTerrace: true, hasShower: true },
+  { isPublished: true, id: 'bg-12', slug: 'skandinaviya-standart-7', name: "Скандинавия 7 Д", article: "БГ-12", series: 'Скандинавия', collection: 'Скандинавская коллекция', subtitle: "Комната отдыха, моечная и парная в одном модуле.", description: "Комната отдыха, моечная и парная в одном модуле.", image: "/images/catalog/bg-12/model.png", images: ["/images/catalog/bg-12/model.png"], floorPlan: '/images/plans/bg-12.png', size: "7 × 2,4 м", area: 16.8, priceFrom: 646000, tags: [], isPopular: true, specs: [{"label": "Размер", "value": "7 × 2,4 м"}, {"label": "Площадь застройки", "value": "16,8 м²"}, {"label": "Исполнение", "value": "Каркас 100 мм"}], features: ["Парная и зона отдыха", "Каркас 100 мм", "ПВХ-окна и входная ПВХ-дверь", "Стеклянные двери мокрых зон по проекту", "Печь Ермак 12, бак 55 л, камни", "Пол и потолок: утепление 100 мм"], hasBathroom: false, hasTerrace: false, hasShower: true },
+  { isPublished: true, id: 'bg-13', slug: 'skandinaviya-standart-75', name: "Скандинавия 7,5 Д-В", article: "БГ-13", series: 'Скандинавия', collection: 'Скандинавская коллекция', subtitle: "Удлинённая версия с разделением основных зон.", description: "Удлинённая версия с разделением основных зон.", image: "/images/catalog/bg-13/model.png", images: ["/images/catalog/bg-13/model.png"], floorPlan: '/images/plans/bg-13.png', size: "7,5 × 2,4 м", area: 18.0, priceFrom: 672000, tags: [], specs: [{"label": "Размер", "value": "7,5 × 2,4 м"}, {"label": "Площадь застройки", "value": "18,0 м²"}, {"label": "Исполнение", "value": "Каркас 100 мм"}], features: ["Парная и зона отдыха", "Каркас 100 мм", "ПВХ-окна и входная ПВХ-дверь", "Стеклянные двери мокрых зон по проекту", "Печь Ермак 12, бак 55 л, камни", "Пол и потолок: утепление 100 мм"], hasBathroom: false, hasTerrace: true, hasShower: true },
+  { isPublished: true, id: 'bg-14', slug: 'skandinaviya-komfort-6', name: "Скандинавия 6 Д", article: "БГ-14", series: 'Скандинавия', collection: 'Скандинавская коллекция', subtitle: "Боковой вход и отдельная моечная зона.", description: "Боковой вход и отдельная моечная зона.", image: "/images/catalog/bg-14/model.png", images: ["/images/catalog/bg-14/model.png"], floorPlan: '/images/plans/bg-14.png', size: "6 × 2,4 м", area: 14.4, priceFrom: 646000, tags: [], isPopular: true, specs: [{"label": "Размер", "value": "6 × 2,4 м"}, {"label": "Площадь застройки", "value": "14,4 м²"}, {"label": "Исполнение", "value": "Каркас 100 мм"}], features: ["Парная и зона отдыха", "Каркас 100 мм", "ПВХ-окна и входная ПВХ-дверь", "Стеклянные двери мокрых зон по проекту", "Печь Ермак 12, бак 55 л, камни", "Пол и потолок: утепление 100 мм"], hasBathroom: false, hasTerrace: false, hasShower: true },
+  { isPublished: true, id: 'bg-15', slug: 'skandinaviya-komfort-8', name: "Скандинавия 8 Д-В", article: "БГ-15", series: 'Скандинавия', collection: 'Скандинавская коллекция', subtitle: "Просторный формат с входной площадкой.", description: "Просторный формат с входной площадкой.", image: "/images/catalog/bg-15/model.png", images: ["/images/catalog/bg-15/model.png"], floorPlan: '/images/plans/bg-15.png', size: "8 × 2,4 м", area: 19.2, priceFrom: 731000, tags: [], specs: [{"label": "Размер", "value": "8 × 2,4 м"}, {"label": "Площадь застройки", "value": "19,2 м²"}, {"label": "Исполнение", "value": "Каркас 100 мм"}], features: ["Парная и зона отдыха", "Каркас 100 мм", "ПВХ-окна и входная ПВХ-дверь", "Стеклянные двери мокрых зон по проекту", "Печь Ермак 12, бак 55 л, камни", "Пол и потолок: утепление 100 мм"], hasBathroom: false, hasTerrace: true, hasShower: true },
+  { isPublished: true, id: 'bg-16', slug: 'skandinaviya-komfort-plus-6', name: "Скандинавия 6 С-Д", article: "БГ-16", series: 'Скандинавия', collection: 'Скандинавская коллекция', subtitle: "Комната отдыха, моечная, парная и санузел по плану.", description: "Комната отдыха, моечная, парная и санузел по плану.", image: "/images/catalog/bg-16/model.png", images: ["/images/catalog/bg-16/model.png"], floorPlan: '/images/plans/bg-16.png', size: "6 × 2,4 м", area: 14.4, priceFrom: 640000, tags: [], specs: [{"label": "Размер", "value": "6 × 2,4 м"}, {"label": "Площадь застройки", "value": "14,4 м²"}, {"label": "Исполнение", "value": "Каркас 100 мм"}], features: ["Парная и зона отдыха", "Каркас 100 мм", "ПВХ-окна и входная ПВХ-дверь", "Стеклянные двери мокрых зон по проекту", "Печь Ермак 12, бак 55 л, камни", "Пол и потолок: утепление 100 мм"], hasBathroom: true, hasTerrace: false, hasShower: true },
+  { isPublished: true, id: 'bg-17', slug: 'skandinaviya-komfort-plus-7', name: "Скандинавия 7 С-Д", article: "БГ-17", series: 'Скандинавия', collection: 'Скандинавская коллекция', subtitle: "Расширенная планировка с санузлом и отдельной моечной.", description: "Расширенная планировка с санузлом и отдельной моечной.", image: "/images/catalog/bg-17/model.png", images: ["/images/catalog/bg-17/model.png"], floorPlan: '/images/plans/bg-17.png', size: "7 × 2,4 м", area: 16.8, priceFrom: 698000, tags: [], specs: [{"label": "Размер", "value": "7 × 2,4 м"}, {"label": "Площадь застройки", "value": "16,8 м²"}, {"label": "Исполнение", "value": "Каркас 100 мм"}], features: ["Парная и зона отдыха", "Каркас 100 мм", "ПВХ-окна и входная ПВХ-дверь", "Стеклянные двери мокрых зон по проекту", "Печь Ермак 12, бак 55 л, камни", "Пол и потолок: утепление 100 мм"], hasBathroom: true, hasTerrace: false, hasShower: true },
+  { isPublished: true, id: 'bg-18', slug: 'sever-layt-4', name: "Скандинавия 4", article: "БГ-18", series: 'Север', collection: 'Северная коллекция', subtitle: "Вариант индивидуального исполнения. Внешний вид показан в визуализации.", description: "Вариант индивидуального исполнения. Внешний вид показан в визуализации.", image: "/images/catalog/bg-18/model.png", images: ["/images/catalog/bg-18/model.png"], floorPlan: '/images/plans/bg-18.png', size: "4 × 2,4 м", area: 9.6, priceFrom: 619000, tags: [], specs: [{"label": "Размер", "value": "4 × 2,4 м"}, {"label": "Площадь застройки", "value": "9,6 м²"}, {"label": "Исполнение", "value": "Представленное исполнение"}], features: ["Скрытая электрика и уличная подсветка", "Абажуры и ограждение печи"], hasBathroom: false, hasTerrace: false, hasShower: false },
+  { isPublished: true, id: 'bg-19', slug: 'sever-terra-65', name: "Скандинавия 6,5 Д-В", article: "БГ-19", series: 'Север', collection: 'Северная коллекция', subtitle: "Вариант индивидуального исполнения. Внешний вид показан в визуализации.", description: "Вариант индивидуального исполнения. Внешний вид показан в визуализации.", image: "/images/catalog/bg-19/model.png", images: ["/images/catalog/bg-19/model.png"], floorPlan: '/images/plans/bg-19.png', size: "6,5 × 2,4 м", area: 15.6, priceFrom: 752000, tags: [], specs: [{"label": "Размер", "value": "6,5 × 2,4 м"}, {"label": "Площадь застройки", "value": "15,6 м²"}, {"label": "Исполнение", "value": "Представленное исполнение"}], features: ["Скрытая электрика и уличная подсветка", "Ламинация окон и двери", "Тропический душ и бойлер 50 л", "Профлист в цвете графит"], hasBathroom: false, hasTerrace: true, hasShower: true },
+  { isPublished: true, id: 'bg-20', slug: 'sever-rezidents-7', name: "Скандинавия 7 С-Д", article: "БГ-20", series: 'Север', collection: 'Северная коллекция', subtitle: "Базовая комплектация. Дополнительные опции рассчитываются отдельно.", description: "Мобильная баня 7 × 2,4 м с планировкой С-Д. Указанная цена 825 000 ₽ — базовая комплектация; дополнительные опции, включая увеличение высоты, отделку и оснащение, выбираются отдельно и добавляются к стоимости.", image: "/images/catalog/bg-20/model.png", images: ["/images/catalog/bg-20/model.png"], floorPlan: '/images/plans/bg-20.png', size: "7 × 2,4 м", area: 16.8, priceFrom: 825000, tags: [], specs: [{"label": "Размер", "value": "7 × 2,4 м"}, {"label": "Площадь застройки", "value": "16,8 м²"}, {"label": "Исполнение", "value": "Базовая комплектация"}], features: ["Планировка С-Д по проекту"], hasBathroom: true, hasTerrace: false, hasShower: true },
+  { isPublished: true, id: 'bg-21', slug: 'sever-panorama-8', name: "Скандинавия 8 С-Д", article: "БГ-21", series: 'Север', collection: 'Северная коллекция', subtitle: "Вариант индивидуального исполнения. Внешний вид показан в визуализации.", description: "Вариант индивидуального исполнения. Внешний вид показан в визуализации.", image: "/images/catalog/bg-21/model.png", images: ["/images/catalog/bg-21/model.png"], floorPlan: '/images/plans/bg-21.png', size: "8 × 2,4 м", area: 19.2, priceFrom: 876000, tags: [], isPopular: true, specs: [{"label": "Размер", "value": "8 × 2,4 м"}, {"label": "Площадь застройки", "value": "19,2 м²"}, {"label": "Исполнение", "value": "Представленное исполнение"}], features: ["Скрытая электрика и подсветка", "Бойлер 50 л и обливное устройство", "Проливной пол в парной и мойке", "Декоративные рейки"], hasBathroom: true, hasTerrace: false, hasShower: true },
+  { isPublished: false, id: 'bg-22', slug: 'istok-grafit-4', name: "Исток Графит 4", article: "БГ-22", series: 'Исток', collection: 'Модульная коллекция', subtitle: "Вариант индивидуального исполнения. Внешний вид показан в визуализации.", description: "Вариант индивидуального исполнения. Внешний вид показан в визуализации.", image: "/images/catalog/bg-22/model.png", images: ["/images/catalog/bg-22/model.png"], floorPlan: '/images/plans/bg-22.png', size: "4 × 2,4 м", area: 9.6, priceFrom: 447600, tags: [], specs: [{"label": "Размер", "value": "4 × 2,4 м"}, {"label": "Площадь застройки", "value": "9,6 м²"}, {"label": "Исполнение", "value": "Представленное исполнение"}], features: ["Вывод трубы в крышу", "Ограждение печи", "Декоративные рейки", "Утепление: каменная вата 100 мм"], hasBathroom: false, hasTerrace: false, hasShower: false },
+  { isPublished: false, id: 'bg-23', slug: 'istok-teplo-6', name: "Исток Тепло 6", article: "БГ-23", series: 'Исток', collection: 'Модульная коллекция', subtitle: "Вариант индивидуального исполнения. Внешний вид показан в визуализации.", description: "Вариант индивидуального исполнения. Внешний вид показан в визуализации.", image: "/images/catalog/bg-23/model.png", images: ["/images/catalog/bg-23/model.png"], floorPlan: '/images/plans/bg-23.png', size: "6 × 2,4 м", area: 14.4, priceFrom: 534700, tags: [], specs: [{"label": "Размер", "value": "6 × 2,4 м"}, {"label": "Площадь застройки", "value": "14,4 м²"}, {"label": "Исполнение", "value": "Представленное исполнение"}], features: ["Вывод трубы в крышу", "Стеклянная дверь в парной", "Проливной пол в мойке", "Утепление: каменная вата 100 мм"], hasBathroom: false, hasTerrace: false, hasShower: false },
+  { isPublished: false, id: 'bg-24', slug: 'istok-stil-7', name: "Исток Стиль 7", article: "БГ-24", series: 'Исток', collection: 'Модульная коллекция', subtitle: "Вариант индивидуального исполнения. Внешний вид показан в визуализации.", description: "Вариант индивидуального исполнения. Внешний вид показан в визуализации.", image: "/images/catalog/bg-24/model.png", images: ["/images/catalog/bg-24/model.png"], floorPlan: '/images/plans/bg-24.png', size: "7 × 2,4 м", area: 16.8, priceFrom: 611400, tags: [], specs: [{"label": "Размер", "value": "7 × 2,4 м"}, {"label": "Площадь застройки", "value": "16,8 м²"}, {"label": "Исполнение", "value": "Представленное исполнение"}], features: ["Печь Ермак 12", "Стеклянная дверь в парной", "Металлическая входная дверь", "Декоративные рейки, цвет графит", "Вывод крана в мойку"], hasBathroom: false, hasTerrace: false, hasShower: false },
+  { isPublished: true, id: 'bg-28', slug: 'barn-premium', name: "Барн Премиум 8 Д-В", article: "БГ-28", series: 'Барн', collection: 'Премиум', subtitle: "Гостиная, душевая, парная и крытое крыльцо. Флагманское исполнение для загородного отдыха.", description: "Гостиная, душевая, парная и крытое крыльцо. Флагманское исполнение для загородного отдыха.", image: "/images/catalog/bg-28/model.png", images: ["/images/catalog/bg-28/model.png", "/images/catalog/bg-28/owner-render.png"], floorPlan: '/images/plans/bg-28.png', size: "8 × 2,4 м", area: 19.2, priceFrom: 1435000, tags: [], isPopular: true, specs: [{"label": "Размер", "value": "8 × 2,4 м"}, {"label": "Площадь застройки", "value": "19,2 м²"}, {"label": "Исполнение", "value": "Представленное исполнение"}], features: ["Чугунная печь ЭТНА 18 и бак 30 л", "Душевая кабина и бойлер 50 л", "Скрытая электрика и сантехника", "Утепление 100 мм", "Масло на полках и полах парной"], interiorImages: ["/images/gallery/barn-premium/image1.jpeg", "/images/gallery/barn-premium/image2.jpeg", "/images/gallery/barn-premium/image3.jpeg", "/images/gallery/barn-premium/image4.jpeg", "/images/gallery/barn-premium/image5.jpeg", "/images/gallery/barn-premium/image6.jpeg", "/images/gallery/barn-premium/image7.jpeg", "/images/gallery/barn-premium/image8.jpeg", "/images/gallery/barn-premium/image9.jpeg", "/images/gallery/barn-premium/image10.jpeg", "/images/gallery/barn-premium/image11.jpeg", "/images/gallery/barn-premium/image12.jpeg", "/images/gallery/barn-premium/image13.jpeg", "/images/gallery/barn-premium/image14.jpeg", "/images/gallery/barn-premium/image15.jpeg"], hasBathroom: false, hasTerrace: true, hasShower: true },
 ]
 
 export const homes: Home[] = [
-  { id: 'bg-25', slug: 'usadba-praktik', name: "Усадьба Практик", article: "БГ-25", subtitle: "Баня с дополнительным хозяйственным модулем.", description: "Баня с дополнительным хозяйственным модулем.", image: "/images/catalog/bg-25/model.png", images: ["/images/catalog/bg-25/model.png"], size: "7 × 4,6 м", area: 32.2, priceFrom: 1515500, tags: [], isPopular: true, specs: [{"label": "Размер", "value": "7 × 4,6 м"}, {"label": "Площадь застройки", "value": "32,2 м²"}, {"label": "Исполнение", "value": "Представленное исполнение"}], features: ["Двухмодульный формат", "Планировка и комплектация согласуются при заказе"] },
-  { id: 'bg-26', slug: 'usadba-prostor', name: "Усадьба Простор", article: "БГ-26", subtitle: "Баня в широком двухмодульном формате.", description: "Баня в широком двухмодульном формате.", image: "/images/catalog/bg-26/model.png", images: ["/images/catalog/bg-26/model.png"], size: "7 × 4,6 м", area: 32.2, priceFrom: 1368600, tags: [], isPopular: true, specs: [{"label": "Размер", "value": "7 × 4,6 м"}, {"label": "Площадь застройки", "value": "32,2 м²"}, {"label": "Исполнение", "value": "Представленное исполнение"}], features: ["Двухмодульный формат", "Планировка и комплектация согласуются при заказе"] },
-  { id: 'bg-27', slug: 'usadba-veranda', name: "Усадьба Веранда", article: "БГ-27", subtitle: "Баня с верандой для отдыха на открытом воздухе.", description: "Баня с верандой для отдыха на открытом воздухе.", image: "/images/catalog/bg-27/model.png", images: ["/images/catalog/bg-27/model.png"], size: "7 × 4,6 м", area: 32.2, priceFrom: 1697500, tags: [], isPopular: false, specs: [{"label": "Размер", "value": "7 × 4,6 м"}, {"label": "Площадь застройки", "value": "32,2 м²"}, {"label": "Исполнение", "value": "Представленное исполнение"}], features: ["Двухмодульный формат", "Планировка и комплектация согласуются при заказе"] },
-  { id: 'bg-29', slug: 'usadba-uyt-5', name: "Усадьба Уют 5", article: "БГ-29", subtitle: "Компактная баня широкого формата. Площадь застройки 22,5 м²", description: "Компактная баня широкого формата. Площадь застройки 22,5 м²", image: "/images/catalog/bg-29/model.png", images: ["/images/catalog/bg-29/model.png"], floorPlan: '/images/plans/bg-29.jpg', size: "4,5 × 5 м", area: 22.5, priceFrom: 1236000, priceVariants: ["Каркас 150 мм: 1 275 000 ₽", "Брус: 1 275 000 ₽"], tags: [], isPopular: true, specs: [{"label": "Размер", "value": "4,5 × 5 м"}, {"label": "Площадь застройки", "value": "22,5 м²"}, {"label": "Исполнение", "value": "Каркас 100 мм"}], features: ["Парная, моечная и санузел", "Комната отдыха"] },
-  { id: 'bg-30', slug: 'usadba-semejnaya-6', name: "Усадьба Семейная 6", article: "БГ-30", subtitle: "Больше места для отдыха после парной. Площадь застройки 27 м²", description: "Больше места для отдыха после парной. Площадь застройки 27 м²", image: "/images/catalog/bg-30/model.png", images: ["/images/catalog/bg-30/model.png"], floorPlan: '/images/plans/bg-30.jpg', size: "4,5 × 6 м", area: 27.0, priceFrom: 1385500, priceVariants: ["Брус: 1 424 500 ₽"], tags: [], isPopular: true, specs: [{"label": "Размер", "value": "4,5 × 6 м"}, {"label": "Площадь застройки", "value": "27,0 м²"}, {"label": "Исполнение", "value": "Каркас 100 мм"}], features: ["Парная, моечная и санузел", "Комната отдыха"] },
-  { id: 'bg-31', slug: 'usadba-terra-7', name: "Усадьба Терра 7", article: "БГ-31", subtitle: "Крытая терраса для отдыха на воздухе. Площадь застройки 31,5 м² с террасой", description: "Крытая терраса для отдыха на воздухе. Площадь застройки 31,5 м² с террасой", image: "/images/catalog/bg-31/model.png", images: ["/images/catalog/bg-31/model.png"], floorPlan: '/images/plans/bg-31.jpg', size: "4,5 × 7 м", area: 31.5, priceFrom: 1476500, priceVariants: ["Каркас 150 мм: 1 489 500 ₽"], tags: [], isPopular: true, specs: [{"label": "Размер", "value": "4,5 × 7 м"}, {"label": "Площадь застройки", "value": "31,5 м²"}, {"label": "Исполнение", "value": "Исполнение из бруса"}], features: ["Парная, моечная и санузел", "Комната отдыха"] },
+  { isPublished: false, id: 'bg-25', slug: 'usadba-praktik', name: "Усадьба Практик", article: "БГ-25", subtitle: "Баня с дополнительным хозяйственным модулем.", description: "Баня с дополнительным хозяйственным модулем.", image: "/images/catalog/bg-25/model.png", images: ["/images/catalog/bg-25/model.png"], size: "7 × 4,6 м", area: 32.2, priceFrom: 1515500, tags: [], isPopular: true, specs: [{"label": "Размер", "value": "7 × 4,6 м"}, {"label": "Площадь застройки", "value": "32,2 м²"}, {"label": "Исполнение", "value": "Представленное исполнение"}], features: ["Двухмодульный формат", "Планировка и комплектация согласуются при заказе"] },
+  { isPublished: false, id: 'bg-26', slug: 'usadba-prostor', name: "Усадьба Простор", article: "БГ-26", subtitle: "Баня в широком двухмодульном формате.", description: "Баня в широком двухмодульном формате.", image: "/images/catalog/bg-26/model.png", images: ["/images/catalog/bg-26/model.png"], size: "7 × 4,6 м", area: 32.2, priceFrom: 1368600, tags: [], isPopular: true, specs: [{"label": "Размер", "value": "7 × 4,6 м"}, {"label": "Площадь застройки", "value": "32,2 м²"}, {"label": "Исполнение", "value": "Представленное исполнение"}], features: ["Двухмодульный формат", "Планировка и комплектация согласуются при заказе"] },
+  { isPublished: false, id: 'bg-27', slug: 'usadba-veranda', name: "Усадьба Веранда", article: "БГ-27", subtitle: "Баня с верандой для отдыха на открытом воздухе.", description: "Баня с верандой для отдыха на открытом воздухе.", image: "/images/catalog/bg-27/model.png", images: ["/images/catalog/bg-27/model.png"], size: "7 × 4,6 м", area: 32.2, priceFrom: 1697500, tags: [], isPopular: false, specs: [{"label": "Размер", "value": "7 × 4,6 м"}, {"label": "Площадь застройки", "value": "32,2 м²"}, {"label": "Исполнение", "value": "Представленное исполнение"}], features: ["Двухмодульный формат", "Планировка и комплектация согласуются при заказе"] },
+  { isPublished: false, id: 'bg-29', slug: 'usadba-uyt-5', name: "Усадьба Уют 5", article: "БГ-29", subtitle: "Компактная баня широкого формата. Площадь застройки 22,5 м²", description: "Компактная баня широкого формата. Площадь застройки 22,5 м²", image: "/images/catalog/bg-29/model.png", images: ["/images/catalog/bg-29/model.png"], floorPlan: '/images/plans/bg-29.jpg', size: "4,5 × 5 м", area: 22.5, priceFrom: 1236000, priceVariants: ["Каркас 150 мм: 1 275 000 ₽", "Брус: 1 275 000 ₽"], tags: [], isPopular: true, specs: [{"label": "Размер", "value": "4,5 × 5 м"}, {"label": "Площадь застройки", "value": "22,5 м²"}, {"label": "Исполнение", "value": "Каркас 100 мм"}], features: ["Парная, моечная и санузел", "Комната отдыха"] },
+  { isPublished: false, id: 'bg-30', slug: 'usadba-semejnaya-6', name: "Усадьба Семейная 6", article: "БГ-30", subtitle: "Больше места для отдыха после парной. Площадь застройки 27 м²", description: "Больше места для отдыха после парной. Площадь застройки 27 м²", image: "/images/catalog/bg-30/model.png", images: ["/images/catalog/bg-30/model.png"], floorPlan: '/images/plans/bg-30.jpg', size: "4,5 × 6 м", area: 27.0, priceFrom: 1385500, priceVariants: ["Брус: 1 424 500 ₽"], tags: [], isPopular: true, specs: [{"label": "Размер", "value": "4,5 × 6 м"}, {"label": "Площадь застройки", "value": "27,0 м²"}, {"label": "Исполнение", "value": "Каркас 100 мм"}], features: ["Парная, моечная и санузел", "Комната отдыха"] },
+  { isPublished: false, id: 'bg-31', slug: 'usadba-terra-7', name: "Усадьба Терра 7", article: "БГ-31", subtitle: "Крытая терраса для отдыха на воздухе. Площадь застройки 31,5 м² с террасой", description: "Крытая терраса для отдыха на воздухе. Площадь застройки 31,5 м² с террасой", image: "/images/catalog/bg-31/model.png", images: ["/images/catalog/bg-31/model.png"], floorPlan: '/images/plans/bg-31.jpg', size: "4,5 × 7 м", area: 31.5, priceFrom: 1476500, priceVariants: ["Каркас 150 мм: 1 489 500 ₽"], tags: [], isPopular: true, specs: [{"label": "Размер", "value": "4,5 × 7 м"}, {"label": "Площадь застройки", "value": "31,5 м²"}, {"label": "Исполнение", "value": "Исполнение из бруса"}], features: ["Парная, моечная и санузел", "Комната отдыха"] },
 ]
 
 export const articles: Article[] = [
   {
     "id": "research-sauna-body",
     "slug": "chto-proishodit-s-organizmom-v-bane",
-    "coverImage": "/images/articles/chto-proishodit-s-organizmom-v-bane-cover.webp",
-    "coverAlt": "Полки и тёплое освещение нашей парной",
-    "title": "Что происходит с организмом, когда вы ходите в баню",
-    "seoTitle": "Польза бани для организма: что говорят исследования | Бани Герасимов",
-    "metaDescription": "Как баня влияет на сердце, кровообращение и самочувствие. Разбираем научные исследования без мифов и громких медицинских обещаний.",
-    "excerpt": "Тепло меняет работу сосудов и пульс, а банный ритуал помогает многим почувствовать отдых. Разбираемся, что можно объяснить физиологией, что показали исследования и где заканчиваются доказательства.",
-    "category": "Исследования и самочувствие",
+    "coverImage": "/images/articles/2026-11-26/chto-proishodit-s-organizmom-v-bane.webp",
+    "coverAlt": "Тёплая парная и удобные полки — основа комфортного отдыха.",
+    "title": "Что происходит с организмом в бане: как получить удовольствие от тепла без перегрузки",
+    "seoTitle": "Что происходит с организмом в бане — реакция на жар и правила посещения | BANGER",
+    "metaDescription": "Как организм реагирует на жар и влажность, зачем нужны перерывы и как выбрать комфортный режим парения. Практические рекомендации BANGER.",
+    "excerpt": "Баня — это не соревнование по температуре и не проверка выносливости. Хорошее посещение строится на другом: человек прогревается в комфортном режиме, отдыхает между заходами и выходит из парной без ощущения, что организм пришлось преодолевать. Понимание реакции тела на тепло помогает выбрать разумный режим и заранее предусмотреть удобную планировку.",
+    "category": "Здоровье и отдых",
     "date": "2026-10-05",
-    "readTime": 6,
-    "image": "/images/articles/chto-proishodit-s-organizmom-v-bane-cover.webp",
-    "imageAvif": "/images/articles/chto-proishodit-s-organizmom-v-bane-cover.avif",
-    "imageAlt": "Полки и тёплое освещение нашей парной",
-    "imageCaption": "Реальная фотография нашей бани.",
-    "content": "<div class=\"health-article\">\n<section id=\"heart\"><h2>1. Сердце и кровообращение: как тело реагирует на тепло</h2>\n<p>В парной организм старается отдать лишнее тепло. Сосуды кожи расширяются, к поверхности тела поступает больше крови. Сердце может биться чаще, помогая поддерживать кровообращение. Это реакция на прогревание: её выраженность зависит от температуры, влажности, длительности пребывания и особенностей человека.</p>\n<figure class=\"health-diagram\"><svg viewBox=\"0 0 480 300\" role=\"img\" aria-labelledby=\"circulation-title circulation-desc\" xmlns=\"http://www.w3.org/2000/svg\"><title id=\"circulation-title\">Сердце и кровообращение во время прогревания</title><desc id=\"circulation-desc\">Условная схема: сердце поддерживает кровоток, а расширение сосудов кожи помогает отдавать тепло. Красные и синие линии обозначают направление движения крови, не точную анатомию.</desc><path d=\"M160 155 C60 155 50 55 145 55 L340 55 C435 55 425 240 335 240 L150 240 C65 240 75 165 160 165\" fill=\"none\" stroke=\"#7298c2\" stroke-width=\"15\"/><path d=\"M325 80 C380 95 393 120 390 150\" fill=\"none\" stroke=\"#e78073\" stroke-width=\"15\"/><path d=\"M242 240 C190 204 145 160 164 118 C177 86 218 90 242 117 C266 88 305 87 319 118 C340 159 291 206 242 240Z\" fill=\"#bb4e48\" stroke=\"#f3b5a3\" stroke-width=\"3\"/><path d=\"M178 160 H210 L221 143 L236 184 L250 139 L263 160 H303\" stroke=\"#fff5e7\" stroke-width=\"4\" fill=\"none\"/><path d=\"m343 49 14 7-15 7m-206 172-14 7 15 7\" stroke=\"#fff5e7\" stroke-width=\"4\" fill=\"none\"/><circle cx=\"390\" cy=\"155\" r=\"22\" fill=\"#edbe7a\"/><text x=\"240\" y=\"28\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"19\">Кровоток к коже усиливается</text><text x=\"240\" y=\"282\" text-anchor=\"middle\" fill=\"currentColor\" font-size=\"18\">Сердце может работать чаще</text></svg><figcaption>Авторская условная схема кровообращения. Она объясняет принцип реакции на тепло и не заменяет анатомический атлас.</figcaption></figure>\n<p>В эксперименте с 102 участниками исследователи измеряли показатели до и после одного посещения сауны и в период отдыха. Пульс после сеанса в среднем был выше исходного. Это кратковременная реакция, а не доказательство долгосрочной пользы для каждого человека. <a href=\"https://pubmed.ncbi.nlm.nih.gov/29048215/\">Исследование Lee и соавторов, 2018</a>.</p>\n<h3>Что происходит во время прогревания</h3>\n<div class=\"health-flow\" role=\"list\" aria-label=\"Тепло, сосуды, пульс и субъективное расслабление\"><div role=\"listitem\"><b>01 · Тепло</b><span>Тело получает тепловую нагрузку.</span></div><div role=\"listitem\"><b>02 · Сосуды</b><span>Сосуды кожи расширяются, отдача тепла увеличивается.</span></div><div role=\"listitem\"><b>03 · Пульс</b><span>Сердцебиение может учащаться.</span></div><div role=\"listitem\"><b>04 · Отдых</b><span>После бани возможно ощущение расслабления.</span></div></div>\n<p class=\"health-caption\">Тепло → расширение сосудов → учащение пульса → ощущение расслабления. Последний шаг — возможное субъективное ощущение, а не обязательный физиологический результат.</p></section>\n<section id=\"relax\"><h2>2. Расслабление и восстановление: время без спешки</h2>\n<p>Для многих баня — ритуал переключения: убрать телефон, побыть в тепле, выйти из парной и спокойно отдохнуть. Важен весь опыт, а не только температура: привычная обстановка, пауза между делами, общение или тишина.</p>\n<p>После такого отдыха человек может чувствовать меньше напряжения. Это личное впечатление, которое не стоит превращать в обещание одинакового эффекта для всех. Баня не лечит стресс и не заменяет медицинскую или психологическую помощь. Здесь под восстановлением понимается отдых и возвращение к комфортному самочувствию, а не лечение или гарантированное ускорение восстановления мышц.</p></section>\n<section id=\"long-term\"><h2>3. Что известно о долгосрочном здоровье</h2>\n<p>В наблюдательном исследовании среди финских мужчин посещение сауны 4–7 раз в неделю было связано примерно с 40% более низким риском общей смертности по сравнению с посещением один раз в неделю.</p>\n<p><strong>Это наблюдательная связь и она не доказывает, что сауна сама по себе снижает риск смерти на 40%. На результаты могут влиять образ жизни и другие факторы.</strong></p>\n<aside class=\"health-study\" aria-label=\"Контекст исследования JAMA Internal Medicine 2015\"><div class=\"health-study-label\">JAMA Internal Medicine · 2015 · наблюдательное исследование</div><div class=\"health-stats\"><div><b>2 315</b><span>мужчин 42–60 лет</span></div><div><b>20,7 года</b><span>медиана наблюдения</span></div><div><b>4–7 / 1</b><span>посещений в неделю: сравниваемые группы</span></div></div><p><b>Примерно на 40% ниже — относительная статистическая связь, не обещание.</b> Скорректированное отношение рисков общей смертности: 0,60; 95% доверительный интервал: 0,46–0,80. Это не означает снижение риска на 40 процентных пунктов и не задаёт рекомендуемую частоту посещений.</p><p><a href=\"https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/2130724\">Открыть оригинальную публикацию</a></p></aside>\n<h3>Почему важны ограничения исследования</h3><p>Участников не распределяли случайным образом по режимам сауны. Даже учёт измеренных факторов не исключает всех различий между группами. Выборка состояла из мужчин из Финляндии; вывод нельзя автоматически переносить на женщин, другие возрастные группы или любые режимы русской бани. Финская сауна и влажная парная могут создавать разные условия прогревания.</p></section>\n<section id=\"cardiovascular\"><h2>4. Сердечно-сосудистая система: связь, которую продолжают изучать</h2>\n<p>В той же работе регулярное посещение сауны было связано с меньшей частотой некоторых смертельных сердечно-сосудистых исходов. Это повод для дальнейших исследований, а не основание обещать защиту конкретному посетителю.</p>\n<p>Кратковременные изменения пульса и сосудистой реакции и здоровье на протяжении многих лет — разные вопросы. Нельзя по ощущению тепла судить о состоянии сердца или считать баню заменой тренировкам, назначенному лечению и профилактике у врача.</p>\n<figure class=\"health-photo\"><picture><source srcset=\"/images/interiors/sauna-health-stove.avif\" type=\"image/avif\"><img src=\"/images/interiors/sauna-health-stove.webp\" width=\"1112\" height=\"864\" loading=\"lazy\" decoding=\"async\" alt=\"Печь и полки в парной Бани Герасимов\" /></picture><figcaption>Печь и полки в нашей парной. Фотография иллюстрирует банное пространство и не относится к медицинскому исследованию.</figcaption></figure></section>\n<section id=\"feelings\"><h2>5. Как чувствует себя человек после бани</h2><p>Комфортный банный ритуал часто описывают через простые ощущения:</p><ul><li>ощущение расслабления;</li><li>тепло и отдых;</li><li>субъективное снижение напряжения;</li><li>банный ритуал и восстановление.</li></ul><p>У каждого свой опыт. Хорошее самочувствие не требует «рекорда» по жару или длительности: желание выйти из парной не нужно игнорировать. Плохое самочувствие не является признаком того, что процедура «работает».</p><p>О самом пространстве для отдыха рассказываем в <a href=\"/katalog/bani\">каталоге бань</a>. Условия использования зависят от оснащения и выбранного режима, а не от обещаний здоровья.</p></section>\n<section id=\"safety\" class=\"health-safety\"><h2>6. Безопасность</h2><p>Баня подходит не всем. При сердечно-сосудистых заболеваниях, проблемах с давлением, беременности, острых заболеваниях или плохом самочувствии режим посещения лучше обсудить с врачом. Не употребляйте алкоголь перед баней и следите за самочувствием.</p><p><strong>Это информационная статья, а не медицинская рекомендация.</strong> При неприятных ощущениях прекратите прогревание. Результаты исследований не являются индивидуальным разрешением на посещение бани.</p></section>\n<section id=\"sources\"><h2>Источники</h2><ol><li>Laukkanen T. et al. <em>Association Between Sauna Bathing and Fatal Cardiovascular and All-Cause Mortality Events</em>. JAMA Internal Medicine, 2015;175(4):542–548. DOI: <a href=\"https://doi.org/10.1001/jamainternmed.2014.8187\">10.1001/jamainternmed.2014.8187</a>. Наблюдательное исследование долгосрочных исходов.</li><li>Lee E. et al. <em>Sauna exposure leads to improved arterial compliance: Findings from a non-randomised experimental study</em>. European Journal of Preventive Cardiology, 2018;25(2):130–138. <a href=\"https://pubmed.ncbi.nlm.nih.gov/29048215/\">PubMed</a>. Кратковременные изменения пульса и сосудистых показателей.</li><li>Roine R. et al. <em>Alcohol and sauna bathing: effects on cardiac rhythm, blood pressure, and serum electrolyte and cortisol concentrations</em>. Journal of Internal Medicine, 1992;231(4):333–338. <a href=\"https://pubmed.ncbi.nlm.nih.gov/1588256/\">PubMed</a>. Исследование сочетания сауны с алкоголем.</li></ol><p class=\"health-caption\">Фото: Бани Герасимов. Схемы созданы специально для этой статьи.</p></section>\n</div>",
+    "readTime": 4,
+    "image": "/images/articles/2026-11-26/chto-proishodit-s-organizmom-v-bane.webp",
+    "imageAlt": "Тёплая парная и удобные полки — основа комфортного отдыха.",
+    "imageCaption": "3D-визуализация. Тёплая парная и удобные полки — основа комфортного отдыха.",
+    "content": "<p>Баня — это не соревнование по температуре и не проверка выносливости. Хорошее посещение строится на другом: человек прогревается в комфортном режиме, отдыхает между заходами и выходит из парной без ощущения, что организм пришлось преодолевать. Понимание реакции тела на тепло помогает выбрать разумный режим и заранее предусмотреть удобную планировку.</p>\n<h2 id=\"section-1\">Как организм реагирует на жар</h2>\n<p>Когда человек находится в горячем помещении, кожа нагревается, а поверхностные сосуды расширяются. Организм усиливает потоотделение и пытается отдать лишнее тепло. Сердце может работать чаще, дыхание становится интенсивнее, а артериальное давление у разных людей меняется по-разному. Реакция зависит от температуры, влажности, продолжительности захода, возраста, физического состояния и привычки к тепловым нагрузкам.</p>\n<p>Влажность особенно важна. В сухом горячем воздухе пот испаряется активнее и помогает охлаждению. Когда влажность высокая, испарение замедляется, поэтому одинаковая температура может ощущаться значительно тяжелее. Именно поэтому не стоит ориентироваться только на показания термометра. Важны ощущения, возможность свободно дышать, отсутствие головокружения и комфортный темп парения.</p>\n<p>Подача воды на камни меняет не только количество пара, но и тепловую нагрузку. Большая порция воды не обязательно делает парение лучше: если камни или печь не рассчитаны на такой режим, результат может быть резким и некомфортным. Лучше добавлять воду постепенно и следовать инструкции к конкретной печи.</p>\n<h2 id=\"section-3\">Зачем нужны перерывы</h2>\n<p>После выхода из парной организму нужно время, чтобы отдать накопленное тепло. Спокойный отдых помогает восстановить комфортное дыхание и пульс. Не стоит сразу переходить к интенсивной физической нагрузке, резко охлаждаться или продолжать заход только потому, что остальные ещё парятся.</p>\n<p>Универсального времени пребывания в парной не существует. Начинать разумно с умеренного жара и короткого посещения, постепенно оценивая самочувствие. Если появляется слабость, тошнота, головокружение, необычная одышка, боль в груди или сильное сердцебиение, нужно выйти из парной и прекратить процедуру. При тяжёлых симптомах требуется медицинская помощь.</p>\n<p>Пейте воду небольшими порциями до и после посещения. Алкоголь несовместим с безопасным парением: он ухудшает оценку собственного состояния и может усиливать риск обезвоживания и перегрева. При хронических заболеваниях, беременности, недавней болезни или приёме лекарств, влияющих на давление и терморегуляцию, режим посещения стоит обсудить с врачом.</p>\n<h2 id=\"section-5\">Что известно о пользе сауны</h2>\n<p>Научные публикации о финской сауне описывают связь регулярных посещений с некоторыми показателями здоровья. В крупном наблюдательном исследовании мужчин среднего возраста частое посещение сауны было связано с более низкой частотой отдельных сердечно-сосудистых исходов. Однако наблюдательная связь не доказывает, что именно сауна стала причиной результата. На неё могут влиять образ жизни, состояние здоровья и другие факторы.</p>\n<p>Нельзя переносить результаты исследования финской сухой сауны на любой режим русской бани, обещать лечение заболеваний или заменять парением медицинскую помощь. Не подтверждены и популярные обещания «вывести токсины» через пот: потоотделение прежде всего помогает регулировать температуру, а не заменяет работу печени и почек.</p>\n<h2 id=\"section-7\">Как планировка помогает комфортному посещению</h2>\n<p>Удобная баня должна позволять не только нагреться, но и спокойно восстановиться. Важны безопасный проход к полкам, устойчивые ступени, удобная высота посадки, нескользкие поверхности и возможность открыть дверь без препятствий. Комната отдыха должна быть отдельной зоной, где можно спокойно посидеть и попить воды, не находясь в потоке горячего влажного воздуха из парной.</p>\n<p>В мобильных банях BANGER планировка подбирается под сценарий использования. В одном проекте заказчику важнее просторная парная, в другом — полноценная комната отдыха и отдельная помывочная. Расположение печи и выносной топки также зависит от планировки: корпус печи находится в парной, а загрузка дров выполняется из соседнего помещения, предусмотренного проектом.</p>\n<h2 id=\"section-9\">Что важно помнить</h2>\n<p>Комфортная баня — это не максимальная температура, а управляемый режим, удобные помещения, исправная печь и понятная вентиляция. Не нужно терпеть неприятные ощущения или соревноваться с другими. Выбирайте умеренный жар, делайте перерывы и ориентируйтесь на собственное самочувствие.</p>\n<h2 id=\"section-11\">Частые вопросы</h2>\n<section class=\"article-faq-item\"><h3 id=\"faq-1\">Можно ли ходить в баню каждый день?</h3><p>Частота зависит от здоровья, переносимости тепла и продолжительности посещения. Ежедневный режим не является обязательным или полезным для каждого человека.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-2\">Правда ли, что с потом выходят токсины?</h3><p>Основная функция потоотделения — охлаждение тела. Баня не заменяет работу органов выведения и медицинское лечение.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-3\">Нужно ли обязательно окунаться в холодную воду после парной?</h3><p>Нет. Резкое охлаждение подходит не всем. Выбирайте спокойное охлаждение, которое хорошо переносится.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-4\">Как понять, что пора выйти?</h3><p>При дискомфорте, головокружении, тошноте, слабости, боли в груди или необычной одышке нужно немедленно покинуть парную.</p></section>",
     "toc": [
       {
-        "id": "heart",
-        "title": "Сердце и кровообращение",
+        "id": "section-1",
+        "title": "Как организм реагирует на жар",
         "level": 2
       },
       {
-        "id": "relax",
-        "title": "Расслабление и восстановление",
+        "id": "section-3",
+        "title": "Зачем нужны перерывы",
         "level": 2
       },
       {
-        "id": "long-term",
-        "title": "Долгосрочное здоровье",
+        "id": "section-5",
+        "title": "Что известно о пользе сауны",
         "level": 2
       },
       {
-        "id": "cardiovascular",
-        "title": "Сердечно-сосудистая система",
+        "id": "section-7",
+        "title": "Как планировка помогает комфортному посещению",
         "level": 2
       },
       {
-        "id": "feelings",
-        "title": "Самочувствие после бани",
+        "id": "section-9",
+        "title": "Что важно помнить",
         "level": 2
       },
       {
-        "id": "safety",
-        "title": "Безопасность",
+        "id": "section-11",
+        "title": "Частые вопросы",
+        "level": 2
+      }
+    ],
+    "relatedSlugs": [
+      "ventilyatsiya-mobilnoy-bani",
+      "kak-vybrat-pech-dlya-mobilnoy-bani"
+    ],
+    "resourceLinks": [
+      {
+        "href": "/katalog/bani",
+        "label": "Подобрать баню и комплектацию"
+      },
+      {
+        "href": "/kontakty#zayavka",
+        "label": "Получить консультацию"
+      },
+      {
+        "href": "/nashi-raboty",
+        "label": "Посмотреть реализованные проекты"
+      }
+    ],
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "updatedAt": "2026-11-27",
+    "presentation": "immersive"
+  },
+  {
+    "id": "word-01",
+    "slug": "kak-vybrat-drevesinu-dlya-mobilnoy-bani",
+    "coverImage": "/images/articles/2026-11-26/kak-vybrat-drevesinu-dlya-mobilnoy-bani.webp",
+    "coverAlt": "Деревянные стойки образуют каркас; качество доски важно для геометрии конструкции.",
+    "title": "Как выбрать древесину для мобильной бани: влажность, сорт и качество пиломатериала",
+    "seoTitle": "Как выбрать древесину для мобильной бани: сухой пиломатериал и контроль качества | BANGER",
+    "metaDescription": "Чем отличается сухая строганая доска от сырой, что проверять в каркасе и вагонке и почему качество скрытой древесины важнее красивого названия сорта.",
+    "excerpt": "В готовой бане покупатель прежде всего замечает фасад, вагонку, полки и окна. Но долговечность конструкции во многом зависит от того, что после отделки уже не видно: качества пиломатериала, геометрии каркаса, состояния основания и правильной сборки узлов. Поэтому выбирать древесину нужно не только по породе и внешнему виду. Важно понимать, для какой детали она предназначена и в каких условиях будет работать.",
+    "category": "Материалы",
+    "date": "",
+    "readTime": 4,
+    "content": "<p>В готовой бане покупатель прежде всего замечает фасад, вагонку, полки и окна. Но долговечность конструкции во многом зависит от того, что после отделки уже не видно: качества пиломатериала, геометрии каркаса, состояния основания и правильной сборки узлов. Поэтому выбирать древесину нужно не только по породе и внешнему виду. Важно понимать, для какой детали она предназначена и в каких условиях будет работать.</p>\n<h2 id=\"section-1\">Сухая древесина — это не то же самое, что строганая</h2>\n<p>Во время высыхания древесина теряет влагу и меняет размеры. Если материал с высокой влажностью закрыть отделкой, утеплителем и мембранами, последующая усушка может привести к появлению щелей, изменению геометрии деталей и проблемам в местах крепления. Особенно неприятно, когда деформация затрагивает дверные и оконные проёмы или соединения каркаса.</p>\n<p>Строгание делает поверхность доски более ровной и удобной для сборки, но само по себе не означает, что доска сухая. Строганый пиломатериал может иметь повышенную влажность, а сухая доска не обязательно имеет идеально обработанную поверхность. Это два самостоятельных параметра, которые нужно оценивать отдельно.</p>\n<p>Влажность проверяют влагомером на нескольких элементах партии, а не по одной случайной доске. Показания зависят от породы, температуры и места измерения. Для ответственных несущих деталей важны не только проценты влажности, но и соответствие материала проекту и требованиям к прочности.</p>\n<h2 id=\"section-3\">Почему каркас и отделку оценивают по-разному</h2>\n<p>Для несущего каркаса важны прочность, прямолинейность, отсутствие опасных дефектов и соответствие заданному сечению. Крупные выпадающие сучки, глубокие трещины, сильная кривизна, следы гнили и биологического поражения могут быть основанием для отбраковки детали. Нельзя оценивать стойку по тем же критериям, что и декоративную вагонку.</p>\n<p>Для внутренней отделки на первый план выходят качество лицевой поверхности, стабильность профиля, отсутствие заноз и дефектов, которые будут мешать уборке или контакту с кожей. В парной особенно важны гладкая обработка, аккуратные стыки и подходящая порода древесины. Класс внешнего вида вагонки не является автоматической гарантией прочности полка или несущей способности доски.</p>\n<h2 id=\"section-5\">Порода древесины и назначение детали</h2>\n<p>Хвойные породы часто применяют в каркасных конструкциях и помещениях с умеренной температурой. Для парной выбирают материалы с учётом нагрева и контакта с человеком. В стандартной комплектации BANGER для парной используется осина класса А, а в других помещениях — хвойная вагонка. Полки базового исполнения также выполняются из осины.</p>\n<p>В индивидуальном проекте «Скандинавия» 6 × 2,6 м заказчик выбрал вагонку из липы класса АВ с естественными узорами, липовые полки и выдвижную лавочку. Это пример индивидуальной комплектации, а не характеристика всех моделей. Лиственница в отдельном проекте использовалась для подъёмных щитов проливного пола. Каждую породу выбирают по конкретной задаче, а не по принципу «самая дорогая значит лучшая».</p>\n<h2 id=\"section-7\">Что проверить на производстве</h2>\n<p>Если есть возможность осмотреть баню до закрытия каркаса, обратите внимание на прямолинейность стоек, совпадение диагоналей, качество соединений и аккуратность проёмов. Утеплитель должен заполнять предусмотренные ячейки без незаполненных участков и чрезмерного сжатия. Пароизоляция и ветровлагозащита должны быть смонтированы как система, а не отдельными случайными кусками.</p>\n<p>Уточните, как хранят пиломатериал до сборки: древесина не должна постоянно лежать на мокром грунте или находиться под осадками без защиты. Попросите показать спецификацию: какие материалы идут на основание, стойки, лаги, отделку парной, полки и фасад. Это позволит сравнить предложения разных производителей предметно.</p>\n<h2 id=\"section-9\">Почему не стоит выбирать баню только по фотографии</h2>\n<p>Красивый рендер показывает будущий внешний вид, но не раскрывает качество скрытых слоёв. Даже похожие снаружи бани могут различаться по устройству основания, утеплению, мембранам, внутренней отделке и инженерному оснащению. Поэтому вместе с визуализацией нужно изучать комплектацию и условия договора.</p>\n<p>В BANGER базовая каркасная конструкция стен имеет толщину 100 мм, а утепление стен, пола и потолка предусматривается минеральной ватой ISOVER или URSA толщиной 100 мм. Конкретный заказ проверяется по спецификации: дополнительные материалы и индивидуальные решения не следует считать включёнными автоматически.</p>\n<h2 id=\"section-11\">Частые вопросы</h2>\n<section class=\"article-faq-item\"><h3 id=\"faq-1\">Сухая доска всегда лучше строганой?</h3><p>Это не взаимоисключающие характеристики. Для ответственной детали важны и влажность, и геометрия, и качество обработки.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-2\">Можно ли использовать одну породу во всей бане?</h3><p>Материал подбирают по назначению: условия парной, полков, фасада и скрытого каркаса различаются.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-3\">Почему важна влажность скрытого каркаса?</h3><p>После отделки его состояние сложнее контролировать. Деформация стоек или обвязки может повлиять на геометрию проёмов и примыканий.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-4\">Что важнее — сорт или сечение?</h3><p>Это разные параметры. Сечение и прочность несущего элемента должны соответствовать проекту, а сорт отделки влияет прежде всего на внешний вид.</p></section>",
+    "toc": [
+      {
+        "id": "section-1",
+        "title": "Сухая древесина — это не то же самое, что строганая",
         "level": 2
       },
       {
-        "id": "sources",
-        "title": "Источники",
+        "id": "section-3",
+        "title": "Почему каркас и отделку оценивают по-разному",
+        "level": 2
+      },
+      {
+        "id": "section-5",
+        "title": "Порода древесины и назначение детали",
+        "level": 2
+      },
+      {
+        "id": "section-7",
+        "title": "Что проверить на производстве",
+        "level": 2
+      },
+      {
+        "id": "section-9",
+        "title": "Почему не стоит выбирать баню только по фотографии",
+        "level": 2
+      },
+      {
+        "id": "section-11",
+        "title": "Частые вопросы",
         "level": 2
       }
     ],
     "relatedSlugs": [
       "materialy-dlya-mobilnoy-bani",
-      "karkas-ili-brus-dlya-bani"
+      "pochemu-karkasnaya-banya"
     ],
     "resourceLinks": [
       {
         "href": "/katalog/bani",
-        "label": "Каталог бань"
+        "label": "Подобрать баню и комплектацию"
+      },
+      {
+        "href": "/kontakty#zayavka",
+        "label": "Получить консультацию"
+      },
+      {
+        "href": "/nashi-raboty",
+        "label": "Посмотреть реализованные проекты"
       }
     ],
-    "imageWidth": 1536,
-    "imageHeight": 864
-  },
-  {
-    "id": "word-01",
-    "slug": "kak-vybrat-drevesinu-dlya-mobilnoy-bani",
-    "coverImage": "/images/articles/kak-vybrat-drevesinu-dlya-mobilnoy-bani-cover.webp",
-    "coverAlt": "Сухие строганые доски на производственном участке",
-    "title": "Как выбрать древесину для мобильной бани: сухая строганая доска, влажность, сорт и сечение",
-    "seoTitle": "Как выбрать древесину для мобильной бани: сухая строганая доска, влажность, сорт и сечение",
-    "metaDescription": "Какую древесину использовать для каркаса мобильной бани: почему важны камерная сушка и строгание, какая влажность нужна, как оценивать сучки, геометрию и сечение доски.",
-    "excerpt": "Каркас хорошей мобильной бани начинается не с красивой вагонки, а с правильно выбранного пиломатериала. Ошибка на этом этапе потом проявляется перекосами, щелями, «винтом» стоек, проблемами с дверями и окнами и лишней нагрузкой на отделку.",
-    "category": "Экспертные материалы",
-    "date": "",
-    "readTime": 3,
-    "content": "<h2 id=\"section-1\">Почему «просто обрезная доска» — слабая база для каркаса</h2>\n<p>Для ответственного каркаса нужна древесина стабильной геометрии. Обрезная доска естественной влажности может выглядеть ровной в день покупки, но после высыхания изменяет размеры: ее ведет, крутит, появляются щели и трещины. Поэтому для каркасных элементов разумнее использовать высушенный пиломатериал, защищенный от повторного увлажнения при хранении. В каркасном строительстве своды правил прямо требуют применять высушенные хвойные пиломатериалы и хранить их так, чтобы они не набирали влагу снова.</p>\n<h2 id=\"section-3\">Камерная сушка и контроль влажности</h2>\n<p>Фраза «сухая доска» должна подтверждаться измерением, а не ощущением на вес. Для конструкций важна не только средняя влажность партии, но и ее равномерность: отдельные сырые доски в сухой пачке способны дать локальные деформации. Для производственного контроля удобно пользоваться калиброванным влагомером и проверять доску в нескольких точках. Целевой диапазон следует закрепить во внутреннем стандарте производства с учетом проекта и условий эксплуатации. Для сухих и нормальных условий эксплуатации строительные нормы ориентируются на существенно более низкую влажность древесины, чем у свежераспиленного материала.</p>\n<h2 id=\"section-5\">Зачем строгание и калибровка</h2>\n<p>Сухая строганая доска отличается не только гладкой поверхностью. После строгания проще контролировать точное сечение, плоскостность и прилегание элементов. Это важно для ровной стены, плотного примыкания утеплителя, мембран и листовых материалов. Для каркаса толщиной около 100 мм на практике встречаются близкие после калибровки сечения порядка 40–45 × 90–100 мм. Конкретный размер нельзя выбирать «по привычке»: он должен совпадать с проектом конкретной модели и толщиной утепления.</p>\n<h2 id=\"section-7\">Сучки: нужна ли доска «совсем без сучков»</h2>\n<p>Для несущего каркаса бессучковая хвойная доска не является обязательным требованием и была бы неоправданно дорогой. Важны сорт и характер пороков. Нельзя путать здоровый сросшийся сучок с выпадающим, гнилым или крупным краевым сучком, резко ослабляющим сечение. Отдельно отбраковывают доски с сильной кривизной, винтовой деформацией, глубокими трещинами, значительным обзолом и признаками биопоражения. А вот для видимой отделки, полков и деталей, которых касается человек, требования к внешнему виду и отсутствию дефектов значительно выше.</p>\n<h2 id=\"section-9\">Ель или сосна</h2>\n<p>Для каркаса применяются хвойные породы, чаще сосна и ель. Практически важнее не спор «какая порода лучше вообще», а качество конкретной партии: влажность, сортность, геометрия, отсутствие активной плесени и правильное хранение. В одной партии хорошая ель может быть лучше плохой сосны и наоборот.</p>\n<h2 id=\"section-11\">Как должен выглядеть входной контроль на производстве</h2>\n<p>Партия принимается не по одной верхней доске. Проверяют документы поставщика, фактическое сечение, влажность выборки, геометрию, трещины, сучки, обзол и следы плесени. Доску сразу сортируют: каркас, второстепенные детали, отделка или брак. После приемки материал должен храниться на прокладках, под крышей или защитным навесом, с вентиляцией и без контакта с грунтом.</p>\n<h3 id=\"section-13\">Факт-чек / опорные источники</h3>\n<p>СП 31-105-2002; СП 64.13330.2017; ГОСТ 8486-86; ГОСТ 24454-80; ГОСТ Р 72565-2026.</p>",
-    "toc": [
-      {
-        "id": "section-1",
-        "title": "Почему «просто обрезная доска» — слабая база для каркаса",
-        "level": 2
-      },
-      {
-        "id": "section-3",
-        "title": "Камерная сушка и контроль влажности",
-        "level": 2
-      },
-      {
-        "id": "section-5",
-        "title": "Зачем строгание и калибровка",
-        "level": 2
-      },
-      {
-        "id": "section-7",
-        "title": "Сучки: нужна ли доска «совсем без сучков»",
-        "level": 2
-      },
-      {
-        "id": "section-9",
-        "title": "Ель или сосна",
-        "level": 2
-      },
-      {
-        "id": "section-11",
-        "title": "Как должен выглядеть входной контроль на производстве",
-        "level": 2
-      },
-      {
-        "id": "section-13",
-        "title": "Факт-чек / опорные источники",
-        "level": 3
-      }
-    ],
-    "photoBrief": "Фото влагомера на доске; сравнение сырой обрезной и сухой строганой доски; схема типового сечения; фото дефектов «можно/нельзя».",
-    "relatedSlugs": [
-      "obrabotka-drevesiny-neomid-v-bane",
-      "pirog-steny-mobilnoy-bani"
-    ],
-    "resourceLinks": [
-      {
-        "href": "/katalog/bani",
-        "label": "Каталог бань"
-      }
-    ],
-    "image": "/images/articles/kak-vybrat-drevesinu-dlya-mobilnoy-bani-cover.webp",
-    "imageAvif": "/images/articles/kak-vybrat-drevesinu-dlya-mobilnoy-bani-cover.avif",
-    "imageAlt": "Сухие строганые доски на производственном участке",
+    "image": "/images/articles/2026-11-26/kak-vybrat-drevesinu-dlya-mobilnoy-bani.webp",
+    "imageAlt": "Деревянные стойки образуют каркас; качество доски важно для геометрии конструкции.",
     "imageWidth": 1600,
-    "imageHeight": 893,
-    "imageCaption": "3D-визуал к материалу; не является проектом конкретной модели."
+    "imageHeight": 900,
+    "imageCaption": "3D-визуализация. Деревянные стойки образуют каркас; качество доски важно для геометрии конструкции.",
+    "updatedAt": "2026-11-27",
+    "presentation": "checklist"
   },
   {
     "id": "word-02",
     "slug": "obrabotka-drevesiny-neomid-v-bane",
-    "coverImage": "/images/articles/obrabotka-drevesiny-neomid-v-bane-cover.webp",
-    "coverAlt": "Обработка деревянного элемента в производственном цехе",
-    "image": "/images/articles/obrabotka-drevesiny-neomid-v-bane-cover.webp",
-    "imageAvif": "/images/articles/obrabotka-drevesiny-neomid-v-bane-cover.avif",
-    "imageAlt": "Обработка деревянного элемента в производственном цехе",
-    "imageCaption": "3D-визуал к материалу; не является проектом конкретной модели.",
+    "coverImage": "/images/articles/2026-11-26/obrabotka-drevesiny-neomid-v-bane.webp",
+    "coverAlt": "Деревянный фасад требует покрытия, рассчитанного на наружную эксплуатацию.",
+    "image": "/images/articles/2026-11-26/obrabotka-drevesiny-neomid-v-bane.webp",
+    "imageAlt": "Деревянный фасад требует покрытия, рассчитанного на наружную эксплуатацию.",
+    "imageCaption": "3D-визуализация. Деревянный фасад требует покрытия, рассчитанного на наружную эксплуатацию.",
     "imageWidth": 1600,
-    "imageHeight": 893,
-    "title": "Чем обрабатывать древесину в бане: NEOMID 200, 400, 440, 430, 433, 445 и 450-1 без путаницы",
-    "seoTitle": "Чем обрабатывать древесину в бане: NEOMID 200, 400, 440, 430, 433, 445 и 450-1 без путаницы",
-    "metaDescription": "Разбираем антисептики и огнебиозащиту NEOMID для мобильной бани: что применять в парной, каркасе, лагах и снаружи, как наносить и почему цвет не доказывает качество обработки.",
-    "excerpt": "Обработка древесины — не один универсальный «антисептик на все случаи». В одной бане есть сухие внутренние поверхности, влажная парная, скрытый каркас, лаги, наружные детали и зоны, где дополнительно требуется огнезащита. Поэтому состав выбирают по условиям работы элемента, а не только по цене или цвету.",
-    "category": "Экспертные материалы",
+    "imageHeight": 900,
+    "title": "Чем обрабатывать древесину в бане: как выбрать состав для каждой зоны",
+    "seoTitle": "Обработка древесины в бане: антисептики и защитные составы по зонам | BANGER",
+    "metaDescription": "Почему нельзя покрывать всю баню одним составом, чем отличаются парная, полки, скрытые детали и фасад, как читать инструкцию и не нарушать условия применения.",
+    "excerpt": "Деревянная баня работает в нескольких разных режимах. В парной высокая температура и влажность, на полках человек соприкасается с поверхностью кожей, в помывочной регулярно появляется вода, а фасад постоянно испытывает воздействие дождя, солнца и мороза. Скрытые элементы основания могут увлажняться иначе, чем видимая вагонка. Поэтому универсального состава «для всей бани» не существует: защиту выбирают по месту применения и инструкции конкретного продукта.",
+    "category": "Материалы",
     "date": "",
-    "readTime": 3,
-    "content": "<h2 id=\"section-1\">Главный принцип: сначала определить, где работает древесина</h2>\n<p>Для полков и внутренней части парной нужен состав, рассчитанный именно на повышенную влажность и перепады температуры. Для скрытого каркаса в умеренных условиях подходит другой тип защиты. Для лаг, черных полов и деталей, которые могут долго контактировать с влагой, нужна более стойкая, невымываемая защита. Огнезащита — отдельная задача и должна применяться только в совместимой системе.</p>\n<h2 id=\"section-3\">NEOMID 200 — для бань и саун</h2>\n<p>NEOMID 200 производитель позиционирует для внутренних работ в банях и саунах, включая строганые и пиленые поверхности, полки и скамейки. Он бесцветный и не должен менять естественный цвет древесины. Это хороший пример того, почему прозрачная древесина после обработки вовсе не означает отсутствие биозащиты.</p>\n<h2 id=\"section-5\">NEOMID 400 и 440: внутренние и умеренные условия</h2>\n<p>NEOMID 400 предназначен для внутренних работ и также бесцветный. NEOMID 440 рассчитан на внутренние и наружные поверхности в умеренных условиях; снаружи производитель рекомендует финишное покрытие. Оба состава совместимы с последующей отделкой, а 400 и 440 у производителя указаны как совместимые с огнезащитными пропитками.</p>\n<h2 id=\"section-7\">NEOMID 430 и 433: тяжелые условия</h2>\n<p>NEOMID 430 ECO и NEOMID 433 относятся к невымываемой защите для тяжелых условий. Их логично рассматривать для лаг, черных полов, элементов каркаса и других участков, где возможен длительный контакт с влагой. Важно: у разных составов различается совместимость с дальнейшей огнезащитой. Например, производитель отдельно предупреждает, что NEOMID 433 с огнезащитными пропитками не совместим. Нельзя просто «сложить» два средства в произвольной последовательности.</p>\n<h2 id=\"section-9\">NEOMID 445 — не просто антисептик, а декоративная защита</h2>\n<p>NEOMID 445 — тонирующий невымываемый антисептик для наружных и внутренних работ в тяжелых условиях. Его задача сочетает защиту и цвет. Такой состав уместен там, где внешний вид поверхности должен быть частью финишного решения.</p>\n<h2 id=\"section-11\">NEOMID 450-1 — огнебиозащита</h2>\n<p>NEOMID 450-1 — огнебиозащитная пропитка. Производитель выпускает ее в красном варианте для визуального контроля нанесения и в бесцветном. Поэтому красный цвет — это не «признак настоящей обработки», а всего лишь возможный индикатор конкретного состава. Бесцветная обработка может быть полноценной и технологически правильной.</p>\n<h2 id=\"section-13\">Как наносить</h2>\n<p>Способ нанесения выбирают по техническому листу конкретного продукта. Для многих составов допустимы кисть, валик или распыление; для некоторых предусмотрена глубинная пропитка. Поверхность должна быть очищена, а температура, расход, число слоев и время фиксации должны соответствовать инструкции. Слой «для галочки» с недостаточным расходом не дает заявленной защиты. Перед закрытием конструкции древесина должна высохнуть.</p>\n<h2 id=\"section-15\">Почему дешево не всегда выгодно</h2>\n<p>Сравнивать защитные составы только по цене канистры неправильно. Важны концентрация, расход рабочего раствора, класс условий эксплуатации, срок фиксации, возможность последующей окраски и совместимость с огнезащитой. Самый дешевый состав может оказаться дороже, если его приходится чаще обновлять или он не подходит для нужной зоны.</p>\n<h2 id=\"section-17\">Что фиксировать в производственном стандарте</h2>\n<p>Для каждой детали полезно иметь карту: зона применения, состав, концентрация, способ нанесения, расчетный расход, число слоев, время сушки и финишное покрытие. Это превращает «мы обрабатываем древесину» в проверяемый технологический процесс.</p>\n<h3 id=\"section-19\">Факт-чек / опорные источники</h3>\n<p>Официальные карточки NEOMID 200, 400, 430 ECO, 433, 440, 445, 450-1; официальный раздел FAQ NEOMID.</p>",
+    "readTime": 4,
+    "content": "<p>Деревянная баня работает в нескольких разных режимах. В парной высокая температура и влажность, на полках человек соприкасается с поверхностью кожей, в помывочной регулярно появляется вода, а фасад постоянно испытывает воздействие дождя, солнца и мороза. Скрытые элементы основания могут увлажняться иначе, чем видимая вагонка. Поэтому универсального состава «для всей бани» не существует: защиту выбирают по месту применения и инструкции конкретного продукта.</p>\n<h2 id=\"section-1\">Сначала определите, что именно нужно защитить</h2>\n<p>Перед покупкой состава разделите поверхности на зоны: полки и скамейки; стены и потолок парной; помывочная; комната отдыха; наружная облицовка; скрытые деревянные элементы. У каждой зоны свои требования. Средство, подходящее для фасада, не обязательно разрешено для полка. Состав для внутренних работ не автоматически рассчитан на высокую температуру. Даже если на упаковке есть изображение бани, необходимо прочитать технический лист и ограничения.</p>\n<p>Для поверхностей, к которым прикасаются кожей, особенно важно прямое указание производителя о допустимости применения на полках и скамейках. Не следует переносить рекомендации для стен на полки без проверки. Не наносите на горячие поверхности случайные лаки, мебельные масла или бытовые антисептики.</p>\n<h2 id=\"section-3\">Что важно знать о линейке NEOMID</h2>\n<p>В материалах производителя NEOMID отдельно выделяется состав NEOMID 200 ECO для древесины внутри бань и саун, включая полки и скамейки, при соблюдении инструкции. Но даже для специализированного продукта нужно проверить подготовку поверхности, расход, количество слоёв, время высыхания и порядок ввода помещения в эксплуатацию.</p>\n<p>Другие продукты линейки имеют собственные области применения. NEOMID 400, 430 ECO, 433, 440 ECO, 445 и огнебиозащитные составы нельзя считать взаимозаменяемыми только потому, что все они предназначены для древесины. У них различаются назначение, условия нанесения, возможность вымывания, декоративный эффект и ограничения по эксплуатации. Перед рекомендацией конкретной марки нужно сверить актуальную редакцию технического листа именно этого продукта.</p>\n<p>Если скрытый элемент нуждается в защите от биопоражения, выбирают состав, разрешённый для такой зоны и условий увлажнения. Для фасада важны стойкость к осадкам, совместимость с финишным покрытием и требования к обновлению. Для парной и полков приоритет — безопасность применения при нагреве и контакте с человеком.</p>\n<h2 id=\"section-5\">Как подготовить древесину</h2>\n<p>Поверхность должна соответствовать требованиям продукта: быть чистой, сухой и свободной от пыли, жира, старого несовместимого покрытия. Влажность древесины, температура воздуха и основания могут ограничивать нанесение. Если дерево ранее обрабатывали другим составом, нельзя автоматически наносить новый поверх него. Нужно проверить совместимость и при необходимости сделать пробный участок.</p>\n<p>Расход важен не меньше названия средства. Если производитель указывает определённое количество на квадратный метр, нельзя произвольно уменьшать его ради экономии. Недостаточное количество может не обеспечить заявленный эффект. Избыточный слой тоже не гарантирует лучшую защиту и может ухудшить внешний вид или высыхание.</p>\n<p>Соблюдайте время между слоями, время полного высыхания и условия проветривания. Не смешивайте разные составы, если производитель прямо не подтверждает совместимость. После обработки баню нельзя вводить в эксплуатацию раньше, чем это разрешено инструкцией. Если производитель требует технологическую просушку, прогрев или промывку поверхности, эти действия должны быть выполнены.</p>\n<h2 id=\"section-7\">Защита не заменяет правильную конструкцию</h2>\n<p>Антисептик не исправит протекающую кровлю, негерметичный слив или постоянное намокание утеплителя. Если вода задерживается под полками или в углах, сначала нужно устранить причину: наладить водоотведение, обеспечить просушку, проверить примыкания и вентиляцию. Пропитка — дополнительная мера, а не замена конструктивной защите.</p>\n<p>После каждого посещения удаляйте видимую воду, просушивайте помещение и не оставляйте мокрые полотенца на полках. Фасад осматривайте после сезона дождей и зимы. Периодичность обновления покрытия определяет производитель состава и фактическое состояние поверхности.</p>\n<h2 id=\"section-9\">Как BANGER подходит к обработке</h2>\n<p>Для каждого проекта важно заранее определить, какие поверхности будут обработаны, каким продуктом и на каком этапе производства. Не стоит обещать одинаковую обработку всех деталей, если состав предназначен только для конкретной зоны. При заказе можно уточнить, какие средства используются для парной, фасада и скрытых элементов, какие поверхности остаются без покрытия и какие правила ухода рекомендует производитель.</p>\n<h2 id=\"section-11\">Частые вопросы</h2>\n<section class=\"article-faq-item\"><h3 id=\"faq-1\">Можно ли обработать всю баню одним антисептиком?</h3><p>Нет универсального ответа. Состав выбирают по назначению поверхности, температуре, влажности и контакту с кожей.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-2\">Можно ли покрыть полки обычным лаком?</h3><p>Не следует. Используйте только средство, прямо разрешённое производителем для полков и условий парной.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-3\">Нужно ли обрабатывать древесину, если баню хорошо проветривают?</h3><p>Просушка снижает риск длительного увлажнения, но не отменяет защиту там, где она предусмотрена проектом и условиями эксплуатации.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-4\">Когда можно начинать пользоваться баней после обработки?</h3><p>Только после выполнения требований технического листа: выдержки, высыхания, проветривания и других указанных операций.</p></section>",
     "toc": [
       {
         "id": "section-1",
-        "title": "Главный принцип: сначала определить, где работает древесина",
+        "title": "Сначала определите, что именно нужно защитить",
         "level": 2
       },
       {
         "id": "section-3",
-        "title": "NEOMID 200 — для бань и саун",
+        "title": "Что важно знать о линейке NEOMID",
         "level": 2
       },
       {
         "id": "section-5",
-        "title": "NEOMID 400 и 440: внутренние и умеренные условия",
+        "title": "Как подготовить древесину",
         "level": 2
       },
       {
         "id": "section-7",
-        "title": "NEOMID 430 и 433: тяжелые условия",
+        "title": "Защита не заменяет правильную конструкцию",
         "level": 2
       },
       {
         "id": "section-9",
-        "title": "NEOMID 445 — не просто антисептик, а декоративная защита",
+        "title": "Как BANGER подходит к обработке",
         "level": 2
       },
       {
         "id": "section-11",
-        "title": "NEOMID 450-1 — огнебиозащита",
+        "title": "Частые вопросы",
         "level": 2
-      },
-      {
-        "id": "section-13",
-        "title": "Как наносить",
-        "level": 2
-      },
-      {
-        "id": "section-15",
-        "title": "Почему дешево не всегда выгодно",
-        "level": 2
-      },
-      {
-        "id": "section-17",
-        "title": "Что фиксировать в производственном стандарте",
-        "level": 2
-      },
-      {
-        "id": "section-19",
-        "title": "Факт-чек / опорные источники",
-        "level": 3
       }
     ],
-    "photoBrief": "Схема бани с зонами и подходящими типами защиты; таблица NEOMID по назначению; фото бесцветной и красной огнебиозащиты; фото нанесения распылением/кистью.",
     "relatedSlugs": [
-      "kak-vybrat-drevesinu-dlya-mobilnoy-bani",
-      "dymohod-v-derevyannoy-bane",
-      "uhod-za-mobilnoy-baney"
-    ],
-    "resourceLinks": []
-  },
-  {
-    "id": "word-03",
-    "slug": "materialy-dlya-mobilnoy-bani",
-    "coverImage": "/images/articles/materialy-dlya-mobilnoy-bani-cover.webp",
-    "coverAlt": "Иллюстративный разбор слоёв каркасной стены",
-    "title": "Из чего на самом деле состоит мобильная баня: утеплитель, мембраны, крепеж, кровля и отделка",
-    "seoTitle": "Из чего на самом деле состоит мобильная баня: утеплитель, мембраны, крепеж, кровля и отделка",
-    "metaDescription": "Подробно о материалах мобильной бани: каркас, утеплитель, пароизоляция, ветрозащита, фольга, крепеж, кровля, окна, двери и внутренняя отделка.",
-    "excerpt": "Покупатель часто видит только фасад, вагонку и печь. Но долговечность бани определяется скрытыми слоями: качеством каркаса, правильным утеплителем, герметичной пароизоляцией, крепежом и тем, как эти материалы собраны в единую конструкцию.",
-    "category": "Экспертные материалы",
-    "date": "",
-    "readTime": 2,
-    "content": "<h2 id=\"section-1\">Каркас и несущие элементы</h2>\n<p>Основой служит высушенная древесина проектного сечения. В каталоге BANGER для базовых серий предусмотрены каркасные исполнения около 100 мм и варианты из бруса. Для статьи на сайте важно показывать не только цифру толщины, но и реальный разрез стены: стойка, утеплитель, внутренний парозащитный слой, наружная защита и отделка.</p>\n<h2 id=\"section-3\">Утеплитель</h2>\n<p>Для деревянного каркаса важны стабильность размеров, негорючесть или корректный класс пожарной опасности, отсутствие щелей и соответствие толщины проекту. Качество укладки зачастую важнее громкого бренда: мостики холода появляются именно в зазорах, смятых матах и участках вокруг проемов.</p>\n<h2 id=\"section-5\">Пароизоляция и защита от влаги</h2>\n<p>Влажный воздух из парной стремится проникнуть в конструкцию. Поэтому внутренний слой должен ограничивать пароперенос, а узлы и стыки — быть герметичными. В парной часто применяют фольгированный слой как часть парозащитного решения; его польза исчезает, если стыки, проходки и примыкания сделаны небрежно.</p>\n<h2 id=\"section-7\">Ветрозащита и вентиляционный зазор</h2>\n<p>С наружной стороны утеплитель защищают от продувания и атмосферной влаги. Между фасадной облицовкой и защитным слоем обычно предусматривают возможность высыхания конструкции. Закрытая «бутербродом» мокрая древесина — плохой сценарий даже при дорогих материалах.</p>\n<h2 id=\"section-9\">Крепеж</h2>\n<p>Во влажных зонах важен коррозионно-стойкий крепеж. Обычный черный саморез в месте постоянной влаги может ржаветь, давать потеки и терять прочность. Для разных узлов применяются разные типы крепежа — конструкционные саморезы, гвозди, уголки, анкеры, нержавеющий крепеж для отделки.</p>\n<h2 id=\"section-11\">Отделка, окна, двери и кровля</h2>\n<p>Отделочные материалы должны соответствовать зоне применения. Для парной важны низкая теплопроводность и отсутствие смоляных карманов на контактных поверхностях. Окна и двери должны выдерживать влажность и перепады температур. Кровля и наружная отделка должны не только красиво выглядеть, но и защищать конструкцию от воды, оставляя правильные пути отвода влаги.</p>\n<h3 id=\"section-13\">Факт-чек / опорные источники</h3>\n<p>СП 50.13330.2024; СП 31-105-2002; каталог BANGER.SU — раздел материалов и комплектации.</p>",
-    "toc": [
-      {
-        "id": "section-1",
-        "title": "Каркас и несущие элементы",
-        "level": 2
-      },
-      {
-        "id": "section-3",
-        "title": "Утеплитель",
-        "level": 2
-      },
-      {
-        "id": "section-5",
-        "title": "Пароизоляция и защита от влаги",
-        "level": 2
-      },
-      {
-        "id": "section-7",
-        "title": "Ветрозащита и вентиляционный зазор",
-        "level": 2
-      },
-      {
-        "id": "section-9",
-        "title": "Крепеж",
-        "level": 2
-      },
-      {
-        "id": "section-11",
-        "title": "Отделка, окна, двери и кровля",
-        "level": 2
-      },
-      {
-        "id": "section-13",
-        "title": "Факт-чек / опорные источники",
-        "level": 3
-      }
-    ],
-    "photoBrief": "Взрыв-схема стены; образцы утеплителя и мембран; узел вентзазора; разные виды крепежа.",
-    "relatedSlugs": [
-      "pirog-steny-mobilnoy-bani",
-      "otdelka-parnoy-i-polki",
+      "uhod-za-mobilnoy-baney",
       "fasad-mobilnoy-bani"
     ],
     "resourceLinks": [
       {
-        "href": "/komplektaciya",
-        "label": "Комплектация и опции"
+        "href": "/katalog/bani",
+        "label": "Подобрать баню и комплектацию"
+      },
+      {
+        "href": "/kontakty#zayavka",
+        "label": "Получить консультацию"
+      },
+      {
+        "href": "/nashi-raboty",
+        "label": "Посмотреть реализованные проекты"
       }
     ],
-    "image": "/images/articles/materialy-dlya-mobilnoy-bani-cover.webp",
-    "imageAvif": "/images/articles/materialy-dlya-mobilnoy-bani-cover.avif",
-    "imageAlt": "Иллюстративный разбор слоёв каркасной стены",
+    "updatedAt": "2026-11-27",
+    "presentation": "reference"
+  },
+  {
+    "id": "word-03",
+    "slug": "materialy-dlya-mobilnoy-bani",
+    "coverImage": "/images/articles/2026-11-26/materialy-dlya-mobilnoy-bani.webp",
+    "coverAlt": "Пример сочетания деревянного каркаса, утеплителя, мембран и облицовки.",
+    "title": "Из чего состоит мобильная каркасная баня BANGER: материалы и устройство конструкции",
+    "seoTitle": "Из чего состоит мобильная каркасная баня BANGER — материалы и комплектация",
+    "metaDescription": "Разбираем основание, каркас, утепление, защиту от влаги, отделку, кровлю и оборудование. Что входит в базовую комплектацию, а что согласуется отдельно.",
+    "excerpt": "Мобильная баня — это не бытовка на колёсах и не комплект деталей, который нужно собирать на участке. Это готовый каркасный модуль, который изготавливают по согласованной планировке, перевозят на объект и устанавливают на подготовленное основание. После доставки заказчик получает готовое изделие в той комплектации, которая указана в договоре и спецификации.",
+    "category": "Материалы",
+    "date": "",
+    "readTime": 4,
+    "content": "<p>Мобильная баня — это не бытовка на колёсах и не комплект деталей, который нужно собирать на участке. Это готовый каркасный модуль, который изготавливают по согласованной планировке, перевозят на объект и устанавливают на подготовленное основание. После доставки заказчик получает готовое изделие в той комплектации, которая указана в договоре и спецификации.</p>\n<p>Чтобы сравнить предложения разных производителей, полезно понимать не только внешний вид бани, но и состав её конструкции. Две модели одинакового размера могут отличаться основанием, утеплением, внутренней отделкой, печью, сливом, окнами и дополнительным оборудованием.</p>\n<h2 id=\"section-1\">Основание и несущий каркас</h2>\n<p>Основание принимает вес готового модуля и передаёт нагрузку на фундамент. Его геометрия должна соответствовать проекту, а опорные элементы — согласованной схеме установки. От правильности основания зависят устойчивость бани, работа дверей и окон, состояние пола и сохранение геометрии при эксплуатации.</p>\n<p>Стены каркасной бани состоят из деревянных стоек и обшивочных слоёв. В стандартной конструкции BANGER толщина каркаса стен составляет 100 мм. Это параметр стенового каркаса, а не универсальное сечение всех деталей основания, лаг и балок. Сечения элементов и узлы соединений определяются рабочей конструкцией конкретной модели.</p>\n<h2 id=\"section-3\">Утепление стен, пола и потолка</h2>\n<p>В стандартной комплектации BANGER для стен, пола и потолка используется минеральная вата ISOVER или URSA толщиной 100 мм. Она заполняет пространство между элементами каркаса и снижает передачу тепла. Но утеплитель работает только как часть системы: важны плотность укладки, отсутствие щелей, защита от продувания и правильное устройство пароизоляции.</p>\n<p>Толщина 100 мм — характеристика стандартного исполнения, а не обещание одинаковой температуры при любой погоде. На результат влияют площадь остекления, высота потолка, герметичность проёмов, печь, вентиляция и температура на участке. Если баня будет регулярно использоваться в сильные морозы, требования к утеплению и оборудованию стоит обсуждать заранее.</p>\n<h2 id=\"section-5\">Пароизоляция и ветровлагозащита</h2>\n<p>Со стороны тёплого помещения предусматривается пароизоляционный слой, который ограничивает проникновение водяного пара в толщу конструкции. Снаружи утеплитель защищается от ветра и случайного увлажнения подходящей мембраной. Эти материалы выполняют разные функции и не заменяют друг друга.</p>\n<p>В парной BANGER применяется фольгированная бумага. Стыки и нахлёсты проклеиваются алюминиевым скотчем, а примыкания и проходки требуют аккуратного выполнения. Снаружи предусматривается ветровлагозащита. Конкретный порядок слоёв зависит от узла стены и выбранной фасадной системы; нельзя произвольно менять местами материалы или закрывать конструкцию без проверки.</p>\n<h2 id=\"section-7\">Наружная и внутренняя отделка</h2>\n<p>В базовой комплектации каркасных моделей BANGER наружная отделка выполняется имитацией бруса, кровля — односкатная с профилированным листом. Внутри применяется хвойная вагонка, а парная отделывается осиной класса А. Полки базового исполнения также изготавливаются из осины.</p>\n<p>В индивидуальных проектах могут применяться другие решения. Например, в клиентской «Скандинавии» 6 × 2,6 м использованы вагонка из липы класса АВ с естественными узорами, липовые полки и выдвижная лавочка. Наружный цвет, ламинация окон и дверей, планкен или блок-хаус, дополнительные светильники и другие элементы согласуются отдельно.</p>\n<h2 id=\"section-9\">Печь, дымоход и инженерное оснащение</h2>\n<p>В стандартной комплектации предусмотрена печь-каменка «Ермак» с дымоходом; точная модель и состав комплекта указываются в актуальной спецификации. Корпус печи находится в парной, а загрузка дров выполняется из соседнего помещения — помывочной или комнаты отдыха — в зависимости от планировки. Это важно учитывать при проектировании перегородок, дверей и проходов.</p>\n<p>Стандартная электрика BANGER — открытая. Скрытая разводка, дополнительные розетки, подсветка полков, наружные светильники, бойлер, душ и дополнительные системы водоотведения могут быть отдельными опциями. Не следует считать их включёнными в базовую цену без прямого указания в предложении.</p>\n<h2 id=\"section-11\">Как правильно читать комплектацию</h2>\n<p>Перед заказом попросите спецификацию с перечнем материалов и оборудования. В ней должны быть понятны: конструкция основания, толщина утепления, тип мембран, внутренняя и наружная отделка, модель печи, двери и окна, электрика, полы, слив и дополнительные опции. Формулировка «полная комплектация» сама по себе мало что говорит, если не расшифровано, что именно входит.</p>\n<p>BANGER изготавливает каркасные мобильные бани по стандартным и индивидуальным проектам. Итоговый состав всегда определяется согласованной моделью, планировкой и заказанными дополнениями.</p>\n<h2 id=\"section-13\">Частые вопросы</h2>\n<section class=\"article-faq-item\"><h3 id=\"faq-1\">Мобильная баня — это баня на прицепе?</h3><p>Нет. Это готовый модуль, который перевозят на объект и устанавливают на подготовленное основание.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-2\">100 мм утеплителя достаточно для зимы?</h3><p>Это стандартное исполнение BANGER. Для оценки зимнего комфорта нужно учитывать весь проект, регион, режим эксплуатации, печь, окна и вентиляцию.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-3\">Входит ли скрытая электрика в базовую комплектацию?</h3><p>В стандартном исполнении предусмотрена открытая электрика. Скрытая разводка согласуется отдельно.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-4\">Можно ли изменить материалы отделки?</h3><p>Да, индивидуальная комплектация обсуждается до изготовления и фиксируется в спецификации.</p></section>",
+    "toc": [
+      {
+        "id": "section-1",
+        "title": "Основание и несущий каркас",
+        "level": 2
+      },
+      {
+        "id": "section-3",
+        "title": "Утепление стен, пола и потолка",
+        "level": 2
+      },
+      {
+        "id": "section-5",
+        "title": "Пароизоляция и ветровлагозащита",
+        "level": 2
+      },
+      {
+        "id": "section-7",
+        "title": "Наружная и внутренняя отделка",
+        "level": 2
+      },
+      {
+        "id": "section-9",
+        "title": "Печь, дымоход и инженерное оснащение",
+        "level": 2
+      },
+      {
+        "id": "section-11",
+        "title": "Как правильно читать комплектацию",
+        "level": 2
+      },
+      {
+        "id": "section-13",
+        "title": "Частые вопросы",
+        "level": 2
+      }
+    ],
+    "relatedSlugs": [
+      "pirog-steny-mobilnoy-bani",
+      "uteplenie-isover-ursa-bani"
+    ],
+    "resourceLinks": [
+      {
+        "href": "/katalog/bani",
+        "label": "Подобрать баню и комплектацию"
+      },
+      {
+        "href": "/kontakty#zayavka",
+        "label": "Получить консультацию"
+      },
+      {
+        "href": "/nashi-raboty",
+        "label": "Посмотреть реализованные проекты"
+      }
+    ],
+    "image": "/images/articles/2026-11-26/materialy-dlya-mobilnoy-bani.webp",
+    "imageAlt": "Пример сочетания деревянного каркаса, утеплителя, мембран и облицовки.",
     "imageWidth": 1600,
     "imageHeight": 900,
-    "imageCaption": "3D-визуал к материалу; не является проектом конкретной модели."
+    "imageCaption": "3D-визуализация. Пример сочетания деревянного каркаса, утеплителя, мембран и облицовки.",
+    "updatedAt": "2026-11-27",
+    "presentation": "anatomy"
   },
   {
     "id": "word-04",
     "slug": "podgotovka-ploshchadki-pod-mobilnuyu-banyu",
-    "coverImage": "/images/articles/podgotovka-ploshchadki-pod-mobilnuyu-banyu-cover.webp",
-    "coverAlt": "Подготовленная площадка и свободный подъезд для монтажа",
-    "title": "Как подготовить площадку под мобильную баню: участок, подъезд, дренаж и место для монтажа",
-    "seoTitle": "Как подготовить площадку под мобильную баню: участок, подъезд, дренаж и место для монтажа",
-    "metaDescription": "Пошаговая подготовка участка к доставке мобильной бани: выбор места, подъезд техники, перепад высот, дренаж, фундамент и коммуникации.",
-    "excerpt": "Мобильная баня приезжает готовым крупным модулем, поэтому участок нужно готовить не только под саму баню, но и под ее доставку. Самая частая ошибка — сделать фундамент, а потом обнаружить, что манипулятору негде встать, ветки мешают стреле, а вода после дождя собирается под полом.",
-    "category": "Экспертные материалы",
+    "coverImage": "/images/articles/2026-11-26/podgotovka-ploshchadki-pod-mobilnuyu-banyu.webp",
+    "coverAlt": "Готовый модуль устанавливают на заранее подготовленное место с доступом для техники.",
+    "title": "Как подготовить участок под мобильную баню: площадка, подъезд и установка",
+    "seoTitle": "Подготовка участка под мобильную баню: фундамент, подъезд и кран | BANGER",
+    "metaDescription": "Что проверить до доставки готовой бани: место установки, грунт, опоры, проезд грузовика, работу крана, коммуникации и отвод воды. Практический чек-лист.",
+    "excerpt": "Готовая мобильная баня приезжает на участок уже собранным модулем. Поэтому подготовка площадки начинается не в день доставки, а заранее — ещё до завершения изготовления. Нужно проверить не только место, где будет стоять баня, но и весь путь от дороги до точки установки: ширину ворот, повороты, состояние грунта, провода, деревья и возможность работы подъёмной техники.",
+    "category": "Монтаж",
     "date": "",
-    "readTime": 2,
-    "content": "<h2 id=\"section-1\">Начните с логистики, а не с фундамента</h2>\n<p>До работ на участке уточняют размеры модуля, массу, тип машины, требуемую зону для работы стрелы или крана, ширину ворот, радиусы поворотов, провода над дорогой, деревья и уклон подъезда. Отдельно оценивают, выдержит ли покрытие тяжелую технику после дождя.</p>\n<h2 id=\"section-3\">Выберите сухое место и продумайте воду</h2>\n<p>Площадка не должна быть низиной, куда стекает вода с участка. Полезно заранее сформировать уклон поверхности от бани, продумать водоотвод и не засыпать продухи или пространство под модулем. Наличие свай само по себе не исправляет постоянное заболачивание.</p>\n<h2 id=\"section-5\">Перепад высот</h2>\n<p>Небольшой уклон участка можно компенсировать фундаментом, но сильный перепад влияет на длину свай, жесткость обвязки, высоту входной лестницы и внешний вид. Поэтому геодезическая или хотя бы качественная нивелировка до заказа фундамента экономит деньги.</p>\n<h2 id=\"section-7\">Коммуникации</h2>\n<p>До монтажа определяют точки ввода электричества, воды и канализации. Труба, выведенная «примерно там», после установки может оказаться под балкой. Схема выводов должна привязываться к конкретной планировке и быть согласована до изготовления.</p>\n<h2 id=\"section-9\">Рабочая зона монтажа</h2>\n<p>В день доставки возле фундамента не должны лежать стройматериалы, стоять автомобили или временные заборы. Отдельно обеспечивают место для безопасной работы монтажников и техники. Если баня ставится вплотную к существующему зданию, заранее проверяют возможность монтажа наружных элементов и обслуживания фасада.</p>\n<h2 id=\"section-11\">Что подготовить к дню доставки</h2>\n<p>Готовый и проверенный фундамент; свободный подъезд; убранные ветки и препятствия; подтвержденные отметки высоты; точки коммуникаций; ответственное лицо на объекте. Такой чек-лист должен выдаваться клиенту сразу после заказа, а не за день до машины.</p>\n<h3 id=\"section-13\">Факт-чек / опорные источники</h3>\n<p>Практика монтажа модульных зданий; требования проекта конкретной модели и инструкции перевозчика/монтажной бригады.</p>",
+    "readTime": 5,
+    "content": "<p>Готовая мобильная баня приезжает на участок уже собранным модулем. Поэтому подготовка площадки начинается не в день доставки, а заранее — ещё до завершения изготовления. Нужно проверить не только место, где будет стоять баня, но и весь путь от дороги до точки установки: ширину ворот, повороты, состояние грунта, провода, деревья и возможность работы подъёмной техники.</p>\n<p>Чем раньше производитель получит фотографии и размеры участка, тем меньше риск, что в день монтажа выяснится, что модуль невозможно подать к фундаменту или крану негде безопасно развернуться.</p>\n<h2 id=\"section-1\">Выберите место установки</h2>\n<p>Сначала определите, как баня будет использоваться. Удобно ли подходить к входу? Есть ли место для ступеней, обслуживания фасада и доступа к инженерным вводам? Не будет ли вода с крыши или из системы слива попадать к фундаменту? Нужно предусмотреть отвод дождевой воды и не размещать деревянное основание в постоянно сырой зоне.</p>\n<p>Проверьте границы участка, существующие постройки, деревья, подземные коммуникации и воздушные линии. Расстояния до соседних объектов и границ участка определяются применимыми требованиями и особенностями конкретной территории. Их нельзя назначать по универсальной картинке из интернета: учитывайте местные правила, пожарные требования и назначение соседних строений.</p>\n<p>Продумайте приватность и ориентацию окон. Большое панорамное остекление приятно, когда из комнаты отдыха открывается вид на сад, но важно учитывать соседние участки и вечернее освещение внутри.</p>\n<h2 id=\"section-3\">Оцените грунт и подготовьте основание</h2>\n<p>До монтажа нужно согласовать тип основания и схему опирания под конкретную модель. На выбор влияют грунт, перепад высот, масса бани, расположение печи, перегородок и несущих элементов. Блоки и винтовые сваи — разные решения, и ни одно из них нельзя назначить только по длине бани.</p>\n<p>Поверхность под опорами должна быть подготовлена с учётом грунтовых условий и нагрузки. Если выбран свайный фундамент, важны параметры свай, глубина, несущая способность, положение оголовков и соответствие нижней обвязке. Если применяются блоки, необходимо исключить неравномерную осадку и обеспечить устойчивую опорную поверхность.</p>\n<p>Перед доставкой проверьте, что верхние отметки опор соответствуют согласованной схеме, а диагонали и расстояния между опорами не расходятся с чертежом. Не корректируйте высоту случайными обрезками или непрочными подкладками. Если фундамент готовит сторонняя бригада, передайте ей чертёж и согласуйте приёмку основания до отправки бани.</p>\n<h2 id=\"section-5\">Проверьте подъезд и место для крана</h2>\n<p>Для доставки важны габариты транспортного средства и готового модуля, а для разгрузки — рабочая зона крана. Измерьте ширину ворот, высоту проезда, радиусы поворотов и расстояние от дороги до места установки. Обратите внимание на низкие провода, ветви деревьев, навесы, заборы, мягкий грунт и уклоны.</p>\n<p>Крану нужна площадка, на которой можно безопасно установить опоры. Допустимость работы зависит от массы модуля, вылета стрелы, грузоподъёмности техники и несущей способности грунта. Эти параметры рассчитывает и проверяет специалист по подъёмным работам. Нельзя самостоятельно назначать место установки крана или проводить подъём рядом с линиями электропередачи без соблюдения требований безопасности.</p>\n<p>Отправьте производителю фотографии въезда, поворотов, места разгрузки и точки установки. Если участок сложный, полезно заранее организовать осмотр или консультацию с перевозчиком и крановщиком.</p>\n<h2 id=\"section-7\">Заранее продумайте воду, электричество и слив</h2>\n<p>Если в бане предусмотрены душ, бойлер или проливные полы, до доставки нужно определить, куда будут подключаться вода и канализация. Слив должен вести в согласованную систему, подходящую для условий участка. Нельзя просто вывести трубу в случайное место под баней: это может привести к переувлажнению грунта и проблемам с основанием.</p>\n<p>Электрический ввод планируют с учётом мощности оборудования и требований к защите. Подключение выполняет квалифицированный специалист. Точки ввода и трассы лучше согласовать до изготовления, чтобы не сверлить готовые конструкции в случайных местах.</p>\n<h2 id=\"section-9\">Чек-лист перед приездом</h2>\n<p>За несколько дней до доставки проверьте:\n- фундамент готов и соответствует чертежу;\n- подъезд свободен для транспортного средства;\n- ветви, временные конструкции и предметы, мешающие подъёму, убраны;\n- площадка для крана согласована;\n- нет препятствий по высоте и ширине;\n- место установки освобождено;\n- вводы коммуникаций подготовлены в согласованных точках;\n- есть контакт ответственного человека на участке.</p>\n<h2 id=\"section-11\">Что нужно сообщить BANGER</h2>\n<p>Перед изготовлением и доставкой сообщите размеры ворот и проездов, фотографии участка, перепады высот, расположение проводов и деревьев, выбранное место установки, сведения о готовности фундамента и планируемых коммуникациях. Не скрывайте ограничения: лучше заранее пересчитать маршрут и технику, чем решать проблему в день монтажа.</p>\n<h2 id=\"section-13\">Частые вопросы</h2>\n<section class=\"article-faq-item\"><h3 id=\"faq-1\">Можно ли подготовить фундамент самостоятельно?</h3><p>Можно, если есть согласованная схема и понимание грунтовых условий. Перед доставкой основание необходимо проверить по чертежу.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-2\">Нужен ли кран для любой мобильной бани?</h3><p>Способ разгрузки зависит от габаритов модуля, маршрута и условий участка. Вариант техники согласовывается заранее.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-3\">Можно ли поставить баню на блоки без подготовки?</h3><p>Не всегда. Устойчивость зависит от грунта, нагрузки и схемы опирания.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-4\">Когда лучше обсуждать доставку?</h3><p>До завершения изготовления, чтобы заранее проверить маршрут, подъезд и возможность разгрузки.</p></section>",
     "toc": [
       {
         "id": "section-1",
-        "title": "Начните с логистики, а не с фундамента",
+        "title": "Выберите место установки",
         "level": 2
       },
       {
         "id": "section-3",
-        "title": "Выберите сухое место и продумайте воду",
+        "title": "Оцените грунт и подготовьте основание",
         "level": 2
       },
       {
         "id": "section-5",
-        "title": "Перепад высот",
+        "title": "Проверьте подъезд и место для крана",
         "level": 2
       },
       {
         "id": "section-7",
-        "title": "Коммуникации",
+        "title": "Заранее продумайте воду, электричество и слив",
         "level": 2
       },
       {
         "id": "section-9",
-        "title": "Рабочая зона монтажа",
+        "title": "Чек-лист перед приездом",
         "level": 2
       },
       {
         "id": "section-11",
-        "title": "Что подготовить к дню доставки",
+        "title": "Что нужно сообщить BANGER",
         "level": 2
       },
       {
         "id": "section-13",
-        "title": "Факт-чек / опорные источники",
-        "level": 3
+        "title": "Частые вопросы",
+        "level": 2
       }
     ],
-    "photoBrief": "Схема участка сверху; безопасная зона для манипулятора; фото хорошего и плохого водоотвода; чек-лист подготовки.",
     "relatedSlugs": [
       "fundament-dlya-mobilnoy-bani-bloki-ili-svai",
-      "dostavka-i-ustanovka-mobilnoy-bani",
-      "voda-i-boyler-v-mobilnoy-bane",
-      "elektrika-v-bane"
+      "dostavka-i-ustanovka-mobilnoy-bani"
     ],
-    "resourceLinks": [],
-    "image": "/images/articles/podgotovka-ploshchadki-pod-mobilnuyu-banyu-cover.webp",
-    "imageAvif": "/images/articles/podgotovka-ploshchadki-pod-mobilnuyu-banyu-cover.avif",
-    "imageAlt": "Подготовленная площадка и свободный подъезд для монтажа",
+    "resourceLinks": [
+      {
+        "href": "/katalog/bani",
+        "label": "Подобрать баню и комплектацию"
+      },
+      {
+        "href": "/kontakty#zayavka",
+        "label": "Получить консультацию"
+      },
+      {
+        "href": "/nashi-raboty",
+        "label": "Посмотреть реализованные проекты"
+      }
+    ],
+    "image": "/images/articles/2026-11-26/podgotovka-ploshchadki-pod-mobilnuyu-banyu.webp",
+    "imageAlt": "Готовый модуль устанавливают на заранее подготовленное место с доступом для техники.",
     "imageWidth": 1600,
     "imageHeight": 900,
-    "imageCaption": "3D-визуал к материалу; не является проектом конкретной модели."
+    "imageCaption": "3D-визуализация. Готовый модуль устанавливают на заранее подготовленное место с доступом для техники.",
+    "updatedAt": "2026-11-27",
+    "presentation": "process"
   },
   {
     "id": "word-05",
     "slug": "fundament-dlya-mobilnoy-bani-bloki-ili-svai",
-    "coverImage": "/images/articles/fundament-dlya-mobilnoy-bani-bloki-ili-svai-cover.webp",
-    "coverAlt": "Сравнение опоры из блока и винтовой сваи",
-    "title": "Блоки или винтовые сваи под мобильную баню: как выбирать и почему нельзя считать «по длине»",
-    "seoTitle": "Блоки или винтовые сваи под мобильную баню: как выбирать и почему нельзя считать «по длине»",
-    "metaDescription": "Как выбрать фундамент для мобильной бани: блоки и винтовые сваи, расчет нагрузки, грунт, схема опор и типичные ошибки.",
-    "excerpt": "Вопрос «сколько свай нужно на баню 2,4 × 4 м» кажется простым, но правильного универсального ответа нет. Количество опор зависит не только от длины модуля, а от его массы, расположения несущих линий, печи и перегородок, грунта, несущей способности конкретной сваи и схемы ростверка.",
-    "category": "Экспертные материалы",
+    "coverImage": "/images/articles/2026-11-26/fundament-dlya-mobilnoy-bani-bloki-ili-svai.webp",
+    "coverAlt": "Пример опирания готового модуля; число, тип и расположение опор определяются проектом.",
+    "title": "Блоки или винтовые сваи: какой фундамент выбрать для мобильной бани",
+    "seoTitle": "Фундамент для мобильной бани: блоки или винтовые сваи — сравнение | BANGER",
+    "metaDescription": "Сравниваем опорные блоки и винтовые сваи для готовой каркасной бани. Что зависит от грунта, нагрузки, перепада высот и схемы нижней обвязки.",
+    "excerpt": "Основание мобильной бани должно не просто приподнимать модуль над землёй. Оно передаёт нагрузку на грунт, поддерживает геометрию конструкции и помогает сохранить правильную работу дверей, окон, пола и инженерных систем. Ошибки в фундаменте могут проявиться не сразу: после сезонного изменения влажности грунта появляются перекосы, а слив и проёмы начинают работать не так, как задумано.",
+    "category": "Монтаж",
     "date": "",
-    "readTime": 2,
-    "content": "<h2 id=\"section-1\">Когда возможны фундаментные блоки</h2>\n<p>Опоры из блоков могут быть рациональны на ровной, устойчивой, хорошо дренированной площадке для легкого модуля, когда проект допускает такую схему. Основание под каждый блок должно быть подготовлено, высоты выведены в один уровень, а опоры размещены под расчетными точками несущей обвязки. Ставить блоки просто на растительный слой нельзя: он неоднороден, намокает и дает осадку.</p>\n<h2 id=\"section-3\">Когда удобнее винтовые сваи</h2>\n<p>Винтовые сваи часто выбирают при уклоне участка, сложном рельефе, необходимости поднять модуль выше земли или при грунтах, где поверхностные блоки дают непредсказуемую осадку. Но слово «свая» не отменяет расчета: диаметр лопасти, длина, металл, глубина и несущая способность зависят от грунта и нагрузок.</p>\n<h2 id=\"section-5\">Как считается количество опор</h2>\n<p>Сначала определяют расчетные нагрузки от самого модуля, людей, оборудования и климатических воздействий. Затем оценивают несущую способность основания и каждой сваи. После этого сваи раскладывают так, чтобы нагрузки передавались через несущие балки и ростверк без опасных пролетов и кручения. Нормы по свайным фундаментам требуют проверять нагрузку на сваю в составе всего фундамента, а не назначать число свай только из площади здания.</p>\n<h2 id=\"section-7\">Почему правило «4 метра — 4 сваи» опасно</h2>\n<p>Четыре опоры по углам могут быть достаточны для одного легкого проекта и абсолютно недостаточны для другого. Если внутри есть тяжелая печь, центральная несущая линия, длинный пролет или два модуля, схема меняется. Поэтому в статье лучше показывать иллюстративные сетки — 2×2, 2×3, 3×3 — но прямо подписывать: это не готовый расчет, а примеры компоновки.</p>\n<h2 id=\"section-9\">Что проверять после монтажа свай</h2>\n<p>Отметки оголовков, вертикальность, качество сварки, защиту металла, соответствие проектной схеме и диагонали. После установки модуля нужно убедиться, что обвязка опирается на предусмотренные точки, а не «висит» между ними.</p>\n<h2 id=\"section-11\">Практический вывод</h2>\n<p>Фундамент выбирают под конкретную баню и конкретный участок. На сайте полезно дать клиенту понятную схему принятия решения и форму для предварительного расчета, но окончательное количество свай должно подтверждаться проектом и данными по грунту.</p>\n<h3 id=\"section-13\">Факт-чек / опорные источники</h3>\n<p>СП 24.13330.2021 (редакция с изменениями); проект конкретной модели; данные по грунту/испытаниям и характеристикам свай.</p>",
+    "readTime": 4,
+    "content": "<p>Основание мобильной бани должно не просто приподнимать модуль над землёй. Оно передаёт нагрузку на грунт, поддерживает геометрию конструкции и помогает сохранить правильную работу дверей, окон, пола и инженерных систем. Ошибки в фундаменте могут проявиться не сразу: после сезонного изменения влажности грунта появляются перекосы, а слив и проёмы начинают работать не так, как задумано.</p>\n<p>Для готовой каркасной бани часто рассматривают два варианта опирания — подготовленные блоки или винтовые сваи. Но правильный выбор нельзя сделать только по цене или длине модуля. Нужно учитывать грунт, рельеф, массу изделия и схему основания.</p>\n<h2 id=\"section-1\">Опорные блоки: когда их рассматривают</h2>\n<p>Блоки могут подойти для участка с устойчивым подготовленным основанием и подходящими условиями опирания. Их преимущество — относительно простая организация работ и возможность обойтись без завинчивания свай. Однако блоки не устраняют проблему слабого или неоднородного грунта. Если один участок основания проседает сильнее другого, нагрузка распределяется неравномерно, а модуль может получить перекос.</p>\n<p>Под блоками должна быть подготовлена опорная поверхность, рассчитанная на нагрузку и защищённая от размыва. Важно обеспечить одинаковые отметки опор и правильное расположение относительно несущих элементов нижней обвязки. Нельзя ставить блоки на рыхлый насыпной грунт или случайные подкладки, не проверив устойчивость основания.</p>\n<h2 id=\"section-3\">Винтовые сваи: особенности решения</h2>\n<p>Винтовые сваи позволяют передавать нагрузку на грунтовые слои, выбранные по результатам оценки участка. Их применяют, в том числе, когда есть перепад высот и требуется вывести оголовки в согласованную горизонтальную плоскость. Но сама по себе свая не гарантирует надёжность. Важны диаметр и длина ствола, параметры лопасти, качество металла, защита от коррозии, глубина установки и фактическая несущая способность грунта.</p>\n<p>Каменистый грунт, строительные остатки под поверхностью, крупные включения и сложные геологические условия могут затруднить монтаж или сделать выбранный тип сваи неподходящим. Поэтому решение принимают после оценки участка, а не по универсальному правилу «для мобильной бани всегда нужны сваи».</p>\n<h2 id=\"section-5\">Почему количество опор нельзя назначать на глаз</h2>\n<p>Две бани одинаковой длины могут иметь разную массу и распределение нагрузки. На результат влияют расположение печи, перегородок, окон, тяжёлого оборудования, продольных балок и других элементов. Схема опирания должна учитывать конструкцию основания и расчётные нагрузки.</p>\n<p>Количество свай, расстояния между ними и размеры оголовков определяют по рабочей схеме конкретного изделия. Нельзя переносить свайное поле одной модели на другую только потому, что внешние размеры похожи. При монтаже проверяют расположение опор, отметки верха оголовков, диагонали и соответствие чертежу. Все элементы должны обеспечивать передачу нагрузки без случайного смещения или опирания на край.</p>\n<h2 id=\"section-7\">Что важно проверить до установки бани</h2>\n<p>До доставки необходимо:\n1. Уточнить тип и состояние грунта, наличие уклона и возможных подземных коммуникаций.\n2. Получить согласованную схему основания именно под заказанную модель.\n3. Проверить размеры и положение опор по чертежу.\n4. Убедиться, что верхние отметки соответствуют проекту.\n5. Проверить, что к месту монтажа можно безопасно подать модуль и технику.\n6. Согласовать, кто отвечает за фундамент, его приёмку и устранение возможных отклонений.</p>\n<p>Если основание выполняет сторонняя организация, передайте ей чертёж BANGER до начала работ. После монтажа полезно сохранить фотографии расположения опор и результаты проверки геометрии.</p>\n<h2 id=\"section-9\">Что выбрать для своего участка</h2>\n<p>Блоки могут быть рациональным вариантом при подходящем грунте и правильно подготовленной площадке. Сваи могут быть удобнее на участках с перепадом высот или там, где проектом предусмотрено опирание на определённые грунтовые слои. Но окончательное решение зависит от инженерной оценки, а не от общего рейтинга материалов.</p>\n<p>BANGER согласует габариты и конструкцию конкретной бани, но фундамент должен соответствовать реальным условиям участка. Если есть сомнения в грунте или нагрузке, лучше привлечь специалиста по основаниям до закупки материалов.</p>\n<h2 id=\"section-11\">Частые вопросы</h2>\n<section class=\"article-faq-item\"><h3 id=\"faq-1\">Что дешевле — блоки или сваи?</h3><p>Цена зависит от подготовки площадки, числа и типа опор, грунта, доставки материалов и объёма работ. Сравнивать нужно готовые сметы.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-2\">Можно ли использовать одну схему свай для всех бань 6 метров?</h3><p>Нет. Схема зависит от основания, массы, планировки и распределения нагрузок конкретной модели.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-3\">Нужно ли выравнивать оголовки?</h3><p>Да, верхние отметки должны соответствовать согласованной схеме, иначе нагрузка может распределяться неправильно.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-4\">Кто должен выбирать фундамент?</h3><p>Решение принимают с учётом проекта бани и условий участка. При сложном грунте требуется оценка профильного специалиста.</p></section>",
     "toc": [
       {
         "id": "section-1",
-        "title": "Когда возможны фундаментные блоки",
+        "title": "Опорные блоки: когда их рассматривают",
         "level": 2
       },
       {
         "id": "section-3",
-        "title": "Когда удобнее винтовые сваи",
+        "title": "Винтовые сваи: особенности решения",
         "level": 2
       },
       {
         "id": "section-5",
-        "title": "Как считается количество опор",
+        "title": "Почему количество опор нельзя назначать на глаз",
         "level": 2
       },
       {
         "id": "section-7",
-        "title": "Почему правило «4 метра — 4 сваи» опасно",
+        "title": "Что важно проверить до установки бани",
         "level": 2
       },
       {
         "id": "section-9",
-        "title": "Что проверять после монтажа свай",
+        "title": "Что выбрать для своего участка",
         "level": 2
       },
       {
         "id": "section-11",
-        "title": "Практический вывод",
+        "title": "Частые вопросы",
         "level": 2
-      },
-      {
-        "id": "section-13",
-        "title": "Факт-чек / опорные источники",
-        "level": 3
       }
     ],
-    "photoBrief": "Сравнение блоков и свай; схемы сеток опор с пометкой «пример»; формула нагрузки как инфографика; фото оголовков.",
     "relatedSlugs": [
       "podgotovka-ploshchadki-pod-mobilnuyu-banyu",
       "dostavka-i-ustanovka-mobilnoy-bani"
@@ -458,48 +469,1199 @@ export const articles: Article[] = [
     "resourceLinks": [
       {
         "href": "/katalog/bani",
-        "label": "Каталог бань"
+        "label": "Подобрать баню и комплектацию"
+      },
+      {
+        "href": "/kontakty#zayavka",
+        "label": "Получить консультацию"
+      },
+      {
+        "href": "/nashi-raboty",
+        "label": "Посмотреть реализованные проекты"
       }
     ],
-    "image": "/images/articles/fundament-dlya-mobilnoy-bani-bloki-ili-svai-cover.webp",
-    "imageAvif": "/images/articles/fundament-dlya-mobilnoy-bani-bloki-ili-svai-cover.avif",
-    "imageAlt": "Сравнение опоры из блока и винтовой сваи",
+    "image": "/images/articles/2026-11-26/fundament-dlya-mobilnoy-bani-bloki-ili-svai.webp",
+    "imageAlt": "Пример опирания готового модуля; число, тип и расположение опор определяются проектом.",
     "imageWidth": 1600,
     "imageHeight": 900,
-    "imageCaption": "3D-визуал к материалу; не является проектом конкретной модели."
+    "imageCaption": "3D-визуализация. Пример опирания готового модуля; число, тип и расположение опор определяются проектом.",
+    "updatedAt": "2026-11-27",
+    "presentation": "comparison"
   },
   {
     "id": "word-06",
     "slug": "karkas-ili-brus-dlya-bani",
-    "coverImage": "/images/articles/karkas-ili-brus-dlya-bani-cover.webp",
-    "coverAlt": "Две конструктивные системы: деревянный каркас и брус",
-    "title": "Каркасная баня или баня из бруса: что отличается в реальной эксплуатации",
-    "seoTitle": "Каркасная баня или баня из бруса: что отличается в реальной эксплуатации",
-    "metaDescription": "Сравнение мобильной бани из каркаса и бруса: вес, усадка, утепление, скорость прогрева, ремонт и особенности эксплуатации.",
-    "excerpt": "Каркас и брус — не «хорошо против плохо», а разные конструктивные системы. Правильный выбор зависит от ожиданий владельца, режима использования и того, насколько качественно выполнены узлы.",
-    "category": "Экспертные материалы",
+    "coverImage": "/images/articles/2026-11-26/karkas-ili-brus-dlya-bani.webp",
+    "coverAlt": "Слева — каркасная конструкция, справа — массивная брусовая стена.",
+    "title": "Каркасная баня или баня из бруса: что действительно отличается в эксплуатации",
+    "seoTitle": "Каркасная баня или из бруса: сравнение прогрева, усадки и ухода | BANGER",
+    "metaDescription": "Честно сравниваем каркас и брус: устройство стен, прогрев, усадку, обслуживание и требования к монтажу. Почему BANGER специализируется на каркасных мобильных банях.",
+    "excerpt": "Каркасная баня и баня из бруса могут выглядеть похоже после отделки, но внутри это разные конструкции. В брусовой стене основную толщину образует массив древесины. В каркасной стене нагрузку несут стойки, а пространство между ними заполняется утеплителем и закрывается защитными и отделочными слоями. Разница влияет на массу модуля, характер прогрева, требования к защите от влаги и особенности обслуживания.",
+    "category": "Конструкция",
     "date": "",
-    "readTime": 2,
-    "content": "<h2 id=\"section-1\">Каркас</h2>\n<p>Каркасная система позволяет точно управлять утеплением и толщиной стены, имеет сравнительно небольшой вес и удобна для заводской сборки. Критические места — качество пиломатериала, герметичность парозащиты, отсутствие щелей в утеплении и правильная наружная защита.</p>\n<h2 id=\"section-3\">Брус</h2>\n<p>Брус формирует стену самим массивом древесины. Он дает другой внешний вид и ощущение материала, но сильнее зависит от влажности, усушки и качества соединений. Подвижки древесины после изготовления нужно учитывать в проемах, отделке и инженерных узлах.</p>\n<h2 id=\"section-5\">Тепло и прогрев</h2>\n<p>Температурное ощущение определяется не названием технологии, а всей оболочкой: сопротивлением теплопередаче, герметичностью, полом, потолком, окнами и вентиляцией. Хорошо утепленная каркасная баня может быстро прогреваться; массивный брус имеет большую тепловую инерцию.</p>\n<h2 id=\"section-7\">Вес и фундамент</h2>\n<p>Каркасное исполнение обычно легче, но фундамент все равно рассчитывается по фактической массе и схеме нагрузок. Для тяжелого модуля из бруса особенно важно не использовать «универсальную» схему опор.</p>\n<h2 id=\"section-9\">Что спросить у производителя</h2>\n<p>Какая влажность материала, какое сечение стен, как выполнена пароизоляция, где проходит вентзазор, чем обработаны скрытые элементы, как компенсируются подвижки бруса. Эти ответы важнее рекламного слова «премиум».</p>\n<h3 id=\"section-11\">Факт-чек / опорные источники</h3>\n<p>СП 31-105-2002; СП 64.13330.2017; каталог BANGER.SU по вариантам каркас/брус.</p>",
+    "readTime": 5,
+    "content": "<p>Каркасная баня и баня из бруса могут выглядеть похоже после отделки, но внутри это разные конструкции. В брусовой стене основную толщину образует массив древесины. В каркасной стене нагрузку несут стойки, а пространство между ними заполняется утеплителем и закрывается защитными и отделочными слоями. Разница влияет на массу модуля, характер прогрева, требования к защите от влаги и особенности обслуживания.</p>\n<p>Сравнивать технологии правильно не по рекламным обещаниям, а по тому, как баня будет использоваться: постоянно или по выходным, зимой или преимущественно летом, на каком участке и с какой комплектацией.</p>\n<h2 id=\"section-1\">Как устроена стена</h2>\n<p>В брусовой бане стена собирается из горизонтальных элементов, которые образуют массивную деревянную конструкцию. Древесина одновременно участвует в несущей работе и формирует ограждение. Состояние материала, влажность, профиль соединения и качество сборки влияют на плотность стыков.</p>\n<p>В каркасной бане нагрузку воспринимает деревянный каркас. Между стойками размещается теплоизоляция, со стороны помещения предусматривается парозащитный слой, снаружи — защита от ветра и влаги, затем монтируется фасад. Такая конструкция требует аккуратного выполнения скрытых слоёв: ошибки в пароизоляции или защите от продувания могут привести к увлажнению утеплителя и деревянных деталей.</p>\n<h2 id=\"section-3\">Прогрев и сохранение тепла</h2>\n<p>Массивная деревянная стена имеет большую теплоёмкость, поэтому часть энергии уходит на прогрев самой древесины. Каркасная стена с утеплителем устроена иначе: утеплитель снижает передачу тепла, а внутренняя облицовка имеет меньшую массу, чем толстая стена из бруса. Для периодически используемой бани это может быть удобным свойством.</p>\n<p>Но нельзя обещать, что любая каркасная баня всегда прогревается быстрее любой брусовой. На результат влияют объём парной, мощность и тип печи, высота потолка, площадь стекла, состояние дверей, качество утепления, влажность древесины и температура снаружи. Для сравнения нужны конкретные модели с сопоставимыми условиями.</p>\n<h2 id=\"section-5\">Усадка и изменение геометрии</h2>\n<p>Брус естественной влажности меняет размеры по мере высыхания. Это может приводить к усадке стен, появлению трещин и изменению положения проёмов. Поэтому в брусовой конструкции предусматривают соответствующие узлы и учитывают движение древесины при монтаже дверей, окон и отделки. Сухой профилированный брус ведёт себя иначе, но также реагирует на изменения влажности.</p>\n<p>Каркасная конструкция обычно позволяет точнее выдерживать геометрию при изготовлении, если использован подготовленный пиломатериал и соблюдена технология. Но каркас не является «неподвижным навсегда»: дерево может деформироваться при намокании, неправильном хранении или ошибках сборки. Его долговечность зависит от защиты от влаги и качества скрытых соединений.</p>\n<h2 id=\"section-7\">Масса, доставка и установка</h2>\n<p>Готовый каркасный модуль часто легче массивной конструкции сопоставимого размера, однако фактическую массу определяют по проекту и комплектации. Печь, стеклянные двери, оборудование, отделка и дополнительные элементы меняют нагрузку. Для доставки важны габариты, точки подъёма, маршрут и способ разгрузки.</p>\n<p>Мобильная баня BANGER изготавливается как готовый модуль, перевозится на участок и устанавливается на заранее подготовленное основание. Это не баня на колёсах и не прицеп. Тип фундамента выбирают по грунту, нагрузкам и схеме опирания конкретной модели.</p>\n<h2 id=\"section-9\">Обслуживание и типичные риски</h2>\n<p>В брусовой бане важно следить за состоянием межвенцовых соединений, трещин, проёмов и защитного покрытия. В каркасной — за исправностью кровли, фасада, водоотведения, вентиляции и герметичностью слоёв. Обе конструкции требуют просушки после использования и своевременного ремонта повреждённой древесины.</p>\n<p>В каркасной бане особенно важно не допускать длительного увлажнения скрытых слоёв. Если вода попала за облицовку, проблема может оставаться незаметной. Поэтому значение имеют правильная конструкция пола, слив в мокрых зонах, наружные примыкания и качественная пароизоляция парной.</p>\n<h2 id=\"section-11\">Почему BANGER выбрал каркасную технологию</h2>\n<p>BANGER специализируется на готовых каркасных мобильных банях. Такая технология позволяет заранее собрать модуль на производстве, согласовать планировку и комплектацию, выполнить внутреннюю и наружную отделку, а затем доставить изделие на участок. Для заказчика это означает, что значительная часть работ выполняется до монтажа на объекте.</p>\n<p>В стандартном исполнении используется каркас стен толщиной 100 мм и минеральная вата ISOVER или URSA толщиной 100 мм в стенах, полу и потолке. Парная отделывается осиной класса А, снаружи применяется имитация бруса. Конкретные материалы и оборудование фиксируются в спецификации выбранной модели.</p>\n<p>Мы не утверждаем, что каркасная технология подходит абсолютно каждому. Если покупателю нужна массивная брусовая баня, это другой тип изделия и другой сценарий строительства. Но для готового перевозимого модуля каркасная конструкция позволяет объединить заводскую сборку, утепление, отделку и индивидуальную планировку.</p>\n<h2 id=\"section-13\">Частые вопросы</h2>\n<section class=\"article-faq-item\"><h3 id=\"faq-1\">Какая баня быстрее прогревается?</h3><p>Это зависит от всей конструкции и печи. Каркасная стена с утеплителем имеет меньшую теплоёмкость, но сравнивать нужно конкретные модели и одинаковые условия.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-2\">Каркасная баня не гниёт?</h3><p>Любая деревянная конструкция может повреждаться при длительном увлажнении. Каркасной бане необходимы исправная кровля, водоотведение, пароизоляция и просушка.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-3\">Брусовая баня всегда долговечнее?</h3><p>Нет универсального ответа. Срок службы зависит от качества древесины, узлов, фундамента, защиты от влаги и обслуживания.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-4\">Можно ли заказать у BANGER баню из бруса?</h3><p>Текущая линейка BANGER ориентирована на каркасные мобильные бани. Актуальные модели представлены в каталоге.</p></section>",
     "toc": [
       {
         "id": "section-1",
-        "title": "Каркас",
+        "title": "Как устроена стена",
         "level": 2
       },
       {
         "id": "section-3",
-        "title": "Брус",
+        "title": "Прогрев и сохранение тепла",
         "level": 2
       },
       {
         "id": "section-5",
-        "title": "Тепло и прогрев",
+        "title": "Усадка и изменение геометрии",
         "level": 2
       },
       {
         "id": "section-7",
-        "title": "Вес и фундамент",
+        "title": "Масса, доставка и установка",
+        "level": 2
+      },
+      {
+        "id": "section-9",
+        "title": "Обслуживание и типичные риски",
+        "level": 2
+      },
+      {
+        "id": "section-11",
+        "title": "Почему BANGER выбрал каркасную технологию",
+        "level": 2
+      },
+      {
+        "id": "section-13",
+        "title": "Частые вопросы",
+        "level": 2
+      }
+    ],
+    "relatedSlugs": [
+      "pochemu-karkasnaya-banya",
+      "materialy-dlya-mobilnoy-bani"
+    ],
+    "resourceLinks": [
+      {
+        "href": "/katalog/bani",
+        "label": "Подобрать баню и комплектацию"
+      },
+      {
+        "href": "/kontakty#zayavka",
+        "label": "Получить консультацию"
+      },
+      {
+        "href": "/nashi-raboty",
+        "label": "Посмотреть реализованные проекты"
+      }
+    ],
+    "image": "/images/articles/2026-11-26/karkas-ili-brus-dlya-bani.webp",
+    "imageAlt": "Слева — каркасная конструкция, справа — массивная брусовая стена.",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "imageCaption": "3D-визуализация. Слева — каркасная конструкция, справа — массивная брусовая стена.",
+    "updatedAt": "2026-11-27",
+    "presentation": "comparison"
+  },
+  {
+    "id": "word-07",
+    "slug": "pirog-steny-mobilnoy-bani",
+    "coverImage": "/images/articles/2026-11-26/pirog-steny-mobilnoy-bani.webp",
+    "coverAlt": "Снаружи внутрь: облицовка, фасадная прослойка, ветровлагозащита, утеплённый каркас, фольгированная парозащита и внутренняя вагонка. Зазоры уточняют по проекту.",
+    "title": "Пирог стены каркасной бани: утепление, пароизоляция и вентиляционные зазоры",
+    "seoTitle": "Пирог стены каркасной бани: утепление, фольга и вентзазоры | BANGER",
+    "metaDescription": "Слои стены мобильной бани изнутри наружу: вагонка, парозащита, утеплитель, мембрана и фасад. Почему зазоры выполняют разные задачи.",
+    "excerpt": "Стена каркасной бани — это не просто стойки с утеплителем. Она должна удерживать тепло, ограничивать поступление водяного пара в холодные слои и защищать конструкцию от наружной влаги и ветра. Поэтому важна не только толщина утеплителя, но и последовательность материалов, герметичность стыков и аккуратное выполнение примыканий.",
+    "category": "Конструкция",
+    "date": "",
+    "readTime": 4,
+    "content": "<p>Стена каркасной бани — это не просто стойки с утеплителем. Она должна удерживать тепло, ограничивать поступление водяного пара в холодные слои и защищать конструкцию от наружной влаги и ветра. Поэтому важна не только толщина утеплителя, но и последовательность материалов, герметичность стыков и аккуратное выполнение примыканий.</p>\n<h2 id=\"section-1\">Из чего состоит стена — от помещения к улице</h2>\n<p>Внутренняя вагонка формирует поверхность парной или комнаты отдыха. В базовых каркасных моделях BANGER для парной применяется осина класса А, а в остальных помещениях — хвойная вагонка. Материал отделки индивидуального проекта может отличаться и должен быть указан в спецификации.</p>\n<p>За внутренней облицовкой может предусматриваться монтажная полость на рейках, если она заложена в принятом узле. Она позволяет организовать крепление отделки и не повреждать основной парозащитный слой каждым крепежом. Наличие и размеры такой полости нельзя назначать произвольно: они зависят от проекта стены.</p>\n<p>В парной BANGER применяется фольгированная бумага. Её задача — ограничивать перенос водяного пара из помещения в конструкцию и отражать часть теплового излучения при правильном устройстве системы. Нахлёсты и стыки проклеиваются алюминиевым скотчем, а места примыканий к полу, потолку, проёмам и проходкам требуют особого внимания. Непроклеенный разрыв может стать путём для влажного воздуха.</p>\n<p>Далее располагается деревянный каркас с теплоизоляцией. Стандартная толщина стенового каркаса BANGER — 100 мм; в стандартной комплектации используется минеральная вата ISOVER или URSA толщиной 100 мм. Утеплитель должен заполнять предусмотренные ячейки без щелей, пустот и чрезмерного сжатия. Нельзя оставлять незаполненные участки вокруг стоек и в углах: локальные мостики холода повышают риск конденсации и снижают комфорт.</p>\n<p>С наружной стороны утеплитель защищается ветровлагозащитным материалом, предназначенным для соответствующего узла. Он снижает продувание и помогает защитить волокнистый материал от случайной наружной влаги, но не заменяет кровлю, водоотведение или гидроизоляцию мокрых зон.</p>\n<p>За наружной мембраной в зависимости от фасадной системы могут располагаться контробрешётка и вентилируемая прослойка, а затем облицовка. В базовой комплектации BANGER используется имитация бруса. В индивидуальном исполнении могут обсуждаться другие варианты отделки. Фасадный зазор, если он предусмотрен системой, помогает удалять влагу за облицовкой и не является вентиляцией парной.</p>\n<h2 id=\"section-3\">Не путайте два разных зазора</h2>\n<p>В конструкции могут встречаться внутренняя монтажная полость за вагонкой и наружная вентиляционная прослойка за фасадом. Это разные элементы с разными задачами. Внутреннюю полость определяет узел отделки и парозащиты. Наружная прослойка относится к фасадной системе и помогает отводу влаги с внешней стороны стены.</p>\n<p>Нельзя соединять эти пространства между собой или открывать их в помещение без проектного решения. Нельзя также считать, что наличие любого зазора автоматически решает проблему конденсата. Результат зависит от пароизоляции, мембран, герметичности, температуры и режима эксплуатации.</p>\n<h2 id=\"section-5\">Где чаще всего возникают ошибки</h2>\n<p>Проблемные места — углы, стык стены с полом и потолком, откосы окон и дверей, вводы кабеля и труб, места крепления оборудования. Если фольга порвана или не соединена с соседними участками, влажный воздух может проникать в толщу стены. Если наружная мембрана повреждена или фасадное примыкание пропускает воду, утеплитель может намокать снаружи.</p>\n<p>Нельзя заменять материалы похожими по внешнему виду без проверки их назначения. Пароизоляция и ветровлагозащита не взаимозаменяемы. Фольгированная бумага не является наружной гидроизоляцией, а фасадная мембрана не должна использоваться вместо парозащиты со стороны парной.</p>\n<h2 id=\"section-7\">Что важно проверить покупателю</h2>\n<p>Попросите показать разрез стены именно вашей модели и уточните, какие материалы входят в заказ. Проверьте, указаны ли утеплитель, пароизоляция, наружная мембрана и отделка. Если в проекте есть индивидуальные окна, панорамное остекление или скрытая электрика, места примыканий и проходок нужно предусмотреть заранее.</p>\n<p>В BANGER стандартная конструкция включает каркас стен 100 мм, минеральную вату ISOVER или URSA 100 мм, пароизоляцию и ветровлагозащиту. Для парной применяется фольгированная бумага с проклейкой стыков. Конкретный рабочий узел и дополнительные элементы следует сверять с документацией заказа.</p>\n<h2 id=\"section-9\">Частые вопросы</h2>\n<section class=\"article-faq-item\"><h3 id=\"faq-1\">Можно ли убрать вентиляционный зазор?</h3><p>Сначала нужно понять, о каком зазоре идёт речь. Наружная фасадная прослойка и внутренняя монтажная полость имеют разные функции. Решение принимают по конкретному узлу.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-2\">Фольга заменяет утеплитель?</h3><p>Нет. Она выполняет функцию парозащитного слоя и отражающей поверхности при правильном монтаже, но не заменяет минеральную вату.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-3\">Почему важно проклеивать стыки?</h3><p>Неплотные соединения создают пути для проникновения влажного воздуха в конструкцию.</p></section>",
+    "toc": [
+      {
+        "id": "section-1",
+        "title": "Из чего состоит стена — от помещения к улице",
+        "level": 2
+      },
+      {
+        "id": "section-3",
+        "title": "Не путайте два разных зазора",
+        "level": 2
+      },
+      {
+        "id": "section-5",
+        "title": "Где чаще всего возникают ошибки",
+        "level": 2
+      },
+      {
+        "id": "section-7",
+        "title": "Что важно проверить покупателю",
+        "level": 2
+      },
+      {
+        "id": "section-9",
+        "title": "Частые вопросы",
+        "level": 2
+      }
+    ],
+    "relatedSlugs": [
+      "materialy-dlya-mobilnoy-bani",
+      "ventilyatsiya-mobilnoy-bani"
+    ],
+    "resourceLinks": [
+      {
+        "href": "/katalog/bani",
+        "label": "Подобрать баню и комплектацию"
+      },
+      {
+        "href": "/kontakty#zayavka",
+        "label": "Получить консультацию"
+      },
+      {
+        "href": "/nashi-raboty",
+        "label": "Посмотреть реализованные проекты"
+      }
+    ],
+    "image": "/images/articles/2026-11-26/pirog-steny-mobilnoy-bani.webp",
+    "imageAlt": "Снаружи внутрь: облицовка, фасадная прослойка, ветровлагозащита, утеплённый каркас, фольгированная парозащита и внутренняя вагонка. Зазоры уточняют по проекту.",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "imageCaption": "3D-визуализация. Снаружи внутрь: облицовка, фасадная прослойка, ветровлагозащита, утеплённый каркас, фольгированная парозащита и внутренняя вагонка. Зазоры уточняют по проекту.",
+    "updatedAt": "2026-11-27",
+    "presentation": "anatomy"
+  },
+  {
+    "id": "word-08",
+    "slug": "uteplenie-mobilnoy-bani-dlya-zimy",
+    "coverImage": "/images/articles/2026-11-26/uteplenie-mobilnoy-bani-dlya-zimy.webp",
+    "coverAlt": "Утепление стен, потолка и пола — часть единого теплового контура.",
+    "title": "Как утеплить мобильную баню для зимы: стены, пол, потолок и проёмы",
+    "seoTitle": "Утепление мобильной бани для зимы: стены, пол и потолок | BANGER",
+    "metaDescription": "Что влияет на зимний комфорт готовой каркасной бани: утеплитель, герметичность, пол, потолок, окна, печь и вентиляция. Возможности и ограничения слоя 100 мм.",
+    "excerpt": "Зимняя баня должна не только прогреться, но и удерживать комфортную температуру во время использования. На результат влияет вся конструкция: стены, пол, потолок, окна, двери, печь, вентиляция и качество монтажа. Усиление одного слоя не компенсирует холодный пол, продуваемый проём или неправильно подобранное оборудование.",
+    "category": "Конструкция",
+    "date": "",
+    "readTime": 4,
+    "content": "<p>Зимняя баня должна не только прогреться, но и удерживать комфортную температуру во время использования. На результат влияет вся конструкция: стены, пол, потолок, окна, двери, печь, вентиляция и качество монтажа. Усиление одного слоя не компенсирует холодный пол, продуваемый проём или неправильно подобранное оборудование.</p>\n<h2 id=\"section-1\">Где баня теряет тепло</h2>\n<p>Тепло уходит через все ограждающие конструкции. Через потолок потери могут быть заметными, потому что нагретый воздух поднимается вверх. Поэтому важны не только толщина утеплителя, но и непрерывность слоя, примыкания к стенам, проходки и отсутствие щелей.</p>\n<p>Пол мобильной бани находится над наружным воздухом или открытым подпольным пространством. Если нижняя защита повреждена или утеплитель продувается, поверхность пола может оставаться холодной даже при хорошо прогретой парной. В мокрых зонах добавляются требования к гидроизоляции и сливу: утеплитель не должен становиться частью водосборной системы.</p>\n<p>Окна и двери тоже влияют на тепловой баланс. Чем больше площадь остекления, тем выше значение стеклопакета, профиля, уплотнений и качества установки. Панорамная дверь или крупное окно могут быть красивым решением, но их нужно учитывать при подборе печи и оценке зимнего режима.</p>\n<h2 id=\"section-3\">Что предусмотрено в стандартной комплектации BANGER</h2>\n<p>В стандартных каркасных банях BANGER для стен, пола и потолка используется минеральная вата ISOVER или URSA толщиной 100 мм. Такой слой является частью комплексной конструкции, где также важны пароизоляция со стороны помещения и ветровлагозащита с наружной стороны утеплителя.</p>\n<p>В парной применяется фольгированная бумага, стыки и нахлёсты проклеиваются алюминиевым скотчем. Наружная защита ограничивает продувание и помогает не допустить попадания случайной влаги в теплоизоляционный слой. Если эти слои повреждены или неправильно соединены, заявленная толщина утеплителя сама по себе не обеспечит ожидаемый результат.</p>\n<p>Важно понимать: 100 мм — это стандарт BANGER, а не универсальная гарантия одинакового комфорта при любой температуре и в любом регионе. Для бани, которую планируют часто использовать в сильные морозы, необходимо оценить весь проект, мощность печи, объём помещений, остекление, герметичность и режим эксплуатации.</p>\n<h2 id=\"section-5\">Почему утеплитель должен быть сухим и правильно уложенным</h2>\n<p>Минеральная вата работает благодаря структуре с большим количеством воздушных промежутков. Если материал сильно сжат, имеет незаполненные участки или намокает, свойства конструкции ухудшаются. Небольшие щели между плитами и деревянными элементами могут стать местами локального охлаждения.</p>\n<p>Утеплитель должен соответствовать ширине ячейки и инструкции производителя. Его нельзя оставлять открытым на строительной площадке под дождём, а после монтажа важно закрыть конструкцию предусмотренными мембранами. Нельзя набивать материал в ячейку с усилием или оставлять пустоты в углах и вокруг проёмов.</p>\n<h2 id=\"section-7\">Пароизоляция и защита от продувания</h2>\n<p>Изнутри помещения водяной пар стремится проникнуть в более холодные слои стены. Парозащитный слой ограничивает этот перенос. В парной BANGER используется фольгированная бумага с проклейкой стыков. Наружная ветровлагозащита выполняет другую задачу: уменьшает продувание утеплителя и защищает его от наружной влаги.</p>\n<p>Если перепутать материалы или нарушить герметичность, внутри конструкции может накапливаться влага. Поэтому при проверке бани важно смотреть не только на толщину утеплителя, но и на то, как соединены полотна, обработаны примыкания и выполнены проходки коммуникаций.</p>\n<h2 id=\"section-9\">Что подготовить для зимней эксплуатации</h2>\n<p>Перед холодным сезоном проверьте уплотнения наружной двери и окон, состояние фасада, кровли и доступных участков пола. Убедитесь, что вентиляционные отверстия не закрыты случайными предметами. Если в бане есть вода, бойлер или душ, заранее изучите порядок полного слива системы на время простоя. Трубы, фильтры, смесители и оборудование могут замёрзнуть даже при утеплённых стенах, если помещение долго не отапливается.</p>\n<p>Не пытайтесь экономить тепло, полностью перекрывая вентиляцию вопреки инструкции печи. Дровяному оборудованию нужен воздух для горения, а людям — безопасный воздухообмен. Если баня используется зимой, режим проветривания и просушки нужно организовать так, чтобы не создавать опасных условий.</p>\n<h2 id=\"section-11\">Когда стоит обсуждать дополнительное утепление</h2>\n<p>Если планируется регулярное использование в сильные морозы, круглогодичное поддержание плюсовой температуры или установка большого панорамного остекления, эти условия нужно сообщить до изготовления. Производитель сможет оценить, какие изменения конструкции и оборудования целесообразны. Нельзя просто добавить материал в одну стену и считать задачу решённой.</p>\n<h2 id=\"section-13\">Частые вопросы</h2>\n<section class=\"article-faq-item\"><h3 id=\"faq-1\">Достаточно ли 100 мм утеплителя для зимы?</h3><p>Это стандартное исполнение BANGER. Достаточность для конкретного режима зависит от климата, объёма парной, печи, остекления и герметичности.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-2\">Что важнее — стены или потолок?</h3><p>Важны все ограждающие конструкции и их примыкания. Локальная недоработка может свести на нет преимущества остальных слоёв.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-3\">Можно ли закрыть вентиляцию, чтобы баня быстрее прогревалась?</h3><p>Нельзя перекрывать предусмотренный приток воздуха и нарушать требования к работе печи.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-4\">Что делать с водой зимой?</h3><p>Перед длительным простоем выполняйте слив по инструкции бойлера, смесителей, фильтров и трубопроводов.</p></section>",
+    "toc": [
+      {
+        "id": "section-1",
+        "title": "Где баня теряет тепло",
+        "level": 2
+      },
+      {
+        "id": "section-3",
+        "title": "Что предусмотрено в стандартной комплектации BANGER",
+        "level": 2
+      },
+      {
+        "id": "section-5",
+        "title": "Почему утеплитель должен быть сухим и правильно уложенным",
+        "level": 2
+      },
+      {
+        "id": "section-7",
+        "title": "Пароизоляция и защита от продувания",
+        "level": 2
+      },
+      {
+        "id": "section-9",
+        "title": "Что подготовить для зимней эксплуатации",
+        "level": 2
+      },
+      {
+        "id": "section-11",
+        "title": "Когда стоит обсуждать дополнительное утепление",
+        "level": 2
+      },
+      {
+        "id": "section-13",
+        "title": "Частые вопросы",
+        "level": 2
+      }
+    ],
+    "relatedSlugs": [
+      "uteplenie-isover-ursa-bani",
+      "pochemu-ne-ispolzuem-epps-v-polu"
+    ],
+    "resourceLinks": [
+      {
+        "href": "/katalog/bani",
+        "label": "Подобрать баню и комплектацию"
+      },
+      {
+        "href": "/kontakty#zayavka",
+        "label": "Получить консультацию"
+      },
+      {
+        "href": "/nashi-raboty",
+        "label": "Посмотреть реализованные проекты"
+      }
+    ],
+    "image": "/images/articles/2026-11-26/uteplenie-mobilnoy-bani-dlya-zimy.webp",
+    "imageAlt": "Утепление стен, потолка и пола — часть единого теплового контура.",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "imageCaption": "3D-визуализация. Утепление стен, потолка и пола — часть единого теплового контура.",
+    "updatedAt": "2026-11-27",
+    "presentation": "reference"
+  },
+  {
+    "id": "word-09",
+    "slug": "pol-i-sliv-v-bane",
+    "coverImage": "/images/articles/2026-11-26/pol-i-sliv-v-bane.webp",
+    "coverAlt": "Водосборная поверхность направляет воду к трапу под деревянным настилом.",
+    "title": "Пол и слив в мобильной бане: сухая зона, мокрая зона и отвод воды",
+    "seoTitle": "Пол и слив в мобильной бане: гидроизоляция, трап и водоотведение | BANGER",
+    "metaDescription": "Как устроить пол в комнате отдыха, парной и помывочной, зачем нужна гидроизоляция и чем отличается настил от системы слива.",
+    "excerpt": "Пол в бане испытывает разные нагрузки в зависимости от помещения. В комнате отдыха обычно достаточно сухого утеплённого основания, а в парной и помывочной на поверхность регулярно попадают вода и конденсат. Поэтому ещё до изготовления нужно определить, где будет сухая зона, где предусмотрено проливание воды и как она будет уходить из модуля.",
+    "category": "Конструкция",
+    "date": "",
+    "readTime": 4,
+    "content": "<p>Пол в бане испытывает разные нагрузки в зависимости от помещения. В комнате отдыха обычно достаточно сухого утеплённого основания, а в парной и помывочной на поверхность регулярно попадают вода и конденсат. Поэтому ещё до изготовления нужно определить, где будет сухая зона, где предусмотрено проливание воды и как она будет уходить из модуля.</p>\n<h2 id=\"section-1\">Почему настил и слив — не одно и то же</h2>\n<p>Деревянный настил — это поверхность, по которой ходит человек. Гидроизоляция и водосборный слой находятся ниже и выполняют другую функцию. Трап принимает воду, а трубопровод отводит её в предусмотренную систему. Если вода просто проходит между досками и попадает на лаги или утеплитель, это не правильно организованный проливной пол.</p>\n<p>В мокрой зоне нужна конструкция, которая направляет воду к сливу и защищает деревянные элементы. Гидроизоляция должна быть совместима с выбранной системой, а примыкания к стенам и трапу — герметичными. Уклон формируется в сторону водоприёмника, чтобы не оставались лужи в углах и труднодоступных местах.</p>\n<h2 id=\"section-3\">Сухой пол в комнате отдыха</h2>\n<p>Комната отдыха не предназначена для постоянного проливания воды. Здесь важны теплоизоляция, ровная поверхность, отсутствие сквозняков и защита конструкции от случайной влаги. Если в помещение попадает вода с обуви или мокрой одежды, её нужно своевременно убрать и просушить поверхность.</p>\n<p>Не стоит без необходимости переносить в комнату отдыха конструкцию мокрой зоны. Это усложняет устройство пола и может ухудшить комфорт. Планировка должна учитывать реальные сценарии: где человек переодевается, где находится душ, где хранится вода и как перемещаются посетители после парной.</p>\n<h2 id=\"section-5\">Как работает слив в помывочной и парной</h2>\n<p>Если проектом предусмотрен проливной пол, вода проходит через настил на водосборную поверхность. Её направляют к трапу или другому предусмотренному водоприёмнику. Далее сток уходит в согласованную систему участка. Конкретное решение зависит от планировки, высоты основания, трассы труб и условий эксплуатации.</p>\n<p>Сухой затвор может препятствовать поступлению запаха из канализации, когда вода в обычном гидрозатворе испарилась. Но он не заменяет правильный монтаж труб и не защищает систему от промерзания. Трап должен оставаться доступным для очистки, а его конструкция — соответствовать выбранному сливу.</p>\n<h2 id=\"section-7\">Подъёмные щиты и удобство обслуживания</h2>\n<p>В реализованной клиентской «Скандинавии» 6 × 2,6 м проливные полы выполнены в виде подъёмных деревянных щитов из лиственницы. Такое решение позволяет поднять настил, убрать загрязнения и просушить поверхность под ним. В этом же проекте предусмотрено организованное водоотведение с сухим затвором.</p>\n<p>Важно не воспринимать это исполнение как обязательную часть каждой стандартной модели. Подъёмные щиты, порода древесины, водосборный слой, трап и сухой затвор должны быть перечислены в комплектации конкретного заказа.</p>\n<p>Лиственница не является водонепроницаемым материалом. Деревянные щиты всё равно нужно очищать и просушивать, а нижнюю поверхность — периодически осматривать. Подъёмные элементы должны быть устойчивыми, удобными для снятия и не создавать опасных перепадов высоты.</p>\n<h2 id=\"section-9\">Что проверить до заказа</h2>\n<p>Спросите производителя: в каких помещениях будет проливной пол; какой настил предусмотрен и можно ли его поднимать; из какой древесины изготовлены щиты; есть ли гидроизоляция и как выполнено примыкание к трапу; предусмотрен ли сухой затвор; куда отводится вода и кто выполняет подключение на участке; как обслуживать слив зимой.</p>\n<p>Если эти пункты не указаны в спецификации, не считайте их автоматически включёнными в цену.</p>\n<h2 id=\"section-11\">Уход после посещения</h2>\n<p>После банных процедур удалите видимую воду, очистите доступный трап от волос и мусора, поднимите съёмные щиты, если они предусмотрены, и дайте поверхностям просохнуть. Не оставляйте воду в трубах на морозе. Если баня будет долго стоять без отопления, выполните слив системы по инструкции.</p>\n<h2 id=\"section-13\">Частые вопросы</h2>\n<section class=\"article-faq-item\"><h3 id=\"faq-1\">Можно ли просто сделать щели между досками?</h3><p>Нет. Вода должна попадать на предусмотренную водосборную поверхность, а не на открытые лаги или утеплитель.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-2\">Зачем нужны подъёмные щиты?</h3><p>Они облегчают уборку и просушку пространства под настилом.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-3\">Сухой затвор нужен всегда?</h3><p>Нет. Его целесообразность зависит от схемы водоотведения и условий эксплуатации.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-4\">Входит ли проливной пол в стандартную комплектацию?</h3><p>Это нужно проверять по спецификации выбранной модели и заказанных опций.</p></section>",
+    "toc": [
+      {
+        "id": "section-1",
+        "title": "Почему настил и слив — не одно и то же",
+        "level": 2
+      },
+      {
+        "id": "section-3",
+        "title": "Сухой пол в комнате отдыха",
+        "level": 2
+      },
+      {
+        "id": "section-5",
+        "title": "Как работает слив в помывочной и парной",
+        "level": 2
+      },
+      {
+        "id": "section-7",
+        "title": "Подъёмные щиты и удобство обслуживания",
+        "level": 2
+      },
+      {
+        "id": "section-9",
+        "title": "Что проверить до заказа",
+        "level": 2
+      },
+      {
+        "id": "section-11",
+        "title": "Уход после посещения",
+        "level": 2
+      },
+      {
+        "id": "section-13",
+        "title": "Частые вопросы",
+        "level": 2
+      }
+    ],
+    "relatedSlugs": [
+      "prolivnoy-pol-v-bane",
+      "uhod-za-mobilnoy-baney"
+    ],
+    "resourceLinks": [
+      {
+        "href": "/katalog/bani",
+        "label": "Подобрать баню и комплектацию"
+      },
+      {
+        "href": "/kontakty#zayavka",
+        "label": "Получить консультацию"
+      },
+      {
+        "href": "/nashi-raboty",
+        "label": "Посмотреть реализованные проекты"
+      }
+    ],
+    "image": "/images/articles/2026-11-26/pol-i-sliv-v-bane.webp",
+    "imageAlt": "Водосборная поверхность направляет воду к трапу под деревянным настилом.",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "imageCaption": "3D-визуализация. Водосборная поверхность направляет воду к трапу под деревянным настилом.",
+    "updatedAt": "2026-11-27",
+    "presentation": "process"
+  },
+  {
+    "id": "word-10",
+    "slug": "ventilyatsiya-mobilnoy-bani",
+    "coverImage": "/images/articles/2026-11-26/ventilyatsiya-mobilnoy-bani.webp",
+    "coverAlt": "Парная с выносной топкой. Приток и вытяжку размещают по инструкции печи и проекту вентиляции.",
+    "title": "Вентиляция мобильной бани: свежий воздух во время парения и просушка после",
+    "seoTitle": "Вентиляция мобильной бани: воздухообмен, печь и просушка | BANGER",
+    "metaDescription": "Как организовать приток и вытяжку в парной и помывочной, почему нельзя нарушать тягу печи и как просушивать баню после использования.",
+    "excerpt": "Вентиляция бани должна решать сразу несколько задач: обеспечивать свежий воздух во время посещения, поддерживать корректную работу печи и помогать удалять влагу после процедур. В небольшой мобильной бане помещения расположены компактно, поэтому ошибка в одном отверстии или вытяжном вентиляторе может повлиять на весь воздухообмен.",
+    "category": "Эксплуатация",
+    "date": "",
+    "readTime": 4,
+    "content": "<p>Вентиляция бани должна решать сразу несколько задач: обеспечивать свежий воздух во время посещения, поддерживать корректную работу печи и помогать удалять влагу после процедур. В небольшой мобильной бане помещения расположены компактно, поэтому ошибка в одном отверстии или вытяжном вентиляторе может повлиять на весь воздухообмен.</p>\n<p>Важно не переносить готовую схему из чужой бани без проверки. Расположение притока и вытяжки зависит от типа печи, её инструкции, планировки, способа топки и наличия механической вентиляции.</p>\n<h2 id=\"section-1\">Три разные задачи вентиляции</h2>\n<p>Первая задача — воздух для людей. В парной должно быть достаточно свежего воздуха, чтобы посетители не ощущали духоту и не находились в помещении с нарушенным воздухообменом.</p>\n<p>Вторая задача — воздух для горения. Дровяная печь потребляет кислород и должна получать необходимый воздух. Если топочная дверца вынесена в помывочную или комнату отдыха, это соседнее помещение также участвует в работе системы. Сильная вытяжка, закрытые двери или недостаточный приток могут нарушить тягу и привести к поступлению дыма в помещение.</p>\n<p>Третья задача — удаление остаточной влаги после парения. Влажный воздух нужно выводить наружу предусмотренным способом, а деревянным поверхностям дать просохнуть. Переносить влажный воздух из парной в холодные полости стены или в закрытые конструкции нельзя: вентиляция помещения и вентиляция фасадного зазора — разные системы.</p>\n<h2 id=\"section-3\">Как учитывать выносную топку</h2>\n<p>В банях BANGER корпус дровяной печи располагается в парной, а дрова загружаются из соседнего помещения — помывочной или комнаты отдыха — в зависимости от планировки. Поэтому важно не путать расположение корпуса печи и топочной дверцы. Печь остаётся в парной, но человек может обслуживать её из смежного помещения.</p>\n<p>Воздух, необходимый для горения, должен поступать так, как предусмотрено инструкцией конкретной печи и проектом. Нельзя считать, что обычная щель под дверью всегда достаточна. Нельзя также устанавливать мощную вытяжку без проверки её влияния на тягу. Если дым поступает в помещение, появляется обратная тяга или срабатывает сигнализатор угарного газа, эксплуатацию нужно немедленно прекратить и вызвать специалиста для проверки.</p>\n<h2 id=\"section-5\">Парная, помывочная и комната отдыха</h2>\n<p>Парная получает собственный приток и вытяжку по принятой схеме. Производители оборудования могут рекомендовать разные расположения отверстий в зависимости от естественной или механической вентиляции. Поэтому точные места, высоты и диаметры нужно брать из инструкции печи и расчёта системы, а не из универсальной статьи.</p>\n<p>В помывочной важно удалять влагу, которая появляется во время душа и уборки. Воздух должен уходить наружу через предусмотренную вытяжку, а не постоянно перемещаться в комнату отдыха или в скрытые полости. В комнате отдыха нужен свой комфортный воздухообмен, но она не должна становиться случайным каналом для удаления влажного воздуха из мокрых помещений.</p>\n<h2 id=\"section-7\">Что делать после парения</h2>\n<p>Сначала уберите воду с пола, очистите трап и вынесите мокрые полотенца. Если в полу предусмотрены подъёмные щиты, поднимите их для просушки. Затем используйте режим проветривания, предусмотренный конструкцией. В зависимости от системы может потребоваться открыть заслонку, дверь или отдельный сушильный канал. Не оставляйте печь без контроля и соблюдайте инструкцию производителя.</p>\n<p>В холодную погоду порядок сушки может отличаться от летнего. Резкий приток холодного наружного воздуха не всегда ускоряет сушку; важно обеспечить управляемый воздухообмен и не допустить замерзания воды в системе. Не закрывайте вентиляцию полностью ради сохранения тепла.</p>\n<h2 id=\"section-9\">Как проверить вентиляцию при заказе</h2>\n<p>Уточните, где расположены приточные и вытяжные отверстия, как обеспечивается воздух для горения, каким образом проветривается помывочная и как сушится баня после использования. Попросите показать схему именно вашей планировки. В компактной бане положение двери, печи, полков и перегородок меняет воздушные потоки, поэтому схема одной модели не всегда подходит другой.</p>\n<h2 id=\"section-11\">Частые вопросы</h2>\n<section class=\"article-faq-item\"><h3 id=\"faq-1\">Можно ли поставить вытяжной вентилятор в парной?</h3><p>Только после проверки схемы и совместимости с печью. Неправильно выбранная вытяжка может повлиять на тягу.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-2\">Нужно ли проветривать баню после каждого использования?</h3><p>Да, влагу необходимо удалять, а деревянные поверхности — просушивать предусмотренным способом.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-3\">Можно ли выводить влажный воздух из помывочной в комнату отдыха?</h3><p>Не следует делать комнату отдыха транзитным каналом для постоянного переноса влаги. Вытяжку проектируют с удалением воздуха наружу.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-4\">Где должен находиться приток?</h3><p>Положение зависит от печи и типа вентиляции. Используйте схему изготовителя оборудования и проект конкретной бани.</p></section>",
+    "toc": [
+      {
+        "id": "section-1",
+        "title": "Три разные задачи вентиляции",
+        "level": 2
+      },
+      {
+        "id": "section-3",
+        "title": "Как учитывать выносную топку",
+        "level": 2
+      },
+      {
+        "id": "section-5",
+        "title": "Парная, помывочная и комната отдыха",
+        "level": 2
+      },
+      {
+        "id": "section-7",
+        "title": "Что делать после парения",
+        "level": 2
+      },
+      {
+        "id": "section-9",
+        "title": "Как проверить вентиляцию при заказе",
+        "level": 2
+      },
+      {
+        "id": "section-11",
+        "title": "Частые вопросы",
+        "level": 2
+      }
+    ],
+    "relatedSlugs": [
+      "pirog-steny-mobilnoy-bani",
+      "voda-i-boyler-v-mobilnoy-bane"
+    ],
+    "resourceLinks": [
+      {
+        "href": "/katalog/bani",
+        "label": "Подобрать баню и комплектацию"
+      },
+      {
+        "href": "/kontakty#zayavka",
+        "label": "Получить консультацию"
+      },
+      {
+        "href": "/nashi-raboty",
+        "label": "Посмотреть реализованные проекты"
+      }
+    ],
+    "image": "/images/articles/2026-11-26/ventilyatsiya-mobilnoy-bani.webp",
+    "imageAlt": "Парная с выносной топкой. Приток и вытяжку размещают по инструкции печи и проекту вентиляции.",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "imageCaption": "3D-визуализация. Парная с выносной топкой. Приток и вытяжку размещают по инструкции печи и проекту вентиляции.",
+    "updatedAt": "2026-11-27",
+    "presentation": "anatomy"
+  },
+  {
+    "id": "word-11",
+    "slug": "kak-vybrat-pech-dlya-mobilnoy-bani",
+    "coverImage": "/images/articles/2026-11-26/kak-vybrat-pech-dlya-mobilnoy-bani.webp",
+    "coverAlt": "Корпус печи находится в парной; загрузка дров — через топочный канал из смежного помещения.",
+    "title": "Как выбрать печь для мобильной бани: мощность, каменка и выносная топка",
+    "seoTitle": "Как выбрать печь для мобильной бани: мощность и тип каменки | BANGER",
+    "metaDescription": "Как подобрать печь по объёму парной, остеклению и режиму парения, чем отличаются каменки и что учитывать при выносной топке.",
+    "excerpt": "Печь выбирают не по общей длине бани и не только по внешнему виду. В двух модулях одинакового размера может быть разный объём парной, высота потолка, площадь остекления и количество поверхностей, которые отбирают тепло. Поэтому сначала определяют характеристики помещения и только потом сравнивают модели оборудования.",
+    "category": "Печи и пар",
+    "date": "",
+    "readTime": 4,
+    "content": "<p>Печь выбирают не по общей длине бани и не только по внешнему виду. В двух модулях одинакового размера может быть разный объём парной, высота потолка, площадь остекления и количество поверхностей, которые отбирают тепло. Поэтому сначала определяют характеристики помещения и только потом сравнивают модели оборудования.</p>\n<h2 id=\"section-1\">Начните с объёма парной</h2>\n<p>Для предварительной оценки измеряют длину, ширину и высоту парной. Полученный объём сравнивают с диапазоном, который указан производителем печи. Но геометрический объём — не единственный параметр. Большое стекло, неутеплённые поверхности, особенности стен и интенсивность воздухообмена могут увеличивать тепловую нагрузку. Производители печей могут предлагать поправки к расчёту — используйте методику конкретной модели.</p>\n<p>Слишком слабая печь будет долго выводить помещение на рабочий режим и работать с повышенной нагрузкой. Избыточная мощность тоже не всегда полезна: воздух может стать слишком горячим раньше, чем прогреются камни и поверхности. Выбирать оборудование с большим запасом «на всякий случай» без проверки объёма и инструкции не стоит.</p>\n<h2 id=\"section-3\">Открытая и закрытая каменка</h2>\n<p>В открытой каменке камни располагаются в доступной чаше или сетке и контактируют с воздухом парной. Воду подают на нагретые камни в пределах, разрешённых производителем. Конструкция обычно удобна для визуального контроля и обслуживания после полного остывания.</p>\n<p>В закрытой каменке камни находятся во внутренней камере. В зависимости от модели вода подаётся через предусмотренное отверстие или распределительное устройство. Некоторые конструкции позволяют нагревать камни до более высокой температуры при умеренном нагреве воздуха, но само название «закрытая» не гарантирует определённый режим. Существуют и комбинированные решения.</p>\n<p>При выборе сравнивайте не только тип каменки, но и допустимую массу камней, устройство подачи воды, режим нагрева и требования к обслуживанию. Не подавайте воду в места, не предусмотренные конструкцией печи.</p>\n<h2 id=\"section-5\">Что означает выносная топка</h2>\n<p>В мобильных банях BANGER корпус печи находится в парной, а топочная дверца может выходить в помывочную или комнату отдыха — в зависимости от планировки. Это позволяет загружать дрова из соседнего помещения и не заносить их в парную. При этом расположение печи, защитных экранов и прохода дымохода должно быть предусмотрено проектом.</p>\n<p>Нельзя переносить печь или менять сторону топки после изготовления без проверки конструкции и требований производителя. Нужно учитывать расстояния до деревянной отделки, защиту прилегающих поверхностей, удобство загрузки и безопасный проход людей.</p>\n<h2 id=\"section-7\">Чугунная или стальная печь</h2>\n<p>Материал корпуса влияет на массу, скорость нагрева, теплоёмкость и конструкцию изделия, но сам по себе не определяет качество пара. Чугунные модели могут быть массивнее и дольше сохранять тепло, стальные — отличаться конструкцией и динамикой прогрева. Сравнивать следует конкретные модели: паспортную мощность, диапазон объёма парной, массу камней, размеры топочного канала, требования к дымоходу и гарантию производителя.</p>\n<p>В клиентском проекте «Скандинавия» 6 × 2,6 м использована чугунная печь «ЭТНА Стандарт 18 Панорама». Это характеристика конкретного индивидуального исполнения, а не автоматическая комплектация всех бань BANGER. В базовом предложении используется печь-каменка «Ермак» с дымоходом; точная модель и состав комплекта должны быть указаны в актуальной спецификации.</p>\n<h2 id=\"section-9\">Что проверить перед заказом</h2>\n<p>До выбора печи нужно знать фактический объём парной, площадь стеклянных поверхностей, тип и расположение топочной дверцы, допустимую массу камней, требования к основанию и защитным экранам, диаметр дымохода и требования к притоку воздуха. Первый запуск и монтаж выполняют по инструкции производителя и с соблюдением применимых требований пожарной безопасности.</p>\n<p>Если есть сомнения в подборе, передайте продавцу печи размеры и планировку парной, а не только название модели бани.</p>\n<h2 id=\"section-11\">Частые вопросы</h2>\n<section class=\"article-faq-item\"><h3 id=\"faq-1\">Можно ли поставить более мощную печь, чтобы быстрее прогревалась баня?</h3><p>Не всегда. Мощность должна соответствовать расчётному объёму и требованиям производителя.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-2\">Где должна стоять печь?</h3><p>Корпус находится в парной, а топочная дверца в проектах BANGER может быть выведена в соседнее помещение.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-3\">Что лучше — открытая или закрытая каменка?</h3><p>Универсального ответа нет. Выбор зависит от модели, режима парения и предпочтений пользователя.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-4\">Входит ли конкретная модель печи в цену бани?</h3><p>Проверяйте спецификацию. Базовая комплектация и индивидуальные замены могут различаться.</p></section>",
+    "toc": [
+      {
+        "id": "section-1",
+        "title": "Начните с объёма парной",
+        "level": 2
+      },
+      {
+        "id": "section-3",
+        "title": "Открытая и закрытая каменка",
+        "level": 2
+      },
+      {
+        "id": "section-5",
+        "title": "Что означает выносная топка",
+        "level": 2
+      },
+      {
+        "id": "section-7",
+        "title": "Чугунная или стальная печь",
+        "level": 2
+      },
+      {
+        "id": "section-9",
+        "title": "Что проверить перед заказом",
+        "level": 2
+      },
+      {
+        "id": "section-11",
+        "title": "Частые вопросы",
+        "level": 2
+      }
+    ],
+    "relatedSlugs": [
+      "dymohod-v-derevyannoy-bane",
+      "otkrytaya-ili-zakrytaya-kamenka",
+      "parovaya-pushka-v-bane"
+    ],
+    "resourceLinks": [
+      {
+        "href": "/katalog/bani",
+        "label": "Подобрать баню и комплектацию"
+      },
+      {
+        "href": "/kontakty#zayavka",
+        "label": "Получить консультацию"
+      },
+      {
+        "href": "/nashi-raboty",
+        "label": "Посмотреть реализованные проекты"
+      }
+    ],
+    "image": "/images/articles/2026-11-26/kak-vybrat-pech-dlya-mobilnoy-bani.webp",
+    "imageAlt": "Корпус печи находится в парной; загрузка дров — через топочный канал из смежного помещения.",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "imageCaption": "3D-визуализация. Корпус печи находится в парной; загрузка дров — через топочный канал из смежного помещения.",
+    "updatedAt": "2026-11-27",
+    "presentation": "comparison"
+  },
+  {
+    "id": "word-12",
+    "slug": "dymohod-v-derevyannoy-bane",
+    "coverImage": "/images/articles/2026-11-26/dymohod-v-derevyannoy-bane.webp",
+    "coverAlt": "Дымоход и потолочный проход: внешний вид не подтверждает правильность скрытой разделки.",
+    "title": "Дымоход в деревянной бане: проход через потолок и кровлю без опасных ошибок",
+    "seoTitle": "Дымоход в деревянной бане: безопасный монтаж и обслуживание | BANGER",
+    "metaDescription": "На что обратить внимание при выборе дымохода, проходе через деревянные конструкции, примыкании к кровле и регулярном осмотре печной системы.",
+    "excerpt": "Дымоход — одна из самых ответственных частей дровяной бани. Он отводит продукты сгорания, работает при высокой температуре и проходит рядом с деревянными элементами. Ошибка в соединении трубы, проходе через потолок или примыкании к кровле может привести не только к задымлению, но и к перегреву конструкций.",
+    "category": "Безопасность",
+    "date": "",
+    "readTime": 4,
+    "content": "<p>Дымоход — одна из самых ответственных частей дровяной бани. Он отводит продукты сгорания, работает при высокой температуре и проходит рядом с деревянными элементами. Ошибка в соединении трубы, проходе через потолок или примыкании к кровле может привести не только к задымлению, но и к перегреву конструкций.</p>\n<p>Внешне аккуратная труба ещё не означает, что скрытые узлы выполнены безопасно. Поэтому дымоход нужно рассматривать как систему, в которой печь, соединительные элементы, проходные узлы, крепления и кровельное примыкание должны быть совместимы между собой.</p>\n<h2 id=\"section-1\">Почему нельзя выбирать элементы случайно</h2>\n<p>Печь имеет собственные требования к диаметру дымохода, высоте, конфигурации и допустимым соединениям. Производитель указывает, какие элементы подходят к модели и как их монтировать. Нельзя произвольно уменьшать диаметр, добавлять лишние повороты или использовать случайные переходники. Это может ухудшить тягу и изменить режим работы печи.</p>\n<p>Утеплённая труба типа «сэндвич» также не отменяет противопожарных требований. Её наружная поверхность может нагреваться, а деревянные элементы рядом требуют предусмотренных расстояний и правильного проходного узла. Конкретные размеры зависят от конструкции дымохода, печи, защитных элементов и действующих требований.</p>\n<h2 id=\"section-3\">Проход через потолок</h2>\n<p>Самое ответственное место — пересечение дымоходом перекрытия с горючими материалами. Здесь должен использоваться предназначенный для конкретной системы проходной узел. Он обеспечивает требуемое расстояние до древесины и исключает контакт горячих частей с отделкой, утеплителем или случайными материалами.</p>\n<p>Обычная монтажная пена, бытовой герметик, кусок минеральной ваты неизвестного назначения или декоративная накладка не заменяют сертифицированный и правильно смонтированный узел. Нельзя закрывать проход так, чтобы невозможно было проверить его состояние. Конструкция должна соответствовать документации изготовителей печи и дымохода.</p>\n<h2 id=\"section-5\">Проход через кровлю</h2>\n<p>В месте выхода трубы через кровлю важно решить две разные задачи. Первая — пожарная безопасность и соблюдение расстояний до деревянных элементов. Вторая — защита кровли от осадков. Кровельное примыкание должно не пропускать воду и учитывать температурные перемещения трубы. Герметизация от дождя не заменяет противопожарную разделку, а противопожарный узел не заменяет водонепроницаемое примыкание.</p>\n<p>Высота трубы, положение относительно кровли, крепление и конфигурация определяются проектом и документацией оборудования. Не следует использовать случайную схему из интернета как монтажный чертёж. Нормативные требования могут обновляться; при проектировании и монтаже нужно учитывать актуальную редакцию применимых документов, в том числе СП 7.13130.2013 с действующими изменениями.</p>\n<h2 id=\"section-7\">Тяга и воздух для горения</h2>\n<p>Печь нуждается в достаточном количестве воздуха. Сильная вытяжка, закрытые приточные отверстия или неправильная организация топки могут нарушить тягу. В банях BANGER корпус печи находится в парной, а топочная дверца может быть выведена в помывочную или комнату отдыха. Поэтому при проектировании учитывают не только дымоход, но и подачу воздуха в помещение, откуда загружают дрова.</p>\n<p>Если дым поступает в помещение, появляется запах гари, нестабильная тяга или сигнализирует датчик угарного газа, топку нужно прекратить, проветрить помещение и обратиться к специалисту. Не пытайтесь исправить проблему самостоятельным изменением трубы или перекрытием вентиляции.</p>\n<h2 id=\"section-9\">Осмотр и обслуживание</h2>\n<p>Печь и дымоход осматривают перед началом сезона и далее с периодичностью, установленной производителем и интенсивностью использования. Следят за целостностью соединений, креплений, следами коррозии, загрязнениями и состоянием проходных узлов. Очистку выполняют по регламенту; если нет опыта или доступа к нужным участкам, работу поручают специалисту.</p>\n<p>Потемнение дерева рядом с дымоходом, трещины, запах перегретой древесины, дым в помещении или ухудшение тяги — повод прекратить эксплуатацию до проверки. Не ждите появления открытого пламени или сильного задымления.</p>\n<h2 id=\"section-11\">Что уточнить при заказе бани</h2>\n<p>Попросите указать модель печи, состав дымохода, проходные элементы, защиту прилегающих поверхностей и порядок обслуживания. Уточните, какие работы выполняет производитель, а какие — монтажная организация на участке. Важно, чтобы ответственность за установку и проверку была определена до начала эксплуатации.</p>\n<h2 id=\"section-13\">Частые вопросы</h2>\n<section class=\"article-faq-item\"><h3 id=\"faq-1\">Можно ли использовать любой сэндвич-дымоход?</h3><p>Нет. Система должна быть совместима с печью и соответствовать условиям монтажа.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-2\">Можно ли уменьшить отступ от дерева, если труба утеплённая?</h3><p>Самостоятельно — нет. Требуемые расстояния определяются документацией системы и действующими противопожарными требованиями.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-3\">Кто должен проверять дымоход?</h3><p>Монтаж и проверку выполняют специалисты, знакомые с требованиями конкретной печи и дымоходной системы.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-4\">Почему важна вентиляция?</h3><p>Печь должна получать воздух для горения. Нарушение притока или сильная вытяжка могут повлиять на тягу.</p></section>",
+    "toc": [
+      {
+        "id": "section-1",
+        "title": "Почему нельзя выбирать элементы случайно",
+        "level": 2
+      },
+      {
+        "id": "section-3",
+        "title": "Проход через потолок",
+        "level": 2
+      },
+      {
+        "id": "section-5",
+        "title": "Проход через кровлю",
+        "level": 2
+      },
+      {
+        "id": "section-7",
+        "title": "Тяга и воздух для горения",
+        "level": 2
+      },
+      {
+        "id": "section-9",
+        "title": "Осмотр и обслуживание",
+        "level": 2
+      },
+      {
+        "id": "section-11",
+        "title": "Что уточнить при заказе бани",
+        "level": 2
+      },
+      {
+        "id": "section-13",
+        "title": "Частые вопросы",
+        "level": 2
+      }
+    ],
+    "relatedSlugs": [
+      "kak-vybrat-pech-dlya-mobilnoy-bani",
+      "elektrika-v-bane"
+    ],
+    "resourceLinks": [
+      {
+        "href": "/katalog/bani",
+        "label": "Подобрать баню и комплектацию"
+      },
+      {
+        "href": "/kontakty#zayavka",
+        "label": "Получить консультацию"
+      },
+      {
+        "href": "/nashi-raboty",
+        "label": "Посмотреть реализованные проекты"
+      }
+    ],
+    "image": "/images/articles/2026-11-26/dymohod-v-derevyannoy-bane.webp",
+    "imageAlt": "Дымоход и потолочный проход: внешний вид не подтверждает правильность скрытой разделки.",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "imageCaption": "3D-визуализация. Дымоход и потолочный проход: внешний вид не подтверждает правильность скрытой разделки.",
+    "updatedAt": "2026-11-27",
+    "presentation": "checklist"
+  },
+  {
+    "id": "word-13",
+    "slug": "elektrika-v-bane",
+    "coverImage": "/images/articles/2026-11-26/elektrika-v-bane.webp",
+    "coverAlt": "Пример освещения деревянной парной; оборудование выбирают по температуре и влажности.",
+    "title": "Электрика в бане: освещение, розетки и защита во влажных помещениях",
+    "seoTitle": "Электрика в мобильной бане: освещение, розетки и безопасность | BANGER",
+    "metaDescription": "Что учитывать при размещении светильников, розеток, бойлера и скрытой проводки в деревянной бане. Почему проект и проверка электрика обязательны.",
+    "excerpt": "Электрика в бане работает в условиях, которые отличаются от обычной комнаты: высокая влажность, перепады температуры, деревянные конструкции и оборудование с заметной потребляемой мощностью. Поэтому недостаточно выбрать красивые светильники и розетки. Нужно заранее определить зоны размещения, тип оборудования, нагрузку на сеть и способы защиты.",
+    "category": "Безопасность",
+    "date": "",
+    "readTime": 4,
+    "content": "<p>Электрика в бане работает в условиях, которые отличаются от обычной комнаты: высокая влажность, перепады температуры, деревянные конструкции и оборудование с заметной потребляемой мощностью. Поэтому недостаточно выбрать красивые светильники и розетки. Нужно заранее определить зоны размещения, тип оборудования, нагрузку на сеть и способы защиты.</p>\n<h2 id=\"section-1\">Разные помещения — разные условия</h2>\n<p>В парной температура значительно меняется по высоте и возле печи. Кабель, светильник и соединительные элементы должны быть рассчитаны на условия конкретного места установки. Обычная бытовая фурнитура не обязательно подходит для горячей зоны. Важно учитывать не только влажность, но и допустимую температуру, расстояние до печи и возможность обслуживания.</p>\n<p>В помывочной оборудование может подвергаться прямому попаданию воды. Здесь учитывают расположение душа, направление брызг, высоту установки и степень защиты корпуса. В комнате отдыха условия мягче, но она остаётся частью деревянного модуля, поэтому кабельные трассы и соединения должны быть выполнены аккуратно и безопасно.</p>\n<h2 id=\"section-3\">Открытая и скрытая электрика</h2>\n<p>В стандартной комплектации BANGER предусмотрена открытая электрика. Такой вариант позволяет видеть трассу и облегчает доступ для осмотра. Скрытая разводка согласовывается отдельно, потому что её нужно предусмотреть до закрытия стен и потолка отделкой.</p>\n<p>Если электрика скрытая, особенно важно заранее определить места светильников, выключателей, розеток, бойлера, подсветки полков и других потребителей. После завершения отделки произвольное сверление и прокладка кабеля могут повредить пароизоляцию, мембраны или деревянные элементы. Все проходки через защитные слои должны быть предусмотрены и герметизированы в соответствии с узлом.</p>\n<h2 id=\"section-5\">Нагрузка и защитные устройства</h2>\n<p>До подключения составляют перечень оборудования: освещение, бойлер, насос, розетки, дополнительные приборы и другие потребители. По этому перечню квалифицированный электрик определяет нагрузку, сечение кабеля, номиналы защитных аппаратов и требования к системе питания. Нельзя выбирать автомат «с запасом» только потому, что прежний отключается. Срабатывание защиты может указывать на перегрузку, повреждение или неправильный подбор оборудования.</p>\n<p>В проекте предусматривают защиту от короткого замыкания и перегрузки, защитное заземление и дифференциальную защиту там, где она требуется применимыми правилами. Конкретные решения зависят от схемы питания, мощности оборудования и условий участка. Подключение должен выполнять квалифицированный специалист, а после монтажа необходимо провести предусмотренные проверки и измерения.</p>\n<h2 id=\"section-7\">Освещение парной и подсветка полков</h2>\n<p>Свет в парной должен быть комфортным, не слепить и не создавать опасности при высокой температуре. Светильники и элементы подсветки выбирают по температурным и влажностным условиям их расположения. Блоки питания, драйверы и соединения нельзя устанавливать в произвольной горячей зоне, если изготовитель оборудования не допускает такой монтаж.</p>\n<p>Подсветка полков — эффектная опция, но её нужно проектировать вместе с конструкцией полков и отделкой. Важно предусмотреть доступ для обслуживания, защиту кабеля от механических повреждений и возможность безопасного отключения.</p>\n<h2 id=\"section-9\">Бойлер и другие мощные приборы</h2>\n<p>Бойлер, насос и дополнительное оборудование влияют на общую нагрузку. Если они предусмотрены индивидуальной комплектацией, их мощность и способ подключения нужно согласовать до изготовления. Нельзя подключать новый прибор к существующей линии без проверки допустимой нагрузки. Особенно важно учитывать, что баня может питаться от сети участка с ограниченной доступной мощностью.</p>\n<h2 id=\"section-11\">Что проверить перед первым использованием</h2>\n<p>Попросите электрика проверить правильность подключения, защитное заземление, работу защитных устройств, состояние кабелей и соответствие оборудования условиям помещений. Обычное включение ламп не заменяет электрических измерений. Получите понятную схему расположения основных точек и инструкции на установленное оборудование.</p>\n<p>Если появляется запах перегретой изоляции, искрение, следы нагрева, потрескивание или повторное срабатывание защиты, отключите питание и не используйте систему до проверки. Не разбирайте электрооборудование под напряжением.</p>\n<h2 id=\"section-13\">Частые вопросы</h2>\n<section class=\"article-faq-item\"><h3 id=\"faq-1\">Можно ли установить обычную розетку в парной?</h3><p>Не следует. Оборудование подбирают по температуре, влажности и требованиям применимых правил; размещение розеток определяет проект.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-2\">Что входит в базовую электрику BANGER?</h3><p>В стандартной комплектации предусмотрена открытая электрика. Скрытая разводка и дополнительные точки согласуются отдельно.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-3\">Можно ли добавить бойлер после доставки?</h3><p>Сначала нужно проверить мощность сети, кабель, защиту и место установки. Лучше согласовать бойлер до изготовления.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-4\">Кто должен подключать баню к электросети?</h3><p>Квалифицированный электрик с проверкой защитных устройств и заземления.</p></section>",
+    "toc": [
+      {
+        "id": "section-1",
+        "title": "Разные помещения — разные условия",
+        "level": 2
+      },
+      {
+        "id": "section-3",
+        "title": "Открытая и скрытая электрика",
+        "level": 2
+      },
+      {
+        "id": "section-5",
+        "title": "Нагрузка и защитные устройства",
+        "level": 2
+      },
+      {
+        "id": "section-7",
+        "title": "Освещение парной и подсветка полков",
+        "level": 2
+      },
+      {
+        "id": "section-9",
+        "title": "Бойлер и другие мощные приборы",
+        "level": 2
+      },
+      {
+        "id": "section-11",
+        "title": "Что проверить перед первым использованием",
+        "level": 2
+      },
+      {
+        "id": "section-13",
+        "title": "Частые вопросы",
+        "level": 2
+      }
+    ],
+    "relatedSlugs": [
+      "voda-i-boyler-v-mobilnoy-bane",
+      "kak-prinyat-mobilnuyu-banyu"
+    ],
+    "resourceLinks": [
+      {
+        "href": "/katalog/bani",
+        "label": "Подобрать баню и комплектацию"
+      },
+      {
+        "href": "/kontakty#zayavka",
+        "label": "Получить консультацию"
+      },
+      {
+        "href": "/nashi-raboty",
+        "label": "Посмотреть реализованные проекты"
+      }
+    ],
+    "image": "/images/articles/2026-11-26/elektrika-v-bane.webp",
+    "imageAlt": "Пример освещения деревянной парной; оборудование выбирают по температуре и влажности.",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "imageCaption": "3D-визуализация. Пример освещения деревянной парной; оборудование выбирают по температуре и влажности.",
+    "updatedAt": "2026-11-27",
+    "presentation": "checklist"
+  },
+  {
+    "id": "word-14",
+    "slug": "voda-i-boyler-v-mobilnoy-bane",
+    "coverImage": "/images/articles/2026-11-26/voda-i-boyler-v-mobilnoy-bane.webp",
+    "coverAlt": "Душевая зона мобильной бани; ввод воды, нагрев и слив согласовывают при заказе.",
+    "title": "Вода, душ и бойлер в мобильной бане: подвод, нагрев и зимняя защита",
+    "seoTitle": "Вода и бойлер в мобильной бане: душ, нагрев и слив системы | BANGER",
+    "metaDescription": "Как спланировать подвод воды, выбрать бойлер, организовать душ и подготовить систему к зимнему простою.",
+    "excerpt": "Душ и горячая вода делают мобильную баню удобнее для регулярного использования. Но водоснабжение — это не только бойлер и смеситель. Нужно заранее продумать источник воды, давление, нагрев, разводку, слив и возможность полностью опорожнить систему в холодный период. Если хотя бы один участок останется заполненным водой и промёрзнет, можно получить повреждение труб, арматуры или самого оборудования.",
+    "category": "Инженерные системы",
+    "date": "",
+    "readTime": 4,
+    "content": "<p>Душ и горячая вода делают мобильную баню удобнее для регулярного использования. Но водоснабжение — это не только бойлер и смеситель. Нужно заранее продумать источник воды, давление, нагрев, разводку, слив и возможность полностью опорожнить систему в холодный период. Если хотя бы один участок останется заполненным водой и промёрзнет, можно получить повреждение труб, арматуры или самого оборудования.</p>\n<h2 id=\"section-1\">Откуда поступает вода</h2>\n<p>Источник зависит от участка: это может быть существующая система дома, скважина, колодец или отдельная ёмкость. До проектирования важно знать доступное давление, качество воды, сезонность подачи и расстояние до бани. Если вода подаётся насосом, учитывают его характеристики и место установки. Если давление нестабильно, может потребоваться дополнительное оборудование, но его подбирают по параметрам конкретной системы.</p>\n<p>Не следует прокладывать трубы так, чтобы соединения оказались недоступны для осмотра. Запорные краны, фильтры, сливные точки и обслуживаемые элементы должны оставаться доступными. Трассы согласуют с расположением печи, дымохода, электрики и конструктивных элементов.</p>\n<h2 id=\"section-3\">Как выбрать бойлер</h2>\n<p>Накопительный бойлер нагревает запас воды и отдаёт её по мере использования. Объём выбирают по числу пользователей, расходу душа, температуре входящей воды и привычному сценарию посещения. Больший бак занимает больше места, добавляет вес и требует надёжного крепления. Также учитывают мощность нагревательного элемента и доступную электрическую мощность участка.</p>\n<p>Проточный водонагреватель работает иначе: он нагревает воду во время прохождения через прибор и может предъявлять более высокие требования к электросети. Нельзя выбирать оборудование только по цене или внешнему виду. Сравните паспортные параметры, требования к подключению и условия обслуживания.</p>\n<p>Бак для воды над печью и электрический бойлер — разные решения. Они не взаимозаменяемы автоматически и могут иметь разный порядок наполнения, нагрева и слива. В спецификации должно быть понятно, какое именно оборудование входит в заказ.</p>\n<h2 id=\"section-5\">Душ и мокрая зона</h2>\n<p>В помывочной важно согласовать расположение душа, смесителя, полок для принадлежностей и водосборной поверхности. Вода должна попадать на предусмотренный пол и уходить через трап или другую систему отвода. Отделка мокрой зоны, примыкания и гидроизоляция должны соответствовать выбранному решению. Нельзя допускать, чтобы вода регулярно затекала за отделку или к деревянным элементам пола.</p>\n<p>Если предусмотрен проливной пол, уточните, где находится трап, как к нему получить доступ и куда уходит сток. Слив должен быть согласован с условиями участка и местными требованиями. Самовольный вывод воды под баню может привести к переувлажнению грунта и проблемам с основанием.</p>\n<h2 id=\"section-7\">Зимняя эксплуатация: вода должна иметь возможность уйти</h2>\n<p>Если баня зимой остаётся без отопления, вода в трубах, смесителе, фильтрах, бойлере и трапе может замёрзнуть. Утепление труб лишь замедляет охлаждение и не гарантирует защиту при длительном морозе. Греющий кабель, если он предусмотрен, должен соответствовать условиям монтажа и безопасно подключаться.</p>\n<p>Порядок слива зависит от конструкции каждого прибора. Некоторые бойлеры требуют определённой последовательности отключения, охлаждения и опорожнения. Не открывайте сливные соединения под давлением и не запускайте пустой нагреватель. Перед повторным включением накопительного бойлера убедитесь, что он заполнен водой согласно инструкции.</p>\n<h2 id=\"section-9\">Что согласовать с BANGER до изготовления</h2>\n<p>Заранее определите источник воды, место ввода, расположение бойлера, его объём и мощность, точки душа, способ отвода стоков и сценарий зимнего простоя. Эти решения влияют на планировку, отделку и электрику. Чем позже они принимаются, тем больше вероятность переделок.</p>\n<h3 id=\"subsection-1\">Частые вопросы</h3>\n<section class=\"article-faq-item\"><h3 id=\"faq-1\">Какой бойлер выбрать для небольшой бани?</h3><p>Объём зависит от количества пользователей и расхода воды. Подбирать его нужно вместе с доступной электрической мощностью.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-2\">Можно ли оставить воду в трубах зимой?</h3><p>Только если система специально рассчитана на такой режим и поддерживается нужная температура. В неотапливаемой бане обычно требуется слив по инструкции.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-3\">Бак над печью заменяет бойлер?</h3><p>Это разные системы. Выбор зависит от комплектации и того, как вы планируете пользоваться горячей водой.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-4\">Кто подключает воду и слив на участке?</h3><p>Объём работ и ответственность сторон должны быть зафиксированы в договоре и спецификации.</p></section>",
+    "toc": [
+      {
+        "id": "section-1",
+        "title": "Откуда поступает вода",
+        "level": 2
+      },
+      {
+        "id": "section-3",
+        "title": "Как выбрать бойлер",
+        "level": 2
+      },
+      {
+        "id": "section-5",
+        "title": "Душ и мокрая зона",
+        "level": 2
+      },
+      {
+        "id": "section-7",
+        "title": "Зимняя эксплуатация: вода должна иметь возможность уйти",
+        "level": 2
+      },
+      {
+        "id": "section-9",
+        "title": "Что согласовать с BANGER до изготовления",
+        "level": 2
+      },
+      {
+        "id": "subsection-1",
+        "title": "Частые вопросы",
+        "level": 3
+      }
+    ],
+    "relatedSlugs": [
+      "pol-i-sliv-v-bane",
+      "ventilyatsiya-mobilnoy-bani"
+    ],
+    "resourceLinks": [
+      {
+        "href": "/katalog/bani",
+        "label": "Подобрать баню и комплектацию"
+      },
+      {
+        "href": "/kontakty#zayavka",
+        "label": "Получить консультацию"
+      },
+      {
+        "href": "/nashi-raboty",
+        "label": "Посмотреть реализованные проекты"
+      }
+    ],
+    "image": "/images/articles/2026-11-26/voda-i-boyler-v-mobilnoy-bane.webp",
+    "imageAlt": "Душевая зона мобильной бани; ввод воды, нагрев и слив согласовывают при заказе.",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "imageCaption": "3D-визуализация. Душевая зона мобильной бани; ввод воды, нагрев и слив согласовывают при заказе.",
+    "updatedAt": "2026-11-27",
+    "presentation": "process"
+  },
+  {
+    "id": "word-15",
+    "slug": "otdelka-parnoy-i-polki",
+    "coverImage": "/images/articles/2026-11-26/otdelka-parnoy-i-polki.webp",
+    "coverAlt": "Деревянная вагонка и полки; породу древесины и размеры подбирают под проект.",
+    "title": "Отделка парной и полки: осина, липа, удобство и уход",
+    "seoTitle": "Отделка парной и полки: осина, липа и правильный уход | BANGER",
+    "metaDescription": "Как выбрать древесину для парной и полков, чем отличаются осина и липа, что важно в обработке, крепеже, эргономике и ежедневном уходе.",
+    "excerpt": "Парная — помещение, где отделка постоянно испытывает действие высокой температуры, влажности и контакта с человеком. Поэтому материал выбирают не только по цвету и рисунку. Важны гладкость поверхности, отсутствие опасных дефектов, стабильность древесины, удобство уборки и безопасность покрытия при нагреве.",
+    "category": "Материалы",
+    "date": "",
+    "readTime": 4,
+    "content": "<p>Парная — помещение, где отделка постоянно испытывает действие высокой температуры, влажности и контакта с человеком. Поэтому материал выбирают не только по цвету и рисунку. Важны гладкость поверхности, отсутствие опасных дефектов, стабильность древесины, удобство уборки и безопасность покрытия при нагреве.</p>\n<h2 id=\"section-1\">Почему для парной выбирают отдельную древесину</h2>\n<p>Для стен и потолка парной используют древесину, подходящую для переменных температур и влажности. В стандартной комплектации BANGER парная отделывается осиной класса А, а полки базового исполнения также выполняются из осины. В других помещениях применяется хвойная вагонка.</p>\n<p>Осина имеет спокойную светлую текстуру и обычно не содержит характерных для многих хвойных пород смоляных карманов. Липа ценится за мягкий рисунок и приятный оттенок. Но ни одна порода не освобождает от необходимости правильной сушки, обработки поверхности и ухода. Для полков особенно важны гладкие кромки, отсутствие заноз и надёжное крепление.</p>\n<p>В индивидуальной клиентской «Скандинавии» 6 × 2,6 м использована вагонка из липы класса АВ с естественными узорами, липовые полки и выдвижная лавочка. Это пример персональной комплектации. Он не означает, что липа класса АВ автоматически входит в базовую комплектацию всех моделей.</p>\n<h2 id=\"section-3\">Чем отличаются вагонка и полки</h2>\n<p>Вагонка образует облицовку стен и потолка. Для неё важны геометрия профиля, качество лицевой поверхности, стыки и возможность древесины работать при изменении влажности. Полки испытывают нагрузку от веса человека, поэтому к их конструкции предъявляются дополнительные требования: прочность опор, устойчивость, отсутствие острых кромок, безопасные зазоры и удобная высота.</p>\n<p>Нельзя оценивать полок только по породе доски. Важны толщина и ширина элементов, схема опирания, крепёж и качество сборки. Полок должен выдерживать предусмотренную нагрузку без заметного расшатывания. Крепёж не должен выступать в местах контакта с телом или создавать риск ожога при нагреве.</p>\n<h2 id=\"section-5\">Как выбрать планировку полков</h2>\n<p>Количество уровней, ширина и расположение полков зависят от размеров парной, положения печи, двери и проходов. Слишком узкая площадка неудобна для отдыха, а чрезмерно широкая может затруднять перемещение и уборку. Нужно заранее определить, как люди будут заходить в парную, где размещаются ковши и веники и как безопасно обходить печь.</p>\n<p>Если планируется выдвижная лавочка или переставной элемент, проверьте, где он хранится, насколько устойчив и не мешает ли проходу. Все дополнительные элементы лучше согласовать до изготовления, чтобы крепления и размеры соответствовали планировке.</p>\n<h2 id=\"section-7\">Обработка древесины: не любое покрытие подходит</h2>\n<p>Не используйте в парной обычный мебельный лак или случайный антисептик. Средство должно быть прямо разрешено изготовителем для конкретной поверхности и температурного режима. Для полков особенно важно подтверждение, что состав допускается на поверхностях, контактирующих с кожей. Соблюдайте расход, время высыхания и порядок ввода помещения в эксплуатацию.</p>\n<p>Часто лучший уход начинается не с пропитки, а с правильной просушки. После посещения уберите воду, проветрите помещение и не оставляйте мокрые полотенца на полках. Если появились стойкие пятна или запах, сначала выясните причину увлажнения.</p>\n<h2 id=\"section-9\">Как ухаживать за полками</h2>\n<p>Используйте чистую подстилку или полотенце, чтобы уменьшить прямой контакт кожи с поверхностью и облегчить уборку. После использования удаляйте капли воды и загрязнения мягким способом, подходящим для древесины. Не применяйте агрессивную бытовую химию без проверки совместимости. Периодически осматривайте крепёж, кромки и места, где может задерживаться влага.</p>\n<h3 id=\"subsection-1\">Частые вопросы</h3>\n<section class=\"article-faq-item\"><h3 id=\"faq-1\">Что лучше для парной — осина или липа?</h3><p>Обе породы применяются в парных. Выбор зависит от внешнего вида, доступности материала, качества обработки и требований к уходу.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-2\">Почему в базовой комплектации BANGER осина?</h3><p>Это утверждённое стандартное исполнение парной и полков. Другие материалы могут согласовываться индивидуально.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-3\">Можно ли покрыть полки лаком?</h3><p>Только если производитель состава прямо допускает его применение на полках в условиях парной. Обычный интерьерный лак для этого не подходит.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-4\">Что означает класс АВ?</h3><p>Это обозначение сорта внешнего вида по правилам поставщика материала; оно не заменяет оценку прочности и качества изготовления полка.</p></section>",
+    "toc": [
+      {
+        "id": "section-1",
+        "title": "Почему для парной выбирают отдельную древесину",
+        "level": 2
+      },
+      {
+        "id": "section-3",
+        "title": "Чем отличаются вагонка и полки",
+        "level": 2
+      },
+      {
+        "id": "section-5",
+        "title": "Как выбрать планировку полков",
+        "level": 2
+      },
+      {
+        "id": "section-7",
+        "title": "Обработка древесины: не любое покрытие подходит",
+        "level": 2
+      },
+      {
+        "id": "section-9",
+        "title": "Как ухаживать за полками",
+        "level": 2
+      },
+      {
+        "id": "subsection-1",
+        "title": "Частые вопросы",
+        "level": 3
+      }
+    ],
+    "relatedSlugs": [
+      "obrabotka-drevesiny-neomid-v-bane",
+      "uhod-za-mobilnoy-baney"
+    ],
+    "resourceLinks": [
+      {
+        "href": "/katalog/bani",
+        "label": "Подобрать баню и комплектацию"
+      },
+      {
+        "href": "/kontakty#zayavka",
+        "label": "Получить консультацию"
+      },
+      {
+        "href": "/nashi-raboty",
+        "label": "Посмотреть реализованные проекты"
+      }
+    ],
+    "image": "/images/articles/2026-11-26/otdelka-parnoy-i-polki.webp",
+    "imageAlt": "Деревянная вагонка и полки; породу древесины и размеры подбирают под проект.",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "imageCaption": "3D-визуализация. Деревянная вагонка и полки; породу древесины и размеры подбирают под проект.",
+    "updatedAt": "2026-11-27",
+    "presentation": "reference"
+  },
+  {
+    "id": "word-16",
+    "slug": "okna-i-dveri-v-bane",
+    "coverImage": "/images/articles/2026-11-26/okna-i-dveri-v-bane.webp",
+    "coverAlt": "Наружные окна и входная дверь — часть теплового контура бани.",
+    "title": "Окна и двери в бане: остекление, ламинация и сохранение тепла",
+    "seoTitle": "Окна и двери в мобильной бане: остекление, ламинация и тепло | BANGER",
+    "metaDescription": "Как выбрать окна, наружную дверь и стеклянную дверь парной, что учитывать при панорамном остеклении, конденсате и индивидуальном цвете.",
+    "excerpt": "Окна и двери сильно влияют на внешний вид мобильной бани. Панорамное остекление делает комнату отдыха светлее, стеклянная дверь визуально расширяет парную, а ламинация помогает связать окна с фасадом. Но кроме дизайна нужно учитывать теплоизоляцию, влажность, температурные перепады, герметичность и безопасность фурнитуры.",
+    "category": "Материалы",
+    "date": "",
+    "readTime": 3,
+    "content": "<p>Окна и двери сильно влияют на внешний вид мобильной бани. Панорамное остекление делает комнату отдыха светлее, стеклянная дверь визуально расширяет парную, а ламинация помогает связать окна с фасадом. Но кроме дизайна нужно учитывать теплоизоляцию, влажность, температурные перепады, герметичность и безопасность фурнитуры.</p>\n<h2 id=\"section-1\">Окна: размер и расположение важнее одного цвета</h2>\n<p>В стандартной комплектации BANGER предусмотрены белые окна и двери по планировке. Цветная ламинация, тонировка, панорамное остекление и нестандартные размеры согласуются отдельно. Большое окно может стать главным элементом интерьера, но увеличивает площадь остекления и влияет на тепловой баланс помещения.</p>\n<p>При выборе обращайте внимание на профиль, стеклопакет, уплотнители и качество монтажа. Даже хороший оконный блок не обеспечит комфорт, если примыкание к стене продувается или пропускает воду. Откосы и наружные отливы должны защищать узел от осадков. Для индивидуальных проектов расположение окон нужно согласовать до сборки каркаса: изменение проёма после изготовления может затронуть конструкцию.</p>\n<h2 id=\"section-3\">Панорамная дверь и приватность</h2>\n<p>Панорамная входная дверь может визуально объединить баню с участком и дать больше естественного света. При выборе учитывают не только оттенок стекла, но и то, как помещение будет выглядеть вечером при включённом освещении. Тонировка не всегда гарантирует приватность: при ярком свете внутри силуэты могут быть заметны снаружи.</p>\n<p>В клиентском проекте «Скандинавия» 6 × 2,6 м была установлена панорамная входная дверь с ламинацией и тонировкой. Это индивидуальное решение. Цвет и степень затемнения на экране или рендере могут отличаться от реального образца, поэтому перед изготовлением полезно согласовать материал и цвет по физическому образцу.</p>\n<h2 id=\"section-5\">Дверь парной — отдельный тип изделия</h2>\n<p>Дверь в парную работает при повышенной температуре и влажности. Если выбрана стеклянная модель, она должна быть предназначена для сауны или бани, иметь подходящее безопасное стекло и фурнитуру. Важны отсутствие острых кромок, надёжность петель и возможность быстро выйти из помещения. Запирание не должно мешать безопасному выходу.</p>\n<p>Наружную ПВХ-дверь, межкомнатную дверь и специализированную дверь парной нельзя считать взаимозаменяемыми. У них разные условия эксплуатации. Дверь парной выбирают вместе с планировкой, направлением открывания, расположением печи и проходом.</p>\n<h2 id=\"section-7\">Конденсат на стекле</h2>\n<p>После парения стекло может запотевать из-за контакта влажного воздуха с более холодной поверхностью. Кратковременный конденсат сам по себе не означает дефект окна. Но если вода постоянно скапливается на откосах, стекает в примыкания или остаётся на деревянных элементах, нужно проверить вентиляцию и качество монтажа.</p>\n<p>После использования удаляйте излишнюю влагу и просушивайте помещение. Не пытайтесь решить проблему конденсата только заменой стеклопакета: причина может быть в воздухообмене, температуре поверхности или негерметичном узле.</p>\n<h2 id=\"section-9\">Цвета и ламинация: что согласовать заранее</h2>\n<p>Код RAL помогает обозначить желаемый оттенок, но разные материалы могут визуально отличаться даже при одинаковом номере цвета. Профиль окна, металлический наличник, дверь и профлист имеют разные фактуры и степень блеска. Поэтому итоговый вид лучше согласовать по образцам. Если нужной ламинации нет в ассортименте поставщика, необходимо выбрать доступный вариант до производства, а не рассчитывать на точное совпадение с рендером.</p>\n<h3 id=\"subsection-1\">Частые вопросы</h3>\n<section class=\"article-faq-item\"><h3 id=\"faq-1\">Входит ли ламинация в стандартную цену?</h3><p>Нет, цветные варианты и нестандартное остекление согласуются отдельно.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-2\">Можно ли установить большое панорамное окно?</h3><p>Возможность зависит от планировки, конструкции стены, теплопотерь и доступных изделий. Решение нужно согласовать до изготовления.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-3\">Почему запотевает дверь парной?</h3><p>Это может быть нормальным кратковременным явлением после парения. Постоянная влага на откосах требует проверки вентиляции и примыканий.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-4\">Подойдёт ли обычная стеклянная дверь?</h3><p>Для парной нужна дверь, предназначенная для соответствующих температурных и влажностных условий.</p></section>",
+    "toc": [
+      {
+        "id": "section-1",
+        "title": "Окна: размер и расположение важнее одного цвета",
+        "level": 2
+      },
+      {
+        "id": "section-3",
+        "title": "Панорамная дверь и приватность",
+        "level": 2
+      },
+      {
+        "id": "section-5",
+        "title": "Дверь парной — отдельный тип изделия",
+        "level": 2
+      },
+      {
+        "id": "section-7",
+        "title": "Конденсат на стекле",
+        "level": 2
+      },
+      {
+        "id": "section-9",
+        "title": "Цвета и ламинация: что согласовать заранее",
+        "level": 2
+      },
+      {
+        "id": "subsection-1",
+        "title": "Частые вопросы",
+        "level": 3
+      }
+    ],
+    "relatedSlugs": [
+      "fasad-mobilnoy-bani",
+      "materialy-dlya-mobilnoy-bani"
+    ],
+    "resourceLinks": [
+      {
+        "href": "/katalog/bani",
+        "label": "Подобрать баню и комплектацию"
+      },
+      {
+        "href": "/kontakty#zayavka",
+        "label": "Получить консультацию"
+      },
+      {
+        "href": "/nashi-raboty",
+        "label": "Посмотреть реализованные проекты"
+      }
+    ],
+    "image": "/images/articles/2026-11-26/okna-i-dveri-v-bane.webp",
+    "imageAlt": "Наружные окна и входная дверь — часть теплового контура бани.",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "imageCaption": "3D-визуализация. Наружные окна и входная дверь — часть теплового контура бани.",
+    "updatedAt": "2026-11-27",
+    "presentation": "anatomy"
+  },
+  {
+    "id": "word-17",
+    "slug": "fasad-mobilnoy-bani",
+    "coverImage": "/images/articles/2026-11-26/fasad-mobilnoy-bani.webp",
+    "coverAlt": "Деревянная облицовка и графитовые элементы фасада.",
+    "title": "Фасад мобильной бани: древесина, планкен, цвет и защита от погоды",
+    "seoTitle": "Фасад мобильной бани: дерево, планкен и защита от погоды | BANGER",
+    "metaDescription": "Чем отличаются имитация бруса, планкен и блок-хаус, как выбрать цвет, защитить торцы и примыкания и ухаживать за деревянной облицовкой.",
+    "excerpt": "Фасад задаёт характер мобильной бани, но его задача не только эстетическая. Наружная древесина постоянно испытывает воздействие солнца, дождя, снега и изменения влажности. Даже качественная доска требует правильно устроенных примыканий, подходящего покрытия и регулярного осмотра. Красивый цвет не компенсирует отсутствие защиты от воды и продувания.",
+    "category": "Материалы",
+    "date": "",
+    "readTime": 4,
+    "content": "<p>Фасад задаёт характер мобильной бани, но его задача не только эстетическая. Наружная древесина постоянно испытывает воздействие солнца, дождя, снега и изменения влажности. Даже качественная доска требует правильно устроенных примыканий, подходящего покрытия и регулярного осмотра. Красивый цвет не компенсирует отсутствие защиты от воды и продувания.</p>\n<h2 id=\"section-1\">Имитация бруса, планкен и блок-хаус</h2>\n<p>В базовой комплектации каркасных моделей BANGER применяется имитация бруса. Её профиль создаёт выразительные горизонтальные линии и визуально напоминает стену из массивного бруса. При этом за облицовкой находится каркасная конструкция с утеплением и защитными слоями.</p>\n<p>Планкен имеет другой профиль и может создавать более современный фасад с выраженными теневыми линиями. Блок-хаус имитирует поверхность бревенчатой стены. Это разные виды облицовки, и у каждого свои требования к креплению, зазорам, торцам и отводу воды. Нельзя заменить один профиль другим, сохранив все детали монтажа без проверки.</p>\n<h2 id=\"section-3\">Почему важен фасадный узел</h2>\n<p>За наружной облицовкой располагаются защитные слои стены. В зависимости от принятой фасадной системы может предусматриваться вентилируемая прослойка, которая помогает удалять влагу за облицовкой. Её задача — не вентиляция парной, а работа наружной стороны ограждающей конструкции.</p>\n<p>Нужно учитывать нижний торец фасада, углы, места примыкания к кровле, наличники, окна и двери. Вода не должна задерживаться на горизонтальных полках или затекать за облицовку. Свесы крыши, отливы и корректно выполненные примыкания уменьшают воздействие осадков на наиболее уязвимые участки.</p>\n<p>Крепёж выбирают с учётом наружных условий и совместимости с древесиной. Если материал крепления подвержен коррозии или установлен неправильно, на фасаде могут появиться потёки и ослабление соединений.</p>\n<h2 id=\"section-5\">Цвет и защита древесины</h2>\n<p>Тонирующие покрытия подчёркивают природный рисунок дерева, а укрывные составы дают более равномерный цвет. Итоговый оттенок зависит от породы, подготовки доски, числа слоёв, партии материала и освещения. Один и тот же цвет на экране, на образце и на готовом фасаде может выглядеть по-разному.</p>\n<p>Для современных проектов BANGER часто рассматриваются сочетания натурального дерева и графитовых элементов. Например, фасад в тёплом оттенке дерева может сочетаться с тёмной кровлей, наличниками и наружными светильниками. Но точное сочетание лучше утверждать по образцам: окна, двери, металл и окрашенная древесина имеют разную фактуру и блеск.</p>\n<p>Покрытие должно быть предназначено для наружной эксплуатации и совместимо с основанием. Соблюдайте инструкцию по подготовке, расходу и обновлению. Не наносите фасадный состав на внутренние поверхности парной, если производитель не разрешает такое применение.</p>\n<h2 id=\"section-7\">Как ухаживать за фасадом</h2>\n<p>Осматривайте фасад после зимы и сезона дождей. Особое внимание уделяйте нижним торцам, местам рядом с отливами, наличникам, углам и участкам под свесом. Если покрытие выцвело или стало разрушаться, сначала определите причину и подготовьте поверхность по инструкции изготовителя состава. Не закрывайте свежей краской участки с постоянным увлажнением, пока не устранён источник воды.</p>\n<p>Периодичность обновления зависит от ориентации фасада, интенсивности солнца, количества осадков, типа покрытия и качества подготовки. Южная и западная стороны могут стареть быстрее из-за солнца и дождя.</p>\n<h2 id=\"section-9\">Что согласовать до изготовления</h2>\n<p>Перед заказом определите тип облицовки, цвет, фактуру, цвет кровли, наличников, окон и дверей, а также наличие наружного освещения. Если выбирается нестандартный фасад, уточните, как он влияет на конструкцию и стоимость. Зафиксируйте согласованный вариант в спецификации и, по возможности, утвердите выкраску на реальном образце.</p>\n<h3 id=\"subsection-1\">Частые вопросы</h3>\n<section class=\"article-faq-item\"><h3 id=\"faq-1\">Планкен входит в базовую комплектацию?</h3><p>Базовый вариант BANGER — имитация бруса. Планкен и другие профили обсуждаются как индивидуальное исполнение.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-2\">Можно ли сделать фасад графитовым?</h3><p>Цветное исполнение можно согласовать с учётом доступных покрытий и образцов.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-3\">Нужно ли красить фасад каждый год?</h3><p>Нет универсального интервала. Он зависит от покрытия, стороны света и состояния древесины.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-4\">Фасадный вентзазор сушит парную?</h3><p>Нет. Он относится к наружной фасадной системе и не заменяет вентиляцию внутренних помещений.</p></section>",
+    "toc": [
+      {
+        "id": "section-1",
+        "title": "Имитация бруса, планкен и блок-хаус",
+        "level": 2
+      },
+      {
+        "id": "section-3",
+        "title": "Почему важен фасадный узел",
+        "level": 2
+      },
+      {
+        "id": "section-5",
+        "title": "Цвет и защита древесины",
+        "level": 2
+      },
+      {
+        "id": "section-7",
+        "title": "Как ухаживать за фасадом",
+        "level": 2
+      },
+      {
+        "id": "section-9",
+        "title": "Что согласовать до изготовления",
+        "level": 2
+      },
+      {
+        "id": "subsection-1",
+        "title": "Частые вопросы",
+        "level": 3
+      }
+    ],
+    "relatedSlugs": [
+      "obrabotka-drevesiny-neomid-v-bane",
+      "okna-i-dveri-v-bane"
+    ],
+    "resourceLinks": [
+      {
+        "href": "/katalog/bani",
+        "label": "Подобрать баню и комплектацию"
+      },
+      {
+        "href": "/kontakty#zayavka",
+        "label": "Получить консультацию"
+      },
+      {
+        "href": "/nashi-raboty",
+        "label": "Посмотреть реализованные проекты"
+      }
+    ],
+    "image": "/images/articles/2026-11-26/fasad-mobilnoy-bani.webp",
+    "imageAlt": "Деревянная облицовка и графитовые элементы фасада.",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "imageCaption": "3D-визуализация. Деревянная облицовка и графитовые элементы фасада.",
+    "updatedAt": "2026-11-27",
+    "presentation": "immersive"
+  },
+  {
+    "id": "word-18",
+    "slug": "dostavka-i-ustanovka-mobilnoy-bani",
+    "coverImage": "/images/articles/2026-11-26/dostavka-i-ustanovka-mobilnoy-bani.webp",
+    "coverAlt": "Готовая каркасная баня на участке после установки — иллюстрация результата монтажа.",
+    "title": "Как доставляют и устанавливают готовую мобильную баню: что происходит в день монтажа",
+    "seoTitle": "Доставка и установка мобильной бани: этапы монтажа на участке | BANGER",
+    "metaDescription": "Как готовую каркасную баню перевозят на участок, что проверяют перед разгрузкой, зачем нужен подготовленный фундамент и что входит в завершение установки.",
+    "excerpt": "Главное отличие мобильной бани от строительства на участке в том, что большая часть работ выполняется заранее. Заказчик согласует планировку и комплектацию, производитель изготавливает готовый модуль, а затем его перевозят на объект и устанавливают на подготовленное основание. Это не баня на колёсах и не прицеп: готовое изделие доставляется транспортом и размещается на фундаменте участка.",
+    "category": "Монтаж",
+    "date": "",
+    "readTime": 4,
+    "content": "<p>Главное отличие мобильной бани от строительства на участке в том, что большая часть работ выполняется заранее. Заказчик согласует планировку и комплектацию, производитель изготавливает готовый модуль, а затем его перевозят на объект и устанавливают на подготовленное основание. Это не баня на колёсах и не прицеп: готовое изделие доставляется транспортом и размещается на фундаменте участка.</p>\n<p>Чтобы день монтажа прошёл без неожиданностей, условия доставки нужно согласовать заранее. Важны не только габариты бани, но и маршрут, подъезд, состояние грунта, место для техники и готовность основания.</p>\n<h2 id=\"section-1\">Что проверяют до отправки</h2>\n<p>Перед доставкой уточняют фактические габариты и массу модуля, особенности маршрута и условия разгрузки. Важно знать ширину ворот, высоту проездов, радиусы поворотов, наличие низких проводов, деревьев и навесов. Если подъезд узкий или участок имеет сложный рельеф, производителю нужно сообщить об этом до отправки.</p>\n<p>Отдельно проверяют готовность фундамента. Опоры должны соответствовать согласованной схеме, а отметки и расположение — рабочему чертежу конкретной модели. Если основание готовила сторонняя организация, его желательно принять заранее, чтобы не обнаружить отклонения уже во время разгрузки.</p>\n<p>Также согласуют способ подъёма. Возможность использования крана зависит от массы модуля, вылета стрелы, грузоподъёмности техники, места установки опор и несущей способности грунта. Эти параметры оценивает специалист по подъёмным работам. Нельзя назначать место крана только по фотографии или проводить подъём рядом с линиями электропередачи без соблюдения требований безопасности.</p>\n<h2 id=\"section-3\">Как проходит разгрузка</h2>\n<p>Перед подъёмом освобождают рабочую зону и ограничивают доступ посторонних. Модуль поднимают за предусмотренные производителем точки с подходящим грузозахватным оборудованием. Способ строповки, положение строп и последовательность перемещения определяют специалисты с учётом конструкции изделия и массы.</p>\n<p>Во время подъёма люди не должны находиться под грузом или в опасной зоне. Нельзя пытаться удерживать модуль руками, проходить под стрелой или самостоятельно менять положение строп. Все команды крановщику подаёт назначенный ответственный специалист.</p>\n<p>После перемещения баню устанавливают на подготовленные опоры. Проверяют положение модуля, соответствие опорам и отсутствие заметного перекоса. Крепление к основанию выполняют в соответствии с предусмотренным решением.</p>\n<h2 id=\"section-5\">Что проверяют после установки</h2>\n<p>После размещения осматривают наружную отделку, кровлю, окна, двери и доступные элементы основания. Внутри сверяют планировку и комплектацию: расположение помещений, полков, светильников, розеток, печи и дополнительных опций. Если в заказе предусмотрены проливные полы, трап или сухой затвор, проверяют доступность узлов и согласованный порядок обслуживания.</p>\n<p>Подключение воды, канализации и электричества выполняют в объёме, указанном в договоре. Установка модуля на фундамент не означает автоматическое подключение всех коммуникаций. Если часть работ выполняет заказчик или сторонний подрядчик, это нужно согласовать до доставки.</p>\n<p>Печь и дымоход проверяют по документации изготовителей и требованиям монтажа. Электрическую часть должен проверить квалифицированный специалист. Первый запуск печи проводят по инструкции, а не сразу после разгрузки без проверки оборудования.</p>\n<h2 id=\"section-7\">Что подготовить заказчику</h2>\n<p>До приезда бригады:\n- освободите подъезд и место установки;\n- проверьте готовность фундамента по чертежу;\n- уберите предметы, мешающие работе техники;\n- согласуйте место установки крана и рабочую зону;\n- сообщите о проводах, деревьях и ограничениях по высоте;\n- подготовьте точки подключения коммуникаций, если это входит в ваш объём работ;\n- назначьте человека, который будет присутствовать на участке и принимать результат.</p>\n<h2 id=\"section-9\">Почему подготовка важна</h2>\n<p>Неподготовленный подъезд может потребовать другой техники или переноса даты. Неготовый фундамент задерживает установку. Неучтённые провода и деревья могут сделать подъём невозможным или небезопасным. Большинство таких проблем решается заранее, если производитель получает реальные фотографии и размеры участка.</p>\n<h3 id=\"subsection-1\">Частые вопросы</h3>\n<section class=\"article-faq-item\"><h3 id=\"faq-1\">Мобильная баня приезжает на прицепе?</h3><p>Нет. Это готовый каркасный модуль, который перевозят на транспортном средстве и устанавливают на подготовленное основание.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-2\">Нужен ли кран?</h3><p>Способ разгрузки зависит от габаритов, массы и условий участка. Его определяют до отправки.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-3\">Входит ли подключение воды и электричества?</h3><p>Только если это прямо указано в договоре и спецификации. Объём работ нужно согласовать заранее.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-4\">Можно ли ставить баню на неподготовленные опоры?</h3><p>Нет. Основание должно соответствовать согласованной схеме и быть принято до доставки.</p></section>",
+    "toc": [
+      {
+        "id": "section-1",
+        "title": "Что проверяют до отправки",
+        "level": 2
+      },
+      {
+        "id": "section-3",
+        "title": "Как проходит разгрузка",
+        "level": 2
+      },
+      {
+        "id": "section-5",
+        "title": "Что проверяют после установки",
+        "level": 2
+      },
+      {
+        "id": "section-7",
+        "title": "Что подготовить заказчику",
+        "level": 2
+      },
+      {
+        "id": "section-9",
+        "title": "Почему подготовка важна",
+        "level": 2
+      },
+      {
+        "id": "subsection-1",
+        "title": "Частые вопросы",
+        "level": 3
+      }
+    ],
+    "relatedSlugs": [
+      "podgotovka-ploshchadki-pod-mobilnuyu-banyu",
+      "kak-prinyat-mobilnuyu-banyu"
+    ],
+    "resourceLinks": [
+      {
+        "href": "/katalog/bani",
+        "label": "Подобрать баню и комплектацию"
+      },
+      {
+        "href": "/kontakty#zayavka",
+        "label": "Получить консультацию"
+      },
+      {
+        "href": "/nashi-raboty",
+        "label": "Посмотреть реализованные проекты"
+      }
+    ],
+    "image": "/images/articles/2026-11-26/dostavka-i-ustanovka-mobilnoy-bani.webp",
+    "imageAlt": "Готовая каркасная баня на участке после установки — иллюстрация результата монтажа.",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "imageCaption": "3D-визуализация. Готовая каркасная баня на участке после установки — иллюстрация результата монтажа.",
+    "updatedAt": "2026-11-27",
+    "presentation": "process"
+  },
+  {
+    "id": "word-19",
+    "slug": "kak-prinyat-mobilnuyu-banyu",
+    "coverImage": "/images/articles/2026-11-26/kak-prinyat-mobilnuyu-banyu.webp",
+    "coverAlt": "Комната отдыха: при приёмке проверяют отделку, окна, двери и комплектность.",
+    "title": "Как принять мобильную баню после доставки: подробный чек-лист покупателя",
+    "seoTitle": "Приёмка мобильной бани: что проверить после доставки и установки | BANGER",
+    "metaDescription": "Проверяем комплектацию, фасад, окна, двери, полы, печь, электрику и документы. Что зафиксировать в акте и какие проверки требуют специалиста.",
+    "excerpt": "Приёмка готовой мобильной бани — это не формальность и не только осмотр фасада. Важно убедиться, что установленный модуль соответствует согласованной модели, планировке и комплектации, а доставка не повредила отделку и оборудование. Удобнее проводить проверку при дневном свете, имея под рукой договор, спецификацию, планировку и перечень дополнительных опций.",
+    "category": "Покупка",
+    "date": "",
+    "readTime": 4,
+    "content": "<p>Приёмка готовой мобильной бани — это не формальность и не только осмотр фасада. Важно убедиться, что установленный модуль соответствует согласованной модели, планировке и комплектации, а доставка не повредила отделку и оборудование. Удобнее проводить проверку при дневном свете, имея под рукой договор, спецификацию, планировку и перечень дополнительных опций.</p>\n<p>Главное правило: проверяйте не абстрактную «полную комплектацию», а именно то, что записано в вашем заказе. Панорамное окно, скрытая электрика, бойлер или подъёмные щиты не являются обязательными элементами каждой модели, если они не указаны в спецификации.</p>\n<h2 id=\"section-1\">Осмотр снаружи</h2>\n<p>Сначала проверьте расположение бани на участке и её соответствие согласованной ориентации. Осмотрите фасад, кровлю, углы, наличники, отливы и доступные места креплений. Обратите внимание на царапины, вмятины, повреждения облицовки и следы контакта с техникой во время перевозки.</p>\n<p>Откройте и закройте наружную дверь и окна. Они должны работать без заметного заедания. Осмотрите стекло, уплотнители и примыкания. Цвет и фактуру сравнивайте с согласованным образцом или спецификацией: фотография и рендер на экране не всегда точно передают оттенок материала.</p>\n<p>Проверьте положение модуля на основании. Он должен стоять устойчиво и соответствовать согласованной схеме опирания. Если есть сомнения в геометрии, зафиксируйте их и попросите специалиста проверить отметки и положение опор. Не пытайтесь самостоятельно поднимать баню или подкладывать случайные материалы.</p>\n<h2 id=\"section-3\">Проверка помещений и отделки</h2>\n<p>Внутри сверьте планировку: расположение парной, помывочной и комнаты отдыха, размеры и положение дверей, окон и перегородок. Сравните отделочные материалы с заказом. В базовом исполнении BANGER для парной применяется осина класса А, а для других помещений — хвойная вагонка. Индивидуальная комплектация может отличаться.</p>\n<p>Осмотрите стены, потолок, углы и места примыканий. Поверхности должны быть аккуратно обработаны, без опасных заноз и выступающих крепежей. Проверьте устойчивость полков, лавок, ступеней и ограждений. Убедитесь, что проходы не загромождены, а дверь парной открывается свободно и не блокирует выход.</p>\n<h2 id=\"section-5\">Полы, трапы и вода</h2>\n<p>Если заказан проливной пол, уточните, где находятся съёмные или подъёмные элементы, как их поднимать и как очищать пространство под настилом. Проверьте доступность трапа и возможность его обслуживания. Если предусмотрен сухой затвор, попросите показать его расположение и объяснить порядок очистки.</p>\n<p>Проверку водоотведения проводят только при готовой и подключённой системе. Вода должна уходить предусмотренным способом, не попадать на открытые деревянные элементы и не задерживаться в недоступных полостях. Если подключение на участке ещё не выполнено, это отмечают отдельно и согласуют порядок последующей проверки.</p>\n<h2 id=\"section-7\">Печь и дымоход</h2>\n<p>Сверьте название и модель печи с договором. Проверьте комплектность доступных элементов, защитных экранов и дымоходной системы. Уточните, откуда загружаются дрова: в проектах BANGER корпус печи находится в парной, а топочная дверца выводится в соседнее помещение в соответствии с планировкой.</p>\n<p>Осмотр внешнего вида не заменяет проверку монтажа дымохода и противопожарных узлов. Попросите документы и инструкцию производителя, уточните, кто отвечает за проверку и первый запуск. Не начинайте топить баню, если есть сомнения в безопасном монтаже.</p>\n<h2 id=\"section-9\">Электрика и оборудование</h2>\n<p>Сверьте расположение светильников, выключателей, розеток и дополнительных опций с заказом. Проверьте включение света и доступность элементов управления, если подключение уже выполнено. Но обычное включение лампы не заменяет проверку заземления, защитных устройств и сопротивления изоляции. Эти работы выполняет квалифицированный электрик.</p>\n<p>Если установлен бойлер, насос или другое оборудование, получите инструкции и уточните порядок заполнения, запуска и зимнего слива. Не включайте накопительный водонагреватель пустым, если инструкция требует предварительного заполнения.</p>\n<h2 id=\"section-11\">Документы и фиксация замечаний</h2>\n<p>Получите договор, спецификацию, гарантийные условия, инструкции на печь, дымоход, бойлер и другое установленное оборудование. Замечания фиксируйте в акте с фотографиями, описанием и согласованным сроком устранения. Если элемент невозможно проверить в день установки — например, водоотведение без подключения, — укажите это отдельно и согласуйте последующую проверку.</p>\n<p>Не подписывайте формулировку об отсутствии замечаний, если дефекты обнаружены. При этом не следует самостоятельно разбирать конструкцию или проводить опасные испытания: спорные технические вопросы должны проверять профильные специалисты.</p>\n<h2 id=\"section-13\">Частые вопросы</h2>\n<section class=\"article-faq-item\"><h3 id=\"faq-1\">Что взять на приёмку?</h3><p>Договор, спецификацию, планировку, список дополнительных опций и телефон ответственного представителя.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-2\">Нужно ли проверять все коммуникации в день доставки?</h3><p>Проверяют то, что уже подключено и входит в объём работ. Остальное фиксируют и согласуют отдельно.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-3\">Достаточно ли включить свет и открыть дверь?</h3><p>Нет. Для электрики, печи, дымохода и водоотведения нужны профильные проверки.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-4\">Что делать, если обнаружено повреждение?</h3><p>Сфотографировать, описать в акте и согласовать порядок устранения с исполнителем.</p></section>",
+    "toc": [
+      {
+        "id": "section-1",
+        "title": "Осмотр снаружи",
+        "level": 2
+      },
+      {
+        "id": "section-3",
+        "title": "Проверка помещений и отделки",
+        "level": 2
+      },
+      {
+        "id": "section-5",
+        "title": "Полы, трапы и вода",
+        "level": 2
+      },
+      {
+        "id": "section-7",
+        "title": "Печь и дымоход",
+        "level": 2
+      },
+      {
+        "id": "section-9",
+        "title": "Электрика и оборудование",
+        "level": 2
+      },
+      {
+        "id": "section-11",
+        "title": "Документы и фиксация замечаний",
+        "level": 2
+      },
+      {
+        "id": "section-13",
+        "title": "Частые вопросы",
+        "level": 2
+      }
+    ],
+    "relatedSlugs": [
+      "dostavka-i-ustanovka-mobilnoy-bani",
+      "uhod-za-mobilnoy-baney"
+    ],
+    "resourceLinks": [
+      {
+        "href": "/katalog/bani",
+        "label": "Подобрать баню и комплектацию"
+      },
+      {
+        "href": "/kontakty#zayavka",
+        "label": "Получить консультацию"
+      },
+      {
+        "href": "/nashi-raboty",
+        "label": "Посмотреть реализованные проекты"
+      }
+    ],
+    "image": "/images/articles/2026-11-26/kak-prinyat-mobilnuyu-banyu.webp",
+    "imageAlt": "Комната отдыха: при приёмке проверяют отделку, окна, двери и комплектность.",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "imageCaption": "3D-визуализация. Комната отдыха: при приёмке проверяют отделку, окна, двери и комплектность.",
+    "updatedAt": "2026-11-27",
+    "presentation": "checklist"
+  },
+  {
+    "id": "word-20",
+    "slug": "uhod-za-mobilnoy-baney",
+    "coverImage": "/images/articles/2026-11-26/uhod-za-mobilnoy-baney.webp",
+    "coverAlt": "Поднятый настил открывает доступ к водосборной поверхности для уборки и сушки.",
+    "title": "Уход за мобильной баней: просушка, древесина, фасад и оборудование",
+    "seoTitle": "Уход за мобильной баней: как сохранить древесину и оборудование | BANGER",
+    "metaDescription": "Практический уход после каждого посещения и по сезонам: просушка, чистка полков, фасад, слив, печь, дымоход и подготовка к зиме.",
+    "excerpt": "Деревянная баня не требует сложного ухода каждый день, но нуждается в регулярной просушке и осмотре. Самая полезная привычка — не оставлять помещение влажным после отдыха. Если вода долго задерживается на полу, под полками или в углах, древесина медленнее высыхает, а риск появления запаха и биопоражения возрастает.",
+    "category": "Эксплуатация",
+    "date": "",
+    "readTime": 4,
+    "content": "<p>Деревянная баня не требует сложного ухода каждый день, но нуждается в регулярной просушке и осмотре. Самая полезная привычка — не оставлять помещение влажным после отдыха. Если вода долго задерживается на полу, под полками или в углах, древесина медленнее высыхает, а риск появления запаха и биопоражения возрастает.</p>\n<p>Уход лучше разделить на три режима: после каждого посещения, периодически в течение сезона и перед длительным зимним простоем. Такой порядок помогает вовремя заметить проблему, пока она не затронула скрытые элементы конструкции.</p>\n<h2 id=\"section-1\">Что сделать после каждого посещения</h2>\n<p>Уберите видимую воду с пола, полков и других поверхностей. Очистите доступный трап от волос, листьев и мусора. Если в бане предусмотрены подъёмные щиты проливного пола, поднимите их для уборки и просушки пространства под настилом. Мокрые полотенца, коврики и веники лучше вынести из помещения.</p>\n<p>Используйте предусмотренный режим проветривания. Не перекрывайте вентиляцию полностью и не оставляйте работающую печь без необходимого контроля. Порядок сушки зависит от конструкции и инструкции оборудования. После высыхания осмотрите углы, нижние части стен и места под полками: там влага может задерживаться дольше.</p>\n<h2 id=\"section-3\">Как ухаживать за древесиной парной</h2>\n<p>Полки и стены очищают мягким способом, подходящим для конкретной породы и покрытия. Не используйте агрессивную бытовую химию без проверки совместимости. Не наносите на горячие поверхности случайные лаки, мебельные составы или антисептики. Если требуется обработка, выбирайте только средства, которые производитель прямо разрешает для соответствующей зоны и температуры.</p>\n<p>Осматривайте поверхность на предмет заноз, трещин, ослабленного крепежа и стойких пятен. Если пятна появляются снова, сначала выясните причину: возможно, поверхность постоянно намокает или недостаточно просыхает. Повторное нанесение пропитки не устранит протечку или плохой воздухообмен.</p>\n<h2 id=\"section-5\">Фасад и наружные элементы</h2>\n<p>Снаружи следите за состоянием покрытия, торцов досок, наличников, отливов и мест, где может задерживаться вода. После зимы и сезона дождей осмотрите нижнюю часть фасада, углы и участки под свесами крыши. Если покрытие выцвело или стало разрушаться, подготовьте поверхность и обновите его по инструкции производителя состава.</p>\n<p>Не закрывайте новым покрытием древесину, которая остаётся мокрой. Сначала нужно определить источник влаги и обеспечить высыхание. Периодичность обновления зависит от типа покрытия, ориентации фасада, солнца, осадков и качества подготовки.</p>\n<h2 id=\"section-7\">Печь, камни и дымоход</h2>\n<p>Печь обслуживают только после полного остывания и по инструкции изготовителя. Периодически осматривают корпус, дверцу, уплотнения и защитные элементы. Камни проверяют на трещины и разрушение, удаляют раскрошившиеся фрагменты и заменяют загрузку по рекомендациям производителя печи.</p>\n<p>Дымоход требует регулярного осмотра и очистки с учётом интенсивности топки и требований изготовителя. Не допускайте накопления отложений. Если нет опыта или доступа к нужным участкам, поручите обслуживание специалисту. Потемнение дерева рядом с трубой, запах перегрева, дым в помещении или ухудшение тяги — повод прекратить топку до проверки.</p>\n<h2 id=\"section-9\">Вода и зимний простой</h2>\n<p>Если баня зимой остаётся без отопления, систему водоснабжения нужно подготовить к морозу. Вода может оставаться в трубах, бойлере, фильтрах, смесителе, насосе и сливных элементах. Порядок опорожнения зависит от конструкции каждого прибора. Следуйте его инструкции и не включайте пустой нагреватель.</p>\n<p>Утеплённая труба не гарантирует защиту от промерзания при длительном морозе. Если используется греющий кабель, он должен быть предназначен для соответствующих условий и безопасно подключён. Перед повторным запуском системы проверьте соединения на протечки.</p>\n<h2 id=\"section-11\">Сезонный чек-лист</h2>\n<p>Весной и осенью осматривайте кровлю, фасад, окна, двери, уплотнители, доступные элементы основания, слив и вентиляционные отверстия. Проверяйте, не появились ли следы протечки, плесени, коррозии или механических повреждений. Перед зимним простоем опорожните водяные линии, уберите текстиль и принадлежности, очистите трап и оставьте баню в режиме, предусмотренном производителем.</p>\n<h3 id=\"subsection-1\">Частые вопросы</h3>\n<section class=\"article-faq-item\"><h3 id=\"faq-1\">Нужно ли поднимать щиты проливного пола?</h3><p>Если они предусмотрены конструкцией, это облегчает уборку и просушку нижней поверхности.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-2\">Можно ли мыть полки обычным средством для кухни?</h3><p>Только если оно подходит для конкретной древесины и не оставляет нежелательных остатков. Лучше использовать рекомендованные средства для бань и саун.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-3\">Как часто обновлять фасадное покрытие?</h3><p>Интервал зависит от состава и воздействия погоды. Ориентируйтесь на инструкцию и фактическое состояние покрытия.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-4\">Что делать при запахе гари или дыме?</h3><p>Прекратить эксплуатацию, проветрить помещение и вызвать специалиста для проверки печи и дымохода.</p></section>",
+    "toc": [
+      {
+        "id": "section-1",
+        "title": "Что сделать после каждого посещения",
+        "level": 2
+      },
+      {
+        "id": "section-3",
+        "title": "Как ухаживать за древесиной парной",
+        "level": 2
+      },
+      {
+        "id": "section-5",
+        "title": "Фасад и наружные элементы",
+        "level": 2
+      },
+      {
+        "id": "section-7",
+        "title": "Печь, камни и дымоход",
+        "level": 2
+      },
+      {
+        "id": "section-9",
+        "title": "Вода и зимний простой",
+        "level": 2
+      },
+      {
+        "id": "section-11",
+        "title": "Сезонный чек-лист",
+        "level": 2
+      },
+      {
+        "id": "subsection-1",
+        "title": "Частые вопросы",
+        "level": 3
+      }
+    ],
+    "relatedSlugs": [
+      "otdelka-parnoy-i-polki",
+      "prolivnoy-pol-v-bane"
+    ],
+    "resourceLinks": [
+      {
+        "href": "/katalog/bani",
+        "label": "Подобрать баню и комплектацию"
+      },
+      {
+        "href": "/kontakty#zayavka",
+        "label": "Получить консультацию"
+      },
+      {
+        "href": "/nashi-raboty",
+        "label": "Посмотреть реализованные проекты"
+      }
+    ],
+    "image": "/images/articles/2026-11-26/uhod-za-mobilnoy-baney.webp",
+    "imageAlt": "Поднятый настил открывает доступ к водосборной поверхности для уборки и сушки.",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "imageCaption": "3D-визуализация. Поднятый настил открывает доступ к водосборной поверхности для уборки и сушки.",
+    "updatedAt": "2026-11-27",
+    "presentation": "reference"
+  },
+  {
+    "id": "editorial-20261116-01",
+    "slug": "pochemu-karkasnaya-banya",
+    "title": "Как проходит заказ мобильной бани BANGER: от выбора до разгрузки",
+    "seoTitle": "Как проходит заказ бани BANGER: от выбора до разгрузки",
+    "metaDescription": "Шесть этапов заказа мобильной бани BANGER: выбор модели и комплектации, оформление, оплата, производство, поставка и разгрузка.",
+    "excerpt": "Заказ мобильной бани BANGER проходит шесть этапов: выбор модели и комплектации, оформление заказа, оплата, производство, поставка готовой бани и разгрузка на участке заказчика.",
+    "category": "Производство BANGER",
+    "date": "2026-11-16",
+    "readTime": 1,
+    "coverImage": "/images/articles/2026-11-26/pochemu-karkasnaya-banya-production.webp",
+    "coverAlt": "Каркас мобильной бани на этапе сборки в производственном помещении — 3D-визуализация",
+    "image": "/images/articles/2026-11-26/pochemu-karkasnaya-banya-production.webp",
+    "imageAlt": "Каркас мобильной бани на этапе сборки в производственном помещении — 3D-визуализация",
+    "imageCaption": "Нейтральная 3D-визуализация условного этапа каркасного производства BANGER; не технический чертёж и не фотография конкретного заказа.",
+    "imageWidth": 1672,
+    "imageHeight": 941,
+    "content": "<p>Заказ мобильной бани BANGER проходит шесть этапов: выбор модели и комплектации, оформление заказа, оплата, производство, поставка готовой бани и разгрузка на участке заказчика.</p>\n<p>Ниже приведён порядок работы с клиентом. Технические процессы производства здесь не описываются.</p>\n<h2 id=\"section-1\">1. Выбор модели и комплектации</h2>\n<p>На первом этапе заказчик выбирает модель и комплектацию мобильной бани.</p>\n<h2 id=\"section-3\">2. Оформление заказа</h2>\n<p>После выбора модели и комплектации оформляется заказ.</p>\n<h2 id=\"section-5\">3. Оплата</h2>\n<p>Следующий этап — оплата заказа.</p>\n<h2 id=\"section-7\">4. Производство</h2>\n<p>После оплаты заказ переходит к этапу производства. В статье описана последовательность работы с клиентом, а не технические операции в цехе.</p>\n<h2 id=\"section-9\">5. Поставка готовой бани</h2>\n<p>После производства заказчику поставляют готовую баню.</p>\n<h2 id=\"section-11\">6. Разгрузка на участке заказчика</h2>\n<p>Завершающий этап — разгрузка готовой бани на участке заказчика.</p>\n<h3 id=\"subsection-1\">Частые вопросы</h3>\n<section class=\"article-faq-item\"><h3 id=\"faq-1\">С чего начинается заказ?</h3><p>С выбора модели мобильной бани и комплектации.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-2\">Что следует после оформления заказа?</h3><p>После оформления заказа выполняется оплата, затем начинается производство.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-3\">Какие последние этапы процесса?</h3><p>Поставка готовой бани и её разгрузка на участке заказчика.</p></section>",
+    "toc": [{"id":"section-1","title":"1. Выбор модели и комплектации","level":2},{"id":"section-3","title":"2. Оформление заказа","level":2},{"id":"section-5","title":"3. Оплата","level":2},{"id":"section-7","title":"4. Производство","level":2},{"id":"section-9","title":"5. Поставка готовой бани","level":2},{"id":"section-11","title":"6. Разгрузка на участке заказчика","level":2},{"id":"subsection-1","title":"Частые вопросы","level":3}],
+    "relatedSlugs": [
+      "karkas-ili-brus-dlya-bani",
+      "materialy-dlya-mobilnoy-bani",
+      "dostavka-i-ustanovka-mobilnoy-bani"
+    ],
+    "resourceLinks": [
+      {
+        "href": "/katalog/bani",
+        "label": "Подобрать баню и комплектацию"
+      },
+      {
+        "href": "/kontakty#zayavka",
+        "label": "Получить консультацию"
+      },
+      {
+        "href": "/nashi-raboty",
+        "label": "Посмотреть реализованные проекты"
+      }
+    ],
+    "updatedAt": "2026-11-27",
+    "presentation": "process"
+  },
+  {
+    "id": "editorial-20261116-02",
+    "slug": "uteplenie-isover-ursa-bani",
+    "title": "Почему в каркасной бане BANGER используется минеральная вата ISOVER или URSA",
+    "seoTitle": "Утеплитель для каркасной бани: почему BANGER использует ISOVER или URSA",
+    "metaDescription": "Чем важны свойства минеральной ваты, плотность укладки, защита от влаги и соответствие конкретной серии назначению. Что означает стандарт 100 мм в BANGER.",
+    "excerpt": "В каркасной бане утеплитель находится внутри стен, пола и потолка. После завершения отделки его уже не видно, но именно от правильного выбора и монтажа теплоизоляции во многом зависит комфорт. Важно не просто назвать известный бренд, а подобрать конкретное изделие по назначению и правильно встроить его в конструкцию.",
+    "category": "О технологии BANGER",
+    "date": "2026-11-16",
+    "readTime": 4,
+    "coverImage": "/images/articles/2026-11-26/uteplenie-isover-ursa-bani.webp",
+    "coverAlt": "Минеральная вата между стойками каркаса; базовая толщина в BANGER — 100 мм.",
+    "image": "/images/articles/2026-11-26/uteplenie-isover-ursa-bani.webp",
+    "imageAlt": "Минеральная вата между стойками каркаса; базовая толщина в BANGER — 100 мм.",
+    "imageCaption": "3D-визуализация. Минеральная вата между стойками каркаса; базовая толщина в BANGER — 100 мм.",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "content": "<p>В каркасной бане утеплитель находится внутри стен, пола и потолка. После завершения отделки его уже не видно, но именно от правильного выбора и монтажа теплоизоляции во многом зависит комфорт. Важно не просто назвать известный бренд, а подобрать конкретное изделие по назначению и правильно встроить его в конструкцию.</p>\n<p>В стандартной комплектации BANGER для стен, пола и потолка применяется минеральная вата ISOVER или URSA толщиной 100 мм. Конкретную серию материала нужно сверять с рабочей спецификацией: у одного производителя могут быть изделия с разными характеристиками и областью применения.</p>\n<h2 id=\"section-1\">Как работает минеральная вата</h2>\n<p>Волокнистая структура материала удерживает воздух в многочисленных мелких промежутках и замедляет передачу тепла. Но результат зависит от того, насколько корректно материал установлен. Если утеплитель не подходит по ширине ячейки, провисает, сильно сжат или оставляет щели, в конструкции появляются участки с повышенными теплопотерями.</p>\n<p>Минеральную вату подбирают для конкретного типа конструкции и условий эксплуатации. Нельзя считать, что все изделия одной марки одинаковы: отличаются теплопроводность, плотность, упругость, пожарно-технические характеристики и рекомендации по монтажу. Поэтому при сравнении важно смотреть технический лист конкретной серии, а не только название производителя.</p>\n<h2 id=\"section-3\">Почему важна правильная укладка</h2>\n<p>Утеплитель должен заполнять предусмотренное пространство без разрывов. Вокруг стоек, в углах и у проёмов не должно оставаться случайных пустот. При этом чрезмерное сжатие тоже нежелательно: материал должен сохранять структуру и соответствовать проектной толщине.</p>\n<p>Особое внимание уделяют участкам пола и потолка. В полу важно защитить конструкцию от продувания снизу и не допустить попадания воды из мокрой зоны в утеплитель. В потолке нужно обеспечить непрерывность теплоизоляционного слоя и аккуратное выполнение примыканий. Любая проходка кабеля или трубы должна быть предусмотрена заранее.</p>\n<h2 id=\"section-5\">Пароизоляция и ветровлагозащита</h2>\n<p>Минеральная вата не заменяет пароизоляцию, гидроизоляцию или ветровлагозащиту. В парной BANGER применяется фольгированная бумага, стыки и нахлёсты которой проклеиваются алюминиевым скотчем. Снаружи утеплитель защищается ветровлагозащитным слоем, предусмотренным конструкцией.</p>\n<p>Эти материалы выполняют разные задачи. Парозащита ограничивает поступление влажного воздуха из помещения в стену. Наружный защитный слой снижает продувание и помогает защитить утеплитель от случайной влаги. В мокрых зонах отдельно предусматривается система водоотведения и гидроизоляция — минеральная вата не должна принимать на себя роль водосборного слоя.</p>\n<h2 id=\"section-7\">Что означает толщина 100 мм</h2>\n<p>Толщина 100 мм — стандартное исполнение BANGER для стен, пола и потолка. Но одна цифра не позволяет гарантировать одинаковый результат для любого региона и режима использования. На тепловой баланс влияют площадь остекления, высота потолка, герметичность окон и дверей, мощность печи, вентиляция и температура наружного воздуха.</p>\n<p>Если баню планируют часто использовать в сильные морозы, эти условия следует сообщить до изготовления. Производитель сможет обсудить конструкцию и оборудование применительно к заказу. Нельзя просто добавить утеплитель в одну стену и считать, что зимний комфорт гарантирован.</p>\n<h2 id=\"section-9\">Что спросить у производителя</h2>\n<p>Попросите указать марку и серию утеплителя, толщину в стенах, полу и потолке, способ защиты от влаги и ветра, а также состав отделочных слоёв. Уточните, как обрабатываются примыкания и проходки. Если в заказе есть панорамное остекление, бойлер или нестандартная планировка, убедитесь, что это учтено при оценке теплопотерь и инженерных систем.</p>\n<h3 id=\"subsection-1\">Частые вопросы</h3>\n<section class=\"article-faq-item\"><h3 id=\"faq-1\">Почему в BANGER указаны ISOVER или URSA?</h3><p>Это материалы, предусмотренные стандартной комплектацией. Конкретная серия указывается в спецификации.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-2\">Минеральная вата боится воды?</h3><p>Увлажнение может ухудшить работу конструкции. Поэтому нужны правильно устроенные парозащитные и наружные защитные слои, а мокрые зоны должны иметь отдельную гидроизоляцию.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-3\">100 мм достаточно для зимней бани?</h3><p>Это стандартное решение BANGER, но итоговый комфорт зависит от всего проекта и условий использования.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-4\">Можно ли заменить утеплитель другим брендом?</h3><p>Только после проверки характеристик конкретного изделия и совместимости с конструкцией.</p></section>",
+    "toc": [
+      {
+        "id": "section-1",
+        "title": "Как работает минеральная вата",
+        "level": 2
+      },
+      {
+        "id": "section-3",
+        "title": "Почему важна правильная укладка",
+        "level": 2
+      },
+      {
+        "id": "section-5",
+        "title": "Пароизоляция и ветровлагозащита",
+        "level": 2
+      },
+      {
+        "id": "section-7",
+        "title": "Что означает толщина 100 мм",
         "level": 2
       },
       {
@@ -508,885 +1670,406 @@ export const articles: Article[] = [
         "level": 2
       },
       {
-        "id": "section-11",
-        "title": "Факт-чек / опорные источники",
+        "id": "subsection-1",
+        "title": "Частые вопросы",
         "level": 3
       }
     ],
-    "photoBrief": "Два разреза стены — каркас и брус; сравнение массы/усадки/ремонтопригодности.",
     "relatedSlugs": [
-      "kak-vybrat-drevesinu-dlya-mobilnoy-bani",
-      "fundament-dlya-mobilnoy-bani-bloki-ili-svai",
-      "uteplenie-mobilnoy-bani-dlya-zimy"
-    ],
-    "resourceLinks": [],
-    "image": "/images/articles/karkas-ili-brus-dlya-bani-cover.webp",
-    "imageAvif": "/images/articles/karkas-ili-brus-dlya-bani-cover.avif",
-    "imageAlt": "Две конструктивные системы: деревянный каркас и брус",
-    "imageWidth": 1600,
-    "imageHeight": 893,
-    "imageCaption": "3D-визуал к материалу; не является проектом конкретной модели."
-  },
-  {
-    "id": "word-07",
-    "slug": "pirog-steny-mobilnoy-bani",
-    "coverImage": "/images/articles/pirog-steny-mobilnoy-bani-cover.webp",
-    "coverAlt": "Иллюстрация внутренней парозащиты и наружной защиты стены",
-    "title": "Правильный пирог стены мобильной бани: куда ставить утеплитель, пароизоляцию и вентзазор",
-    "seoTitle": "Правильный пирог стены мобильной бани: куда ставить утеплитель, пароизоляцию и вентзазор",
-    "metaDescription": "Как устроена стена мобильной бани: утеплитель, пароизоляция, фольга, ветрозащита и вентзазор. Объясняем, как избежать конденсата.",
-    "excerpt": "В бане влага движется через конструкции гораздо интенсивнее, чем в обычной сухой комнате. Поэтому «пирог» стены должен не только удерживать тепло, но и управлять паром и возможностью высыхания материалов.",
-    "category": "Экспертные материалы",
-    "date": "",
-    "readTime": 2,
-    "content": "<h2 id=\"section-1\">Изнутри — ограничить пар</h2>\n<p>Со стороны теплого и влажного помещения нужен слой с высоким сопротивлением паропроницанию. В парной эту функцию часто выполняет фольгированная пароизоляция. Сам материал важен, но еще важнее непрерывность контура: проклейка швов, герметизация проходок и примыканий.</p>\n<h2 id=\"section-3\">Внутри каркаса — утеплитель без щелей</h2>\n<p>Маты должны заполнять ячейку, не сползать и не быть сильно смятыми. Щель у стойки превращается в локальный мост холода, где может конденсироваться влага.</p>\n<h2 id=\"section-5\">Снаружи — защита от ветра и возможность высыхания</h2>\n<p>Наружный слой защищает утеплитель от продувания и капельной влаги, но конструкция должна иметь рассчитанный путь высыхания наружу. За фасадной облицовкой обычно нужен вентиляционный зазор.</p>\n<h2 id=\"section-7\">Почему нельзя копировать один пирог для всех зон</h2>\n<p>Стена парной, стены комнаты отдыха, пол и потолок работают в разных условиях. Особенно нагружены потолок парной и места вокруг печи и дымохода. Для них нужны отдельные узлы.</p>\n<h2 id=\"section-9\">Как показать качество клиенту</h2>\n<p>На сайте полезно сделать интерактивный разрез стены конкретной серии: каждый слой с названием, толщиной и функцией. Такой блок объясняет цену лучше, чем десять общих фраз о «теплой бане».</p>\n<h3 id=\"section-11\">Факт-чек / опорные источники</h3>\n<p>СП 50.13330.2024; СП 31-105-2002.</p>",
-    "toc": [
-      {
-        "id": "section-1",
-        "title": "Изнутри — ограничить пар",
-        "level": 2
-      },
-      {
-        "id": "section-3",
-        "title": "Внутри каркаса — утеплитель без щелей",
-        "level": 2
-      },
-      {
-        "id": "section-5",
-        "title": "Снаружи — защита от ветра и возможность высыхания",
-        "level": 2
-      },
-      {
-        "id": "section-7",
-        "title": "Почему нельзя копировать один пирог для всех зон",
-        "level": 2
-      },
-      {
-        "id": "section-9",
-        "title": "Как показать качество клиенту",
-        "level": 2
-      },
-      {
-        "id": "section-11",
-        "title": "Факт-чек / опорные источники",
-        "level": 3
-      }
-    ],
-    "photoBrief": "Взрыв-схема стены с направлением движения пара; фото проклеенных швов; пример мостика холода.",
-    "relatedSlugs": [
-      "materialy-dlya-mobilnoy-bani",
       "uteplenie-mobilnoy-bani-dlya-zimy",
-      "ventilyatsiya-mobilnoy-bani"
-    ],
-    "resourceLinks": [],
-    "image": "/images/articles/pirog-steny-mobilnoy-bani-cover.webp",
-    "imageAvif": "/images/articles/pirog-steny-mobilnoy-bani-cover.avif",
-    "imageAlt": "Иллюстрация внутренней парозащиты и наружной защиты стены",
-    "imageWidth": 1600,
-    "imageHeight": 1195,
-    "imageCaption": "3D-визуал к материалу; не является проектом конкретной модели."
-  },
-  {
-    "id": "word-08",
-    "slug": "uteplenie-mobilnoy-bani-dlya-zimy",
-    "coverImage": "/images/articles/uteplenie-mobilnoy-bani-dlya-zimy-cover.webp",
-    "coverAlt": "Прямоугольная мобильная баня в зимнем окружении",
-    "title": "Как утеплить мобильную баню для зимы: стены, пол, потолок и слабые места",
-    "seoTitle": "Как утеплить мобильную баню для зимы: стены, пол, потолок и слабые места",
-    "metaDescription": "Что влияет на зимнюю эксплуатацию мобильной бани: толщина утепления, потолок, пол, окна, двери, герметичность и вентиляция.",
-    "excerpt": "Зимняя баня — это не просто «100 мм утеплителя». На скорость прогрева и расход дров влияют все ограждающие конструкции, а слабое место часто оказывается не в стене, а в полу, потолке, двери или негерметичном узле.",
-    "category": "Экспертные материалы",
-    "date": "",
-    "readTime": 1,
-    "content": "<h2 id=\"section-1\">Потолок особенно важен</h2>\n<p>Теплый воздух поднимается, поэтому ошибки в потолке быстро ощущаются. Нужна непрерывная парозащита, полноценное утепление и аккуратное выполнение прохода дымохода.</p>\n<h2 id=\"section-3\">Пол</h2>\n<p>Пол одновременно контактирует с холодным подпольем и влагой из мойки. Утеплитель должен быть защищен от намокания, а слив — не создавать открытую холодную дыру в помещение.</p>\n<h2 id=\"section-5\">Окна и двери</h2>\n<p>Большая панорама улучшает вид, но увеличивает теплопотери. Важно качество стеклопакета, монтаж, герметичность притвора и отсутствие продувания.</p>\n<h2 id=\"section-7\">Герметичность важнее лишних сантиметров</h2>\n<p>Дополнительные 50 мм утепления не спасут, если пароизоляция разорвана, дверь плохо прижата или в стене есть продуваемые щели.</p>\n<h2 id=\"section-9\">Эксплуатация</h2>\n<p>Зимой после использования баню нужно просушивать. Постоянно закрытая влажная баня быстрее получает плесень, чем хорошо проветриваемая, даже если она очень теплая.</p>\n<h3 id=\"section-11\">Факт-чек / опорные источники</h3>\n<p>СП 50.13330.2024; проектные спецификации конкретной модели.</p>",
-    "toc": [
-      {
-        "id": "section-1",
-        "title": "Потолок особенно важен",
-        "level": 2
-      },
-      {
-        "id": "section-3",
-        "title": "Пол",
-        "level": 2
-      },
-      {
-        "id": "section-5",
-        "title": "Окна и двери",
-        "level": 2
-      },
-      {
-        "id": "section-7",
-        "title": "Герметичность важнее лишних сантиметров",
-        "level": 2
-      },
-      {
-        "id": "section-9",
-        "title": "Эксплуатация",
-        "level": 2
-      },
-      {
-        "id": "section-11",
-        "title": "Факт-чек / опорные источники",
-        "level": 3
-      }
-    ],
-    "photoBrief": "Тепловая схема слабых мест; фото потолочного пирога; инфографика «что влияет на прогрев».",
-    "relatedSlugs": [
-      "pirog-steny-mobilnoy-bani",
-      "ventilyatsiya-mobilnoy-bani",
-      "okna-i-dveri-v-bane"
-    ],
-    "resourceLinks": [],
-    "image": "/images/articles/uteplenie-mobilnoy-bani-dlya-zimy-cover.webp",
-    "imageAvif": "/images/articles/uteplenie-mobilnoy-bani-dlya-zimy-cover.avif",
-    "imageAlt": "Прямоугольная мобильная баня в зимнем окружении",
-    "imageWidth": 1600,
-    "imageHeight": 893,
-    "imageCaption": "3D-визуал к материалу; не является проектом конкретной модели."
-  },
-  {
-    "id": "word-09",
-    "slug": "pol-i-sliv-v-bane",
-    "coverImage": "/images/articles/pol-i-sliv-v-bane-cover.webp",
-    "coverAlt": "Разрез мокрой зоны с герметичным трапом и водоотводом",
-    "title": "Пол и слив в бане: как сделать мойку, чтобы вода уходила, а конструкция не гнила",
-    "seoTitle": "Пол и слив в бане: как сделать мойку, чтобы вода уходила, а конструкция не гнила",
-    "metaDescription": "Устройство пола и слива в мобильной бане: уклон, трап, гидроизоляция, проливной пол, защита лаг и зимняя эксплуатация.",
-    "excerpt": "Вода в бане должна уходить по заданному маршруту. Когда слив сделан «примерно в углу», вода остается в стыках, смачивает древесину и создает запах. Поэтому пол — один из самых инженерных узлов мобильной бани.",
-    "category": "Экспертные материалы",
-    "date": "",
-    "readTime": 1,
-    "content": "<h2 id=\"section-1\">Сначала схема водоотведения</h2>\n<p>До отделки определяют место трапа или лотка, трассу канализации и возможность обслуживания. Для душевых нормативная практика предусматривает уклон пола порядка 1–2% в сторону лотка или трапа.</p>\n<h2 id=\"section-3\">Гидроизоляция</h2>\n<p>В мокрых зонах вода не должна попадать в утеплитель и деревянную конструкцию. Важны примыкания к стенам, проходы труб и место установки трапа.</p>\n<h2 id=\"section-5\">Проливной и герметичный пол</h2>\n<p>Проливной пол проще по идее, но требует продуманного подполья, отвода воды и морозостойкости. Герметичная система с трапом комфортнее контролируется, но чувствительна к качеству гидроизоляции и уклонов.</p>\n<h2 id=\"section-7\">Лаги и черные полы</h2>\n<p>Скрытые деревянные элементы в зоне повышенного риска должны быть сухими до закрытия и защищены составом, подходящим для тяжелых условий. При этом нельзя нарушать совместимость защитных систем.</p>\n<h2 id=\"section-9\">Зима</h2>\n<p>Нужно исключить участки, где вода остается и замерзает: сифоны, горизонтальные карманы, неутепленные трубы. Для сезонной эксплуатации должна быть понятная процедура слива системы.</p>\n<h3 id=\"section-11\">Факт-чек / опорные источники</h3>\n<p>СП 30.13330.2020, п. 17.9–17.10; инструкции производителей систем гидроизоляции.</p>",
-    "toc": [
-      {
-        "id": "section-1",
-        "title": "Сначала схема водоотведения",
-        "level": 2
-      },
-      {
-        "id": "section-3",
-        "title": "Гидроизоляция",
-        "level": 2
-      },
-      {
-        "id": "section-5",
-        "title": "Проливной и герметичный пол",
-        "level": 2
-      },
-      {
-        "id": "section-7",
-        "title": "Лаги и черные полы",
-        "level": 2
-      },
-      {
-        "id": "section-9",
-        "title": "Зима",
-        "level": 2
-      },
-      {
-        "id": "section-11",
-        "title": "Факт-чек / опорные источники",
-        "level": 3
-      }
-    ],
-    "photoBrief": "Разрез пола с трапом; схема уклона 1–2%; узел гидроизоляции; фото защищенных лаг.",
-    "relatedSlugs": [
-      "obrabotka-drevesiny-neomid-v-bane",
-      "voda-i-boyler-v-mobilnoy-bane",
-      "uteplenie-mobilnoy-bani-dlya-zimy"
-    ],
-    "resourceLinks": [],
-    "image": "/images/articles/pol-i-sliv-v-bane-cover.webp",
-    "imageAvif": "/images/articles/pol-i-sliv-v-bane-cover.avif",
-    "imageAlt": "Разрез мокрой зоны с герметичным трапом и водоотводом",
-    "imageWidth": 1600,
-    "imageHeight": 900,
-    "imageCaption": "3D-визуал к материалу; не является проектом конкретной модели."
-  },
-  {
-    "id": "word-10",
-    "slug": "ventilyatsiya-mobilnoy-bani",
-    "coverImage": "/images/articles/ventilyatsiya-mobilnoy-bani-cover.webp",
-    "coverAlt": "Иллюстрация приточного и вытяжного отверстий в парной",
-    "title": "Вентиляция бани: как получить хороший пар и быстро высушить помещение после использования",
-    "seoTitle": "Вентиляция бани: как получить хороший пар и быстро высушить помещение после использования",
-    "metaDescription": "Зачем вентиляция в парной, мойке и комнате отдыха, где делать приток и вытяжку и почему сушить баню нужно после каждого использования.",
-    "excerpt": "Вентиляция решает две разные задачи: во время парения обеспечивает комфорт и управляемый воздухообмен, а после — удаляет влагу. Если помнить только о первой задаче, даже красивая новая баня долго остается сырой.",
-    "category": "Экспертные материалы",
-    "date": "",
-    "readTime": 2,
-    "content": "<h2 id=\"section-1\">Приток и вытяжка должны работать вместе</h2>\n<p>Одна решетка без пути движения воздуха не дает стабильного воздухообмена. Важно понимать, откуда приходит свежий воздух, куда он проходит и где удаляется.</p>\n<h2 id=\"section-3\">Связь с печью</h2>\n<p>Для дровяной печи нужен воздух для горения. Положение приточного канала и печи влияет на тягу и распределение температуры. Универсальная картинка из интернета не заменяет схему для конкретной печи.</p>\n<h2 id=\"section-5\">Сушка после парения</h2>\n<p>После использования открывают предусмотренные каналы, удаляют воду с пола, просушивают полки и помещение. Режим сушки должен быть простым, чтобы владелец реально им пользовался.</p>\n<h2 id=\"section-7\">Мойка и комната отдыха</h2>\n<p>В мойке важно удалять водяной пар, а в комнате отдыха — не допускать постоянного переноса влажного воздуха в холодные конструкции. В многокомнатной бане потоки воздуха нужно рассматривать как систему.</p>\n<h2 id=\"section-9\">Что показать клиенту</h2>\n<p>В карточке модели полезно рисовать схему вентиляции конкретной планировки и указывать, какие заслонки нужно открыть во время парения и после него.</p>\n<h3 id=\"section-11\">Факт-чек / опорные источники</h3>\n<p>Проект вентиляции конкретной модели, требования производителя печи и действующие нормы по вентиляции/пожарной безопасности.</p>",
-    "toc": [
-      {
-        "id": "section-1",
-        "title": "Приток и вытяжка должны работать вместе",
-        "level": 2
-      },
-      {
-        "id": "section-3",
-        "title": "Связь с печью",
-        "level": 2
-      },
-      {
-        "id": "section-5",
-        "title": "Сушка после парения",
-        "level": 2
-      },
-      {
-        "id": "section-7",
-        "title": "Мойка и комната отдыха",
-        "level": 2
-      },
-      {
-        "id": "section-9",
-        "title": "Что показать клиенту",
-        "level": 2
-      },
-      {
-        "id": "section-11",
-        "title": "Факт-чек / опорные источники",
-        "level": 3
-      }
-    ],
-    "photoBrief": "Схема потоков воздуха; режим «паримся/сушим»; фото регулируемой вентиляционной решетки.",
-    "relatedSlugs": [
-      "kak-vybrat-pech-dlya-mobilnoy-bani",
-      "uteplenie-mobilnoy-bani-dlya-zimy",
-      "uhod-za-mobilnoy-baney"
-    ],
-    "resourceLinks": [],
-    "image": "/images/articles/ventilyatsiya-mobilnoy-bani-cover.webp",
-    "imageAvif": "/images/articles/ventilyatsiya-mobilnoy-bani-cover.avif",
-    "imageAlt": "Иллюстрация приточного и вытяжного отверстий в парной",
-    "imageWidth": 1600,
-    "imageHeight": 900,
-    "imageCaption": "3D-визуал к материалу; не является проектом конкретной модели."
-  },
-  {
-    "id": "word-11",
-    "slug": "kak-vybrat-pech-dlya-mobilnoy-bani",
-    "coverImage": "/images/articles/kak-vybrat-pech-dlya-mobilnoy-bani-cover.webp",
-    "coverAlt": "Топочная дверца печи и защитная облицовка",
-    "title": "Как выбрать печь для мобильной бани: объем парной, мощность, камни и режим парения",
-    "seoTitle": "Как выбрать печь для мобильной бани: объем парной, мощность, камни и режим парения",
-    "metaDescription": "Подбор банной печи по объему парной, стеклянным поверхностям, утеплению и режиму использования. Что важнее паспортных киловатт.",
-    "excerpt": "Печь должна соответствовать не длине всей бани, а тепловой нагрузке парной. Слишком слабая будет постоянно работать на пределе, а слишком мощная быстро перегреет воздух, не успевая равномерно прогреть камни и поверхности.",
-    "category": "Экспертные материалы",
-    "date": "",
-    "readTime": 1,
-    "content": "<h2 id=\"section-1\">Считают парную</h2>\n<p>Основа подбора — внутренний объем парной с поправками на стеклянные двери, окна, холодные поверхности и качество утепления. Рабочий диапазон всегда сверяют с паспортом конкретной печи.</p>\n<h2 id=\"section-3\">Дровяная печь</h2>\n<p>Важны объем топки, способ загрузки, масса камней, материал печи, наличие выносной топки и удобство обслуживания. Не стоит выбирать только по внешнему виду.</p>\n<h2 id=\"section-5\">Камни</h2>\n<p>Количество и фракция камней должны соответствовать каменке. Слишком плотная неправильная укладка ухудшает циркуляцию воздуха, а неподходящий камень может разрушаться от циклов нагрева.</p>\n<h2 id=\"section-7\">Безопасность</h2>\n<p>Печь устанавливают с учетом паспорта производителя, защитных экранов, основания и дымохода. Заводские требования по расстояниям имеют приоритет для конкретного изделия в пределах норм.</p>\n<h2 id=\"section-9\">Как сравнивать модели</h2>\n<p>На сайте лучше показывать не просто название печи, а диапазон объема парной, массу камней, материал, тип топки и возможные опции.</p>\n<h3 id=\"section-11\">Факт-чек / опорные источники</h3>\n<p>Паспорта производителей печей; СП 7.13130.2013 в действующей редакции.</p>",
-    "toc": [
-      {
-        "id": "section-1",
-        "title": "Считают парную",
-        "level": 2
-      },
-      {
-        "id": "section-3",
-        "title": "Дровяная печь",
-        "level": 2
-      },
-      {
-        "id": "section-5",
-        "title": "Камни",
-        "level": 2
-      },
-      {
-        "id": "section-7",
-        "title": "Безопасность",
-        "level": 2
-      },
-      {
-        "id": "section-9",
-        "title": "Как сравнивать модели",
-        "level": 2
-      },
-      {
-        "id": "section-11",
-        "title": "Факт-чек / опорные источники",
-        "level": 3
-      }
-    ],
-    "photoBrief": "Калькулятор объема парной; схема факторов выбора; фото печи с экраном.",
-    "relatedSlugs": [
-      "dymohod-v-derevyannoy-bane",
-      "ventilyatsiya-mobilnoy-bani"
+      "pirog-steny-mobilnoy-bani"
     ],
     "resourceLinks": [
       {
-        "href": "/komplektaciya",
-        "label": "Комплектация и опции"
-      }
-    ],
-    "image": "/images/articles/kak-vybrat-pech-dlya-mobilnoy-bani-cover.webp",
-    "imageAvif": "/images/articles/kak-vybrat-pech-dlya-mobilnoy-bani-cover.avif",
-    "imageAlt": "Топочная дверца печи и защитная облицовка",
-    "imageWidth": 864,
-    "imageHeight": 1536,
-    "imageCaption": "Реальная фотография нашей бани."
-  },
-  {
-    "id": "word-12",
-    "slug": "dymohod-v-derevyannoy-bane",
-    "coverImage": "/images/articles/dymohod-v-derevyannoy-bane-cover.webp",
-    "coverAlt": "Дымоход и защитная облицовка в нашей парной",
-    "title": "Дымоход в деревянной бане: проход через потолок и кровлю без опасных сокращений",
-    "seoTitle": "Дымоход в деревянной бане: проход через потолок и кровлю без опасных сокращений",
-    "metaDescription": "Как устроить дымоход в мобильной бане: проходные узлы, разделки, отступки, негорючие материалы и требования производителя печи.",
-    "excerpt": "Самый опасный способ сэкономить в бане — сократить расстояния вокруг печи и дымохода. Дерево может перегреваться годами без открытого огня, а затем воспламениться. Поэтому узел прохода должен быть рассчитан и доступен для контроля.",
-    "category": "Экспертные материалы",
-    "date": "",
-    "readTime": 1,
-    "content": "<h2 id=\"section-1\">Нормы и паспорт печи работают вместе</h2>\n<p>СП по пожарной безопасности задает размеры разделок и отступок, а для заводских печей и дымовых каналов нужно учитывать документацию изготовителя. Нельзя брать одно универсальное расстояние для всех систем.</p>\n<h2 id=\"section-3\">Проход через перекрытие</h2>\n<p>В месте пересечения деревянного потолка нужна разделка с негорючим заполнением. Действующие правила требуют, чтобы зазоры вокруг разделок заполнялись негорючими материалами; конкретная геометрия зависит от конструкции и паспорта системы.</p>\n<h2 id=\"section-5\">Сэндвич не означает «можно вплотную»</h2>\n<p>Утепленная труба снижает температуру внешней поверхности, но не отменяет расстояния до горючих конструкций и правильный проходной узел.</p>\n<h2 id=\"section-7\">Кровля</h2>\n<p>На крыше важны герметичность прохода, высота устья относительно кровли и защита от осадков. На горючих кровлях для дровяных печей требования могут включать искроулавливание.</p>\n<h2 id=\"section-9\">Обслуживание</h2>\n<p>Дымоход должен чиститься и осматриваться. Конструкция, спрятанная намертво без доступа, усложняет безопасную эксплуатацию.</p>\n<h3 id=\"section-11\">Факт-чек / опорные источники</h3>\n<p>СП 7.13130.2013, ред. 27.03.2025, приложение Б и пп. 5.12–5.17; паспорт конкретной печи и дымохода.</p>",
-    "toc": [
-      {
-        "id": "section-1",
-        "title": "Нормы и паспорт печи работают вместе",
-        "level": 2
+        "href": "/katalog/bani",
+        "label": "Подобрать баню и комплектацию"
       },
-      {
-        "id": "section-3",
-        "title": "Проход через перекрытие",
-        "level": 2
-      },
-      {
-        "id": "section-5",
-        "title": "Сэндвич не означает «можно вплотную»",
-        "level": 2
-      },
-      {
-        "id": "section-7",
-        "title": "Кровля",
-        "level": 2
-      },
-      {
-        "id": "section-9",
-        "title": "Обслуживание",
-        "level": 2
-      },
-      {
-        "id": "section-11",
-        "title": "Факт-чек / опорные источники",
-        "level": 3
-      }
-    ],
-    "photoBrief": "Разрез проходного узла; зона отступки; фото правильного и неправильного монтажа.",
-    "relatedSlugs": [
-      "kak-vybrat-pech-dlya-mobilnoy-bani",
-      "obrabotka-drevesiny-neomid-v-bane",
-      "uhod-za-mobilnoy-baney"
-    ],
-    "resourceLinks": [],
-    "image": "/images/articles/dymohod-v-derevyannoy-bane-cover.webp",
-    "imageAvif": "/images/articles/dymohod-v-derevyannoy-bane-cover.avif",
-    "imageAlt": "Дымоход и защитная облицовка в нашей парной",
-    "imageWidth": 864,
-    "imageHeight": 1536,
-    "imageCaption": "Реальная фотография нашей бани."
-  },
-  {
-    "id": "word-13",
-    "slug": "elektrika-v-bane",
-    "coverImage": "/images/articles/elektrika-v-bane-cover.webp",
-    "coverAlt": "Электрооборудование в отделанном деревом помещении",
-    "title": "Электрика в бане: кабель, свет, розетки и защита во влажных и горячих зонах",
-    "seoTitle": "Электрика в бане: кабель, свет, розетки и защита во влажных и горячих зонах",
-    "metaDescription": "Безопасная электрика в мобильной бане: скрытая проводка, термостойкий кабель в сауне, УЗО, зоны влажности и размещение оборудования.",
-    "excerpt": "Баня одновременно сочетает дерево, высокую температуру и воду — поэтому электрика здесь требует более строгого подхода, чем в обычной комнате. Проектирование и подключение должны выполнять специалисты, а статья на сайте должна объяснять клиенту, что именно проверять.",
-    "category": "Экспертные материалы",
-    "date": "",
-    "readTime": 2,
-    "content": "<h2 id=\"section-1\">Проводка</h2>\n<p>ПУЭ для саун, ванных и душевых в общем случае ориентирует на скрытую электропроводку и допускает открытую прокладку кабелей, но запрещает провода с металлическими оболочками, металлические трубы и рукава в этих помещениях.</p>\n<h2 id=\"section-3\">Температура парной</h2>\n<p>В специальных зонах сауны применяются проводники с изоляцией, рассчитанной на высокую температуру. В ПУЭ для зон 3 и 4 указана допустимая температура изоляции 170 °C.</p>\n<h2 id=\"section-5\">Защита</h2>\n<p>Линии влажных помещений должны иметь корректно подобранные автоматы и устройства защитного отключения. Сечение кабеля выбирают по нагрузке и способу прокладки, а не по принципу «так всегда делаем».</p>\n<h2 id=\"section-7\">Свет и оборудование</h2>\n<p>Светильники, выключатели, розетки и блоки управления размещают с учетом зон, температуры и степени защиты оболочки. По возможности чувствительную автоматику выносят из самой горячей зоны.</p>\n<h2 id=\"section-9\">Приемка</h2>\n<p>Клиенту полезно выдавать схему групп, номиналы защитных устройств и подписи в щите. Это дешевле сделать на производстве, чем потом разбираться, какой автомат отвечает за бойлер или подсветку.</p>\n<h3 id=\"section-11\">Факт-чек / опорные источники</h3>\n<p>ПУЭ, п. 7.1.40; ГОСТ Р 50571.12-96 (раздел 703); проект электроснабжения конкретной модели.</p>",
-    "toc": [
-      {
-        "id": "section-1",
-        "title": "Проводка",
-        "level": 2
-      },
-      {
-        "id": "section-3",
-        "title": "Температура парной",
-        "level": 2
-      },
-      {
-        "id": "section-5",
-        "title": "Защита",
-        "level": 2
-      },
-      {
-        "id": "section-7",
-        "title": "Свет и оборудование",
-        "level": 2
-      },
-      {
-        "id": "section-9",
-        "title": "Приемка",
-        "level": 2
-      },
-      {
-        "id": "section-11",
-        "title": "Факт-чек / опорные источники",
-        "level": 3
-      }
-    ],
-    "photoBrief": "Схема электрических зон; щит с подписанными группами; пример термостойкого провода.",
-    "relatedSlugs": [
-      "dymohod-v-derevyannoy-bane",
-      "voda-i-boyler-v-mobilnoy-bane"
-    ],
-    "resourceLinks": [
-      {
-        "href": "/komplektaciya",
-        "label": "Комплектация и опции"
-      }
-    ],
-    "image": "/images/articles/elektrika-v-bane-cover.webp",
-    "imageAvif": "/images/articles/elektrika-v-bane-cover.avif",
-    "imageAlt": "Электрооборудование в отделанном деревом помещении",
-    "imageWidth": 864,
-    "imageHeight": 1536,
-    "imageCaption": "Реальная фотография нашей бани."
-  },
-  {
-    "id": "word-14",
-    "slug": "voda-i-boyler-v-mobilnoy-bane",
-    "coverImage": "/images/articles/voda-i-boyler-v-mobilnoy-bane-cover.webp",
-    "coverAlt": "Душевая кабина и бойлер в нашей бане",
-    "title": "Вода, душ и бойлер в мобильной бане: как сделать систему удобной и пережить зиму",
-    "seoTitle": "Вода, душ и бойлер в мобильной бане: как сделать систему удобной и пережить зиму",
-    "metaDescription": "Водоснабжение мобильной бани: бойлер, душ, разводка труб, слив, замерзание и консервация системы зимой.",
-    "excerpt": "Комфортный душ превращает баню из «парилки на выходные» в полноценное место отдыха. Но вода требует продуманной схемы: где ввод, как слить систему, что будет при морозе и как добраться до соединений при обслуживании.",
-    "category": "Экспертные материалы",
-    "date": "",
-    "readTime": 1,
-    "content": "<h2 id=\"section-1\">Ввод воды</h2>\n<p>Точка ввода должна быть привязана к планировке и защищена от механических нагрузок. Наружный участок трубы на морозе требует отдельного решения — утепления, греющего кабеля или возможности полного слива.</p>\n<h2 id=\"section-3\">Бойлер</h2>\n<p>Объем выбирают по числу пользователей и сценарию использования. Важно предусмотреть электропитание нужной мощности, предохранительную арматуру и возможность технического обслуживания.</p>\n<h2 id=\"section-5\">Разводка</h2>\n<p>Чем меньше скрытых неразборных соединений в недоступных местах, тем проще ремонт. Узлы лучше группировать там, где к ним можно добраться без разбора всей стены.</p>\n<h2 id=\"section-7\">Слив и канализация</h2>\n<p>Трасса должна иметь рабочий уклон и не создавать участков застоя. Выпуск должен быть согласован с септиком, локальной канализацией или другой системой участка.</p>\n<h2 id=\"section-9\">Консервация</h2>\n<p>Для периодически отапливаемой зимней бани нужен простой алгоритм: перекрыть ввод, слить бойлер и трубопроводы, освободить сифоны или защитить их от замерзания по проекту. Если процедура слишком сложная, ей не будут пользоваться.</p>\n<h3 id=\"section-11\">Факт-чек / опорные источники</h3>\n<p>СП 30.13330.2020; паспорта бойлеров и сантехнического оборудования.</p>",
-    "toc": [
-      {
-        "id": "section-1",
-        "title": "Ввод воды",
-        "level": 2
-      },
-      {
-        "id": "section-3",
-        "title": "Бойлер",
-        "level": 2
-      },
-      {
-        "id": "section-5",
-        "title": "Разводка",
-        "level": 2
-      },
-      {
-        "id": "section-7",
-        "title": "Слив и канализация",
-        "level": 2
-      },
-      {
-        "id": "section-9",
-        "title": "Консервация",
-        "level": 2
-      },
-      {
-        "id": "section-11",
-        "title": "Факт-чек / опорные источники",
-        "level": 3
-      }
-    ],
-    "photoBrief": "Схема водоснабжения; чек-лист консервации; узел бойлера и предохранительного клапана.",
-    "relatedSlugs": [
-      "pol-i-sliv-v-bane",
-      "elektrika-v-bane",
-      "uteplenie-mobilnoy-bani-dlya-zimy"
-    ],
-    "resourceLinks": [],
-    "image": "/images/articles/voda-i-boyler-v-mobilnoy-bane-cover.webp",
-    "imageAvif": "/images/articles/voda-i-boyler-v-mobilnoy-bane-cover.avif",
-    "imageAlt": "Душевая кабина и бойлер в нашей бане",
-    "imageWidth": 1536,
-    "imageHeight": 864,
-    "imageCaption": "Реальная фотография нашей бани."
-  },
-  {
-    "id": "word-15",
-    "slug": "otdelka-parnoy-i-polki",
-    "coverImage": "/images/articles/otdelka-parnoy-i-polki-cover.webp",
-    "coverAlt": "Деревянные полки и тёплый свет в компактной парной",
-    "title": "Чем отделывать парную: осина, липа, хвойная древесина и правильные полки",
-    "seoTitle": "Чем отделывать парную: осина, липа, хвойная древесина и правильные полки",
-    "metaDescription": "Материалы для отделки парной и полков: осина, липа, хвойные породы, сучки, смола, крепеж и защитные масла.",
-    "excerpt": "Древесина в парной работает в условиях высокой температуры, влажности и прямого контакта с телом. Поэтому требования к ней отличаются от требований к скрытому каркасу.",
-    "category": "Экспертные материалы",
-    "date": "",
-    "readTime": 1,
-    "content": "<h2 id=\"section-1\">Полки</h2>\n<p>Для полков ценят низкую теплопроводность, гладкость, отсутствие заноз, смоляных карманов и опасных дефектов. Осина — распространенный практичный вариант; в каталоге BANGER она используется для отделки парной и полков базовой серии «Исток».</p>\n<h2 id=\"section-3\">Стены и потолок</h2>\n<p>На видимых поверхностях важна стабильность геометрии и качество сортировки. Сильно смолистые участки хвойной древесины в зоне высокой температуры могут выделять смолу, поэтому материал распределяют по зонам осознанно.</p>\n<h2 id=\"section-5\">Крепеж</h2>\n<p>Металлические шляпки на поверхности полка могут сильно нагреваться. Крепеж лучше скрывать или применять решения, исключающие контакт кожи с металлом.</p>\n<h2 id=\"section-7\">Защитные покрытия</h2>\n<p>Для полков используют продукты, прямо предназначенные для бань и саун и допускающие контакт с такими поверхностями. Нельзя покрывать полки случайным интерьерным лаком только потому, что он «для дерева».</p>\n<h2 id=\"section-9\">Уход</h2>\n<p>После использования полки просушивают. Агрессивная бытовая химия и постоянное заливание водой сокращают срок службы поверхности.</p>\n<h3 id=\"section-11\">Факт-чек / опорные источники</h3>\n<p>Официальные данные NEOMID 200; каталог BANGER.SU по осиновой отделке; паспорта специализированных масел.</p>",
-    "toc": [
-      {
-        "id": "section-1",
-        "title": "Полки",
-        "level": 2
-      },
-      {
-        "id": "section-3",
-        "title": "Стены и потолок",
-        "level": 2
-      },
-      {
-        "id": "section-5",
-        "title": "Крепеж",
-        "level": 2
-      },
-      {
-        "id": "section-7",
-        "title": "Защитные покрытия",
-        "level": 2
-      },
-      {
-        "id": "section-9",
-        "title": "Уход",
-        "level": 2
-      },
-      {
-        "id": "section-11",
-        "title": "Факт-чек / опорные источники",
-        "level": 3
-      }
-    ],
-    "photoBrief": "Сравнение пород; фото полка крупным планом; схема скрытого крепежа.",
-    "relatedSlugs": [
-      "obrabotka-drevesiny-neomid-v-bane",
-      "ventilyatsiya-mobilnoy-bani",
-      "uhod-za-mobilnoy-baney"
-    ],
-    "resourceLinks": [],
-    "image": "/images/articles/otdelka-parnoy-i-polki-cover.webp",
-    "imageAvif": "/images/articles/otdelka-parnoy-i-polki-cover.avif",
-    "imageAlt": "Деревянные полки и тёплый свет в компактной парной",
-    "imageWidth": 1600,
-    "imageHeight": 900,
-    "imageCaption": "3D-визуал к материалу; не является проектом конкретной модели."
-  },
-  {
-    "id": "word-16",
-    "slug": "okna-i-dveri-v-bane",
-    "coverImage": "/images/articles/okna-i-dveri-v-bane-cover.webp",
-    "coverAlt": "Стеклянная дверь парной и её деревянное обрамление",
-    "title": "Окна и двери в бане: ПВХ, стекло, герметичность и теплопотери",
-    "seoTitle": "Окна и двери в бане: ПВХ, стекло, герметичность и теплопотери",
-    "metaDescription": "Как выбирать окна и двери для мобильной бани: ПВХ, панорамное остекление, стеклянная дверь в парную, монтаж и герметичность.",
-    "excerpt": "Окно или дверь может стать самым заметным мостиком холода и источником влаги в откосе. Поэтому красивое остекление нужно оценивать вместе с монтажным узлом.",
-    "category": "Экспертные материалы",
-    "date": "",
-    "readTime": 1,
-    "content": "<h2 id=\"section-1\">Входная дверь</h2>\n<p>ПВХ-дверь удобна стабильной геометрией и герметичным притвором, но качество профиля и монтажа имеет значение. Металлическая дверь дает другое ощущение прочности, но требует контроля теплового моста и конденсата.</p>\n<h2 id=\"section-3\">Дверь в парную</h2>\n<p>Стеклянные двери не боятся влаги, визуально облегчают помещение и удобны в уходе. Важны закаленное стекло, корректные зазоры и фурнитура, рассчитанная на банные условия.</p>\n<h2 id=\"section-5\">Окна</h2>\n<p>Чем больше площадь остекления, тем выше требования к стеклопакету и монтажу. Панорамное окно нужно учитывать и при подборе печи, потому что холодная стеклянная поверхность увеличивает тепловую нагрузку.</p>\n<h2 id=\"section-7\">Монтажный шов</h2>\n<p>Вода и пар не должны уходить в утеплитель вокруг рамы. Узел примыкания должен быть защищен и с внутренней, и с наружной стороны по проекту.</p>\n<h2 id=\"section-9\">Регулировка</h2>\n<p>После транспортировки и сезонных подвижек деревянной конструкции двери и окна иногда требуют регулировки. Это нормальная сервисная операция, если она предусмотрена конструкцией.</p>\n<h3 id=\"section-11\">Факт-чек / опорные источники</h3>\n<p>Проектные требования конкретной модели; паспорта оконных и дверных систем.</p>",
-    "toc": [
-      {
-        "id": "section-1",
-        "title": "Входная дверь",
-        "level": 2
-      },
-      {
-        "id": "section-3",
-        "title": "Дверь в парную",
-        "level": 2
-      },
-      {
-        "id": "section-5",
-        "title": "Окна",
-        "level": 2
-      },
-      {
-        "id": "section-7",
-        "title": "Монтажный шов",
-        "level": 2
-      },
-      {
-        "id": "section-9",
-        "title": "Регулировка",
-        "level": 2
-      },
-      {
-        "id": "section-11",
-        "title": "Факт-чек / опорные источники",
-        "level": 3
-      }
-    ],
-    "photoBrief": "Разрез монтажного шва; стеклянная дверь; тепловая схема окна.",
-    "relatedSlugs": [
-      "uteplenie-mobilnoy-bani-dlya-zimy",
-      "kak-vybrat-pech-dlya-mobilnoy-bani",
-      "kak-prinyat-mobilnuyu-banyu"
-    ],
-    "resourceLinks": [],
-    "image": "/images/articles/okna-i-dveri-v-bane-cover.webp",
-    "imageAvif": "/images/articles/okna-i-dveri-v-bane-cover.avif",
-    "imageAlt": "Стеклянная дверь парной и её деревянное обрамление",
-    "imageWidth": 1536,
-    "imageHeight": 864,
-    "imageCaption": "Реальная фотография нашей бани."
-  },
-  {
-    "id": "word-17",
-    "slug": "fasad-mobilnoy-bani",
-    "coverImage": "/images/articles/fasad-mobilnoy-bani-cover.webp",
-    "coverAlt": "Деревянный фасад и графитовый оконный узел",
-    "title": "Фасад мобильной бани: планкен, дерево, графитовые элементы и защита от солнца и дождя",
-    "seoTitle": "Фасад мобильной бани: планкен, дерево, графитовые элементы и защита от солнца и дождя",
-    "metaDescription": "Как устроить долговечный фасад мобильной бани: деревянная облицовка, планкен, вентзазор, антисептик, масло и обновление покрытия.",
-    "excerpt": "Фасад — это не только цвет. Наружная древесина получает ультрафиолет, дождь, снег и перепады температуры, поэтому долговечность зависит от системы: защита древесины, вентиляционный зазор, правильный крепеж и регулярное обновление финиша.",
-    "category": "Экспертные материалы",
-    "date": "",
-    "readTime": 1,
-    "content": "<h2 id=\"section-1\">Вентиляционный зазор</h2>\n<p>Облицовка должна иметь возможность высыхать с обратной стороны. Если наружная доска прижата к мокрой мембране без воздуха, покрытие стареет быстрее.</p>\n<h2 id=\"section-3\">Антисептик и финиш</h2>\n<p>Биозащита не всегда является декоративным покрытием. Для наружных поверхностей важно понимать, нужен ли поверх антисептика финиш от воды и ультрафиолета. NEOMID 440, например, для наружного применения производитель рекомендует закрывать финишным ЛКМ.</p>\n<h2 id=\"section-5\">Цвет</h2>\n<p>Темные графитовые фасады сильнее нагреваются на солнце, а натуральные тона быстрее показывают посерение. У любого решения есть график обслуживания.</p>\n<h2 id=\"section-7\">Крепеж</h2>\n<p>Фасадный крепеж должен быть стойким к коррозии и не давать потеков. В скрытых системах важно соблюдать зазоры для сезонного изменения размеров доски.</p>\n<h2 id=\"section-9\">Обновление</h2>\n<p>Наружное покрытие не является вечным. Клиенту лучше сразу объяснить, как понять, что пришло время обновить масло или краску, чем обещать «не требует ухода».</p>\n<h3 id=\"section-11\">Факт-чек / опорные источники</h3>\n<p>Официальные рекомендации NEOMID 440/445; инструкции производителей фасадных покрытий.</p>",
-    "toc": [
-      {
-        "id": "section-1",
-        "title": "Вентиляционный зазор",
-        "level": 2
-      },
-      {
-        "id": "section-3",
-        "title": "Антисептик и финиш",
-        "level": 2
-      },
-      {
-        "id": "section-5",
-        "title": "Цвет",
-        "level": 2
-      },
-      {
-        "id": "section-7",
-        "title": "Крепеж",
-        "level": 2
-      },
-      {
-        "id": "section-9",
-        "title": "Обновление",
-        "level": 2
-      },
-      {
-        "id": "section-11",
-        "title": "Факт-чек / опорные источники",
-        "level": 3
-      }
-    ],
-    "photoBrief": "Схема вентфасада; палитра; фото обновления масла; крепеж.",
-    "relatedSlugs": [
-      "obrabotka-drevesiny-neomid-v-bane",
-      "uhod-za-mobilnoy-baney"
-    ],
-    "resourceLinks": [
       {
         "href": "/kontakty#zayavka",
-        "label": "Обсудить цвет фасада"
+        "label": "Получить консультацию"
+      },
+      {
+        "href": "/nashi-raboty",
+        "label": "Посмотреть реализованные проекты"
       }
     ],
-    "image": "/images/articles/fasad-mobilnoy-bani-cover.webp",
-    "imageAvif": "/images/articles/fasad-mobilnoy-bani-cover.avif",
-    "imageAlt": "Деревянный фасад и графитовый оконный узел",
-    "imageWidth": 1600,
-    "imageHeight": 900,
-    "imageCaption": "3D-визуал к материалу; не является проектом конкретной модели."
+    "updatedAt": "2026-11-27",
+    "presentation": "anatomy"
   },
   {
-    "id": "word-18",
-    "slug": "dostavka-i-ustanovka-mobilnoy-bani",
-    "coverImage": "/images/articles/dostavka-i-ustanovka-mobilnoy-bani-cover.webp",
-    "coverAlt": "Установка прямоугольного банного модуля краном",
-    "title": "Как доставляют и устанавливают готовую мобильную баню: что происходит в день монтажа",
-    "seoTitle": "Как доставляют и устанавливают готовую мобильную баню: что происходит в день монтажа",
-    "metaDescription": "Как проходит доставка мобильной бани: подготовка маршрута, манипулятор или кран, установка на фундамент, выверка и подключение.",
-    "excerpt": "Сильная сторона мобильной бани — большая часть работ выполняется на производстве. Но финальный результат зависит от того, насколько точно подготовлены маршрут, фундамент и монтаж на участке.",
-    "category": "Экспертные материалы",
-    "date": "",
-    "readTime": 1,
-    "content": "<h2 id=\"section-1\">Маршрут</h2>\n<p>До выезда проверяют ограничения по высоте и ширине, состояние подъезда, повороты, мосты, провода и ветки. Клиент должен заранее отправить фото и размеры проблемных мест.</p>\n<h2 id=\"section-3\">Разгрузка</h2>\n<p>Способ зависит от массы, габаритов и доступности участка. Манипулятор удобен, когда может подъехать близко; при большом вылете или препятствиях нужен отдельный кран.</p>\n<h2 id=\"section-5\">Посадка на фундамент</h2>\n<p>Модуль опускают на проектные точки опирания, проверяют положение и уровень. Нельзя компенсировать ошибку в фундаменте случайными деревянными обрезками.</p>\n<h2 id=\"section-7\">Стыковка модулей</h2>\n<p>Для двухмодульных бань монтаж включает выверку геометрии, стыковку конструкций, утепление и герметизацию соединения, а также восстановление отделки.</p>\n<h2 id=\"section-9\">Подключение</h2>\n<p>После установки баня подготовлена к подключению коммуникаций и дальнейшему использованию. Первый запуск выполняют после подключения по согласованной схеме и проверки электрики, воды, слива, печи и дымохода. Клиенту передают инструкции по первому запуску и уходу.</p>\n<h3 id=\"section-11\">Факт-чек / опорные источники</h3>\n<p>Технологическая карта производителя/монтажной бригады; требования перевозчика.</p>",
+    "id": "editorial-20261116-03",
+    "slug": "pochemu-ne-ispolzuem-epps-v-polu",
+    "title": "Почему BANGER не использует ЭППС в стандартном деревянном полу",
+    "seoTitle": "ЭППС в деревянном полу бани: почему BANGER выбирает минеральную вату",
+    "metaDescription": "Разбираем свойства экструдированного пенополистирола и минеральной ваты в деревянном перекрытии. Почему решение зависит от всей конструкции, а не от одного материала.",
+    "excerpt": "ЭППС — экструдированный пенополистирол. Это жёсткий теплоизоляционный материал с низким водопоглощением и высокой прочностью на сжатие. Его применяют в ряде конструкций, например в специально рассчитанных полах и основаниях. Но материал нельзя оценивать отдельно от того узла, в который его устанавливают.",
+    "category": "О технологии BANGER",
+    "date": "2026-11-16",
+    "readTime": 3,
+    "coverImage": "/images/articles/2026-11-26/pochemu-ne-ispolzuem-epps-v-polu.webp",
+    "coverAlt": "Волокнистый утеплитель в деревянном каркасе. Выбор теплоизоляции зависит от всей конструкции пола.",
+    "image": "/images/articles/2026-11-26/pochemu-ne-ispolzuem-epps-v-polu.webp",
+    "imageAlt": "Волокнистый утеплитель в деревянном каркасе. Выбор теплоизоляции зависит от всей конструкции пола.",
+    "imageCaption": "3D-визуализация. Волокнистый утеплитель в деревянном каркасе. Выбор теплоизоляции зависит от всей конструкции пола.",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "content": "<p>ЭППС — экструдированный пенополистирол. Это жёсткий теплоизоляционный материал с низким водопоглощением и высокой прочностью на сжатие. Его применяют в ряде конструкций, например в специально рассчитанных полах и основаниях. Но материал нельзя оценивать отдельно от того узла, в который его устанавливают.</p>\n<p>В стандартном деревянном полу BANGER используется минеральная вата ISOVER или URSA толщиной 100 мм. Такой выбор связан с принятой каркасной конструкцией и способом заполнения пространства между деревянными элементами. Это не означает, что ЭППС запрещён для любых банных конструкций. Важно понять, почему в одном узле подходит один материал, а в другом — другой.</p>\n<h2 id=\"section-1\">Чем отличается деревянный пол мобильной бани</h2>\n<p>В каркасном перекрытии утеплитель размещается между деревянными лагами. В конструкции есть древесина, защитные слои, нижняя обшивка и, в мокрых зонах, отдельная система водоотведения. Для такого пола важны не только теплоизоляционные характеристики, но и возможность контролировать влажность деревянных элементов.</p>\n<p>Минеральная вата заполняет пространство между лагами и подходит для ненагружаемых полостей при условии правильного монтажа. Она должна быть защищена от продувания и увлажнения. Со стороны помещения предусматриваются необходимые парозащитные и гидроизоляционные решения в зависимости от зоны. В парной и помывочной вода должна уходить по предусмотренной водосборной поверхности, а не попадать в утеплитель.</p>\n<h2 id=\"section-3\">Что важно учитывать при применении ЭППС</h2>\n<p>ЭППС имеет низкую паропроницаемость и работает иначе, чем волокнистая изоляция. В некоторых конструкциях это полезно, но в деревянном перекрытии нужно заранее понимать, как будут высыхать лаги и соседние материалы, если влага всё же попадёт внутрь. Жёсткие плиты также требуют точной подгонки и решения стыков. Незаполненные щели могут стать местами продувания.</p>\n<p>Дополнительно проверяют температурные ограничения, пожарно-технические характеристики и требования производителя к защите материала. Нельзя использовать один показатель из паспорта отдельной марки как характеристику всех видов ЭППС. Разные изделия и области применения могут отличаться.</p>\n<h2 id=\"section-5\">Почему BANGER придерживается выбранной системы</h2>\n<p>В стандартной конструкции BANGER используется минеральная вата ISOVER или URSA толщиной 100 мм в стенах, полу и потолке. Это единый подход к заполнению каркасных полостей. Он требует аккуратной установки, защиты от продувания и влаги, герметичных примыканий и правильной организации мокрых зон.</p>\n<p>Выбор минеральной ваты не означает, что она сама по себе решает все вопросы влажности. Если в полу нет корректной гидроизоляции, трапа и отвода воды, никакой утеплитель не исправит конструктивную ошибку. И наоборот, правильно рассчитанный узел с ЭППС может применяться в тех местах, где это допускает проект и документация материала.</p>\n<h2 id=\"section-7\">Почему нельзя говорить, что ЭППС «всегда плохой»</h2>\n<p>ЭППС используется в разных строительных системах и может быть уместен при проектном обосновании. Некорректно утверждать, что он совершенно непригоден для любой бани. Вопрос в том, подходит ли он конкретному деревянному перекрытию, как защищены горючие материалы, как решены стыки и где будет отводиться влага.</p>\n<p>Для покупателя практический вывод простой: сравнивать нужно не названия утеплителей, а полную конструкцию пола. Попросите показать разрез, указать слои, способ гидроизоляции, защиту снизу, трап и путь отвода воды.</p>\n<h3 id=\"subsection-1\">Частые вопросы</h3>\n<section class=\"article-faq-item\"><h3 id=\"faq-1\">ЭППС совсем нельзя использовать в бане?</h3><p>Нет. Возможность применения зависит от конструкции, назначения слоя и требований производителя материала.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-2\">Почему в стандартном полу BANGER минеральная вата?</h3><p>Она предусмотрена в принятой деревянной каркасной конструкции для заполнения полостей.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-3\">Минеральная вата не намокает?</h3><p>Она может увлажняться, поэтому необходимы корректные защитные слои и водоотведение в мокрых зонах.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-4\">Что важнее — утеплитель или гидроизоляция?</h3><p>Они выполняют разные функции. В мокрой зоне сначала нужно обеспечить правильный сбор и отвод воды, а утеплитель защитить от увлажнения.</p></section>",
     "toc": [
       {
         "id": "section-1",
-        "title": "Маршрут",
+        "title": "Чем отличается деревянный пол мобильной бани",
         "level": 2
       },
       {
         "id": "section-3",
-        "title": "Разгрузка",
+        "title": "Что важно учитывать при применении ЭППС",
         "level": 2
       },
       {
         "id": "section-5",
-        "title": "Посадка на фундамент",
+        "title": "Почему BANGER придерживается выбранной системы",
         "level": 2
       },
       {
         "id": "section-7",
-        "title": "Стыковка модулей",
+        "title": "Почему нельзя говорить, что ЭППС «всегда плохой»",
         "level": 2
       },
       {
-        "id": "section-9",
-        "title": "Подключение",
-        "level": 2
-      },
-      {
-        "id": "section-11",
-        "title": "Факт-чек / опорные источники",
+        "id": "subsection-1",
+        "title": "Частые вопросы",
         "level": 3
       }
     ],
-    "photoBrief": "Фото перевозки; схема зоны крана; установка на сваи; стыковка двух модулей.",
     "relatedSlugs": [
-      "podgotovka-ploshchadki-pod-mobilnuyu-banyu",
-      "fundament-dlya-mobilnoy-bani-bloki-ili-svai",
-      "kak-prinyat-mobilnuyu-banyu"
+      "uteplenie-mobilnoy-bani-dlya-zimy",
+      "pol-i-sliv-v-bane"
     ],
-    "resourceLinks": [],
-    "image": "/images/articles/dostavka-i-ustanovka-mobilnoy-bani-cover.webp",
-    "imageAvif": "/images/articles/dostavka-i-ustanovka-mobilnoy-bani-cover.avif",
-    "imageAlt": "Установка прямоугольного банного модуля краном",
-    "imageWidth": 1600,
-    "imageHeight": 900,
-    "imageCaption": "3D-визуал к материалу; не является проектом конкретной модели."
+    "resourceLinks": [
+      {
+        "href": "/katalog/bani",
+        "label": "Подобрать баню и комплектацию"
+      },
+      {
+        "href": "/kontakty#zayavka",
+        "label": "Получить консультацию"
+      },
+      {
+        "href": "/nashi-raboty",
+        "label": "Посмотреть реализованные проекты"
+      }
+    ],
+    "updatedAt": "2026-11-27",
+    "presentation": "comparison"
   },
   {
-    "id": "word-19",
-    "slug": "kak-prinyat-mobilnuyu-banyu",
-    "coverImage": "/images/articles/kak-prinyat-mobilnuyu-banyu-cover.webp",
-    "coverAlt": "Проверка окна и отделки при приёмке бани",
-    "title": "Как принять готовую мобильную баню: чек-лист покупателя перед подписанием акта",
-    "seoTitle": "Как принять готовую мобильную баню: чек-лист покупателя перед подписанием акта",
-    "metaDescription": "Чек-лист приемки мобильной бани: геометрия, отделка, двери, окна, печь, дымоход, электрика, вода, слив и документы.",
-    "excerpt": "Приемка — это не поиск микроскопической царапины, а системная проверка того, что баня соответствует договору и безопасно работает. Лучший производитель не боится прозрачного чек-листа.",
-    "category": "Экспертные материалы",
-    "date": "",
-    "readTime": 1,
-    "content": "<h2 id=\"section-1\">Документы</h2>\n<p>Сверьте модель, планировку, комплектацию, перечень опций и серийное/проектное обозначение. Проверьте инструкции на печь, дымоход, электрическое и сантехническое оборудование.</p>\n<h2 id=\"section-3\">Геометрия и внешний вид</h2>\n<p>Осмотрите фасад, кровлю, стыки, углы, состояние при транспортировке. Внутри проверьте двери, окна, зазоры, полки и отсутствие незакрепленных элементов.</p>\n<h2 id=\"section-5\">Печь и дымоход</h2>\n<p>Проверьте крепление, защитные экраны, проходные узлы, положение дымохода и доступ для обслуживания. Первый розжиг лучше выполнять по инструкции производителя.</p>\n<h2 id=\"section-7\">Электрика</h2>\n<p>Щит должен быть подписан, свет и оборудование — включаться, кабельные вводы — быть закрыты. Проверку защитных устройств выполняет специалист.</p>\n<h2 id=\"section-9\">Вода и слив</h2>\n<p>Подайте воду, проверьте соединения и отсутствие течей, работу бойлера, душа и слива. Вода не должна стоять в мокрой зоне.</p>\n<h2 id=\"section-11\">Фиксация замечаний</h2>\n<p>Все замечания записывают в акт с фотографиями и понятным сроком устранения. Устная договоренность «потом приедем» хуже конкретной записи.</p>\n<h3 id=\"section-13\">Факт-чек / опорные источники</h3>\n<p>Договор и спецификация конкретного заказа; паспорта оборудования; проектная документация.</p>",
+    "id": "editorial-20261116-04",
+    "slug": "prolivnoy-pol-v-bane",
+    "title": "Проливной пол в бане: подъёмные щиты из лиственницы и система водоотведения",
+    "seoTitle": "Проливной пол в бане: щиты из лиственницы, трап и сухой затвор | BANGER",
+    "metaDescription": "Как устроен проливной настил, зачем поднимать деревянные щиты, что находится под ними и как обслуживать водоотведение после банных процедур.",
+    "excerpt": "Проливной пол — это не просто доски с промежутками. Его задача — дать воде пройти через настил и направить её на специально подготовленную водосборную поверхность, откуда она уходит через трап в систему отвода стоков. Деревянная поверхность остаётся удобной для ходьбы, а гидроизоляция и слив защищают конструкцию от постоянного увлажнения.",
+    "category": "О технологии BANGER",
+    "date": "2026-11-16",
+    "readTime": 4,
+    "coverImage": "/images/articles/2026-11-26/prolivnoy-pol-v-bane.webp",
+    "coverAlt": "Подъёмные деревянные щиты над водосборной поверхностью с трапом. Тип затвора определяет проект.",
+    "image": "/images/articles/2026-11-26/prolivnoy-pol-v-bane.webp",
+    "imageAlt": "Подъёмные деревянные щиты над водосборной поверхностью с трапом. Тип затвора определяет проект.",
+    "imageCaption": "3D-визуализация. Подъёмные деревянные щиты над водосборной поверхностью с трапом. Тип затвора определяет проект.",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "content": "<p>Проливной пол — это не просто доски с промежутками. Его задача — дать воде пройти через настил и направить её на специально подготовленную водосборную поверхность, откуда она уходит через трап в систему отвода стоков. Деревянная поверхность остаётся удобной для ходьбы, а гидроизоляция и слив защищают конструкцию от постоянного увлажнения.</p>\n<p>Такое исполнение нужно проектировать заранее. Если вода попадает на лаги, утеплитель или нижнюю обшивку, а не в предусмотренный водосборный слой, это уже не корректно устроенная система проливного пола.</p>\n<h2 id=\"section-1\">Верхний настил: почему используют съёмные щиты</h2>\n<p>Верхняя часть пола может быть выполнена в виде отдельных съёмных или подъёмных деревянных щитов. Между элементами предусмотрены промежутки, через которые вода проходит вниз. Щиты должны быть устойчивыми, иметь безопасные кромки и сниматься без чрезмерных усилий. Их конструкция зависит от планировки и доступной высоты пола.</p>\n<p>В клиентской бане BANGER «Скандинавия» 6 × 2,6 м использованы подъёмные щиты из лиственницы. Это индивидуальное исполнение конкретного заказа. Такой настил удобен тем, что после использования его можно поднять, убрать загрязнения и просушить поверхность под ним. Лиственница имеет выразительную текстуру и применяется в наружных и влажных условиях, но сама по себе не является водонепроницаемой. Дерево всё равно нуждается в уходе и просушке.</p>\n<h2 id=\"section-3\">Что находится под щитами</h2>\n<p>Под деревянным настилом располагается водосборная поверхность с гидроизоляцией и предусмотренным уклоном к трапу. Гидроизоляционный слой должен быть совместим с выбранной системой, а примыкания к стенам и сливному узлу — герметичными. Вода направляется к водоприёмнику и далее уходит по трубопроводу в согласованную систему участка.</p>\n<p>Трап должен оставаться доступным для очистки. В нём могут скапливаться волосы, листья, песок и другие загрязнения. Если узел полностью закрыт несъёмной отделкой, обслуживание становится сложнее. Поэтому доступ к сливу нужно предусмотреть в конструкции.</p>\n<p>В клиентском проекте «Скандинавия» 6 × 2,6 м дополнительно предусмотрено организованное водоотведение с сухим затвором. Он препятствует поступлению запаха из канализации при отсутствии воды в обычном гидрозатворе. Устройство и обслуживание сухого затвора зависят от конкретной модели изделия.</p>\n<h2 id=\"section-5\">Чем подъёмный настил удобен в эксплуатации</h2>\n<p>После парения можно поднять щиты, удалить загрязнения, промыть доступную водосборную поверхность и дать древесине просохнуть. Это облегчает уборку и позволяет заметить, если вода задерживается в углах или возле трапа. При регулярном уходе легче поддерживать чистоту и контролировать состояние пола.</p>\n<p>При этом подъёмные щиты не отменяют необходимости просушки помещения. После использования нужно удалить видимую воду, очистить трап и использовать предусмотренную вентиляцию. Деревянные элементы нельзя оставлять постоянно мокрыми.</p>\n<h2 id=\"section-7\">Зимняя эксплуатация</h2>\n<p>Если баня зимой не отапливается, вода в трубах и сливной системе может замёрзнуть. Подъём настила не защищает трубопровод от промерзания. Перед длительным простоем выполняют слив системы по инструкции и проверяют, не осталось ли воды в доступных участках. Порядок зависит от конфигурации водоотведения и установленного оборудования.</p>\n<h2 id=\"section-9\">Что согласовать при заказе</h2>\n<p>Проливной пол — отдельное исполнение, поэтому в спецификации нужно зафиксировать:\n- помещения, где он предусмотрен;\n- материал и конструкцию настила;\n- возможность подъёма или снятия щитов;\n- состав и устройство гидроизоляции;\n- расположение трапа;\n- тип затвора;\n- направление и точку отвода стоков;\n- порядок обслуживания зимой.</p>\n<p>Не следует считать подъёмные щиты из лиственницы и сухой затвор обязательной частью стандартной комплектации всех бань BANGER. Эти элементы указываются для конкретного проекта.</p>\n<h3 id=\"subsection-1\">Частые вопросы</h3>\n<section class=\"article-faq-item\"><h3 id=\"faq-1\">Чем проливной пол отличается от обычного деревянного?</h3><p>Вода проходит через настил на отдельную водосборную поверхность и уходит через трап, а не попадает на деревянные лаги.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-2\">Зачем нужны подъёмные щиты?</h3><p>Они облегчают уборку и просушку поверхности под настилом.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-3\">Лиственница не боится воды?</h3><p>Она подходит для ряда влажных условий, но не является водонепроницаемой. Её нужно очищать и просушивать.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-4\">Сухой затвор обязателен?</h3><p>Нет. Его применение зависит от схемы водоотведения и выбранного оборудования.</p></section>",
     "toc": [
       {
         "id": "section-1",
-        "title": "Документы",
+        "title": "Верхний настил: почему используют съёмные щиты",
         "level": 2
       },
       {
         "id": "section-3",
-        "title": "Геометрия и внешний вид",
+        "title": "Что находится под щитами",
         "level": 2
       },
       {
         "id": "section-5",
-        "title": "Печь и дымоход",
+        "title": "Чем подъёмный настил удобен в эксплуатации",
         "level": 2
       },
       {
         "id": "section-7",
-        "title": "Электрика",
+        "title": "Зимняя эксплуатация",
         "level": 2
       },
       {
         "id": "section-9",
-        "title": "Вода и слив",
+        "title": "Что согласовать при заказе",
         "level": 2
       },
       {
-        "id": "section-11",
-        "title": "Фиксация замечаний",
-        "level": 2
-      },
-      {
-        "id": "section-13",
-        "title": "Факт-чек / опорные источники",
+        "id": "subsection-1",
+        "title": "Частые вопросы",
         "level": 3
       }
     ],
-    "photoBrief": "Печатный чек-лист на 30 пунктов; фото узлов, которые нужно осмотреть.",
     "relatedSlugs": [
-      "dostavka-i-ustanovka-mobilnoy-bani",
+      "pol-i-sliv-v-bane",
       "uhod-za-mobilnoy-baney"
     ],
     "resourceLinks": [
       {
-        "href": "/usloviya-zakaza",
-        "label": "Условия заказа"
+        "href": "/katalog/bani",
+        "label": "Подобрать баню и комплектацию"
+      },
+      {
+        "href": "/kontakty#zayavka",
+        "label": "Получить консультацию"
+      },
+      {
+        "href": "/nashi-raboty",
+        "label": "Посмотреть реализованные проекты"
       }
     ],
-    "image": "/images/articles/kak-prinyat-mobilnuyu-banyu-cover.webp",
-    "imageAvif": "/images/articles/kak-prinyat-mobilnuyu-banyu-cover.avif",
-    "imageAlt": "Проверка окна и отделки при приёмке бани",
-    "imageWidth": 1600,
-    "imageHeight": 900,
-    "imageCaption": "3D-визуал к материалу; не является проектом конкретной модели."
+    "updatedAt": "2026-11-27",
+    "presentation": "anatomy"
   },
   {
-    "id": "word-20",
-    "slug": "uhod-za-mobilnoy-baney",
-    "coverImage": "/images/articles/uhod-za-mobilnoy-baney-cover.webp",
-    "coverAlt": "Просушка и очистка деревянных полков после использования",
-    "title": "Как ухаживать за мобильной баней после покупки: сушка, древесина, печь, дымоход и сезонное обслуживание",
-    "seoTitle": "Как ухаживать за мобильной баней после покупки: сушка, древесина, печь, дымоход и сезонное обслуживание",
-    "metaDescription": "Практический регламент ухода за мобильной баней: что делать после каждого парения, раз в сезон и перед зимой.",
-    "excerpt": "Большая часть проблем деревянной бани начинается не в день строительства, а после месяцев эксплуатации: помещение не сушат, вода остается в сливе, фасад годами не обновляют, а дымоход не чистят. Простой регламент обслуживания продлевает срок службы лучше многих дорогих опций.",
-    "category": "Экспертные материалы",
-    "date": "",
-    "readTime": 2,
-    "content": "<h2 id=\"section-1\">После каждого использования</h2>\n<p>Удалить воду с пола, открыть режим сушки, просушить полки и текстиль, проверить, что вентиляционные каналы не закрыты. Не оставлять баню герметично закрытой и мокрой.</p>\n<h2 id=\"section-3\">Раз в месяц или по интенсивности</h2>\n<p>Осматривать места вокруг печи и дымохода, крепления полков, герметичность душа и состояние сливов. Любые темные влажные пятна лучше исследовать сразу, а не ждать запаха плесени.</p>\n<h2 id=\"section-5\">Сезонно</h2>\n<p>Проверять наружное покрытие, кровлю, водостоки, фундамент и регулировку дверей/окон. Деревянная конструкция может немного изменять размеры в течение года, поэтому периодическая регулировка — нормальная часть обслуживания.</p>\n<h2 id=\"section-7\">Дымоход</h2>\n<p>Периодичность чистки зависит от режима топки, топлива и системы. Нельзя ждать полного ухудшения тяги. Осмотр и очистку выполняют по паспорту печи и дымохода.</p>\n<h2 id=\"section-9\">Перед морозами</h2>\n<p>Если баня используется периодически, воду из труб, бойлера и уязвимых сантехнических узлов сливают по инструкции. Проверяют, что наружные вводы защищены от замерзания.</p>\n<h2 id=\"section-11\">История обслуживания</h2>\n<p>Полезно вести простой журнал: дата обработки фасада, чистки дымохода, замены оборудования, регулировки дверей. Для производителя такой журнал может стать частью гарантийного сервиса и личного кабинета клиента.</p>\n<h3 id=\"section-13\">Факт-чек / опорные источники</h3>\n<p>Паспорта оборудования и покрытий; инструкции производителя бани.</p>",
+    "id": "editorial-20261116-05",
+    "slug": "otkrytaya-ili-zakrytaya-kamenka",
+    "title": "Открытая или закрытая каменка: в чём разница и что выбрать для бани",
+    "seoTitle": "Открытая или закрытая каменка: отличия и выбор печи | BANGER",
+    "metaDescription": "Сравниваем устройство открытой и закрытой каменки, подачу воды, нагрев камней, обслуживание и подбор печи под объём парной.",
+    "excerpt": "Открытая и закрытая каменка отличаются не внешним видом печи, а тем, как расположены камни и каким образом они взаимодействуют с воздухом парной. От этого зависят особенности нагрева, подача воды, обслуживание и ощущения во время парения. Но нельзя утверждать, что один тип каменки всегда лучше другого: результат определяется конструкцией конкретной печи и режимом её эксплуатации.",
+    "category": "Печи и пар",
+    "date": "2026-11-16",
+    "readTime": 4,
+    "coverImage": "/images/articles/2026-11-26/otkrytaya-ili-zakrytaya-kamenka.webp",
+    "coverAlt": "Сравнение верхних частей открытой и закрытой каменок; устройство конкретной печи уточняют по паспорту.",
+    "image": "/images/articles/2026-11-26/otkrytaya-ili-zakrytaya-kamenka.webp",
+    "imageAlt": "Сравнение верхних частей открытой и закрытой каменок; устройство конкретной печи уточняют по паспорту.",
+    "imageCaption": "3D-визуализация. Сравнение верхних частей открытой и закрытой каменок; устройство конкретной печи уточняют по паспорту.",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "content": "<p>Открытая и закрытая каменка отличаются не внешним видом печи, а тем, как расположены камни и каким образом они взаимодействуют с воздухом парной. От этого зависят особенности нагрева, подача воды, обслуживание и ощущения во время парения. Но нельзя утверждать, что один тип каменки всегда лучше другого: результат определяется конструкцией конкретной печи и режимом её эксплуатации.</p>\n<h2 id=\"section-1\">Как устроена открытая каменка</h2>\n<p>В открытой каменке камни располагаются в доступной чаше, корзине или сетке. Они контактируют с воздухом парной и отдают ему тепло. Воду подают непосредственно на нагретые камни в пределах, разрешённых производителем. Количество воды и интервалы между подачами влияют на результат: чрезмерная порция может резко увеличить влажность и охладить поверхность камней.</p>\n<p>Открытая конструкция обычно удобна для визуального контроля и обслуживания. После полного остывания можно осмотреть загрузку, удалить раскрошившиеся фрагменты и проверить, не забились ли промежутки между камнями. Однако доступность камней не означает, что к ним можно прикасаться во время работы: они способны сохранять очень высокую температуру.</p>\n<h2 id=\"section-3\">Как устроена закрытая каменка</h2>\n<p>В закрытой каменке камни находятся во внутренней камере, отделённой от воздуха парной корпусом или специальной конструкцией. Вода подаётся через предусмотренное отверстие, дверцу или распределитель. В некоторых моделях закрытая камера позволяет нагревать камни до более высокой температуры, при этом воздух в помещении может оставаться относительно умеренным.</p>\n<p>Но слово «закрытая» само по себе не гарантирует определённый режим или качество пара. Конструкции отличаются: у одних печей есть отдельный канал подачи воды, у других — комбинированная система с открытой и закрытой зонами. Поэтому сравнивать нужно не названия, а паспортные характеристики и рекомендации производителя.</p>\n<h2 id=\"section-5\">Как каменка влияет на парение</h2>\n<p>При подаче воды часть тепла камней расходуется на нагрев и испарение. Если камни достаточно прогреты и конструкция рассчитана на выбранный объём воды, парообразование происходит в предусмотренном режиме. Если камни холодные или вода подаётся слишком быстро, результат может быть менее комфортным.</p>\n<p>Ощущения зависят не только от типа каменки. Важны температура воздуха, влажность, масса и расположение камней, вентиляция, объём парной и привычки человека. Поэтому по одной фотографии печи невозможно определить, насколько комфортным будет парение.</p>\n<h2 id=\"section-7\">Что учитывать при выборе печи</h2>\n<p>Сначала определяют объём парной и сопоставляют его с диапазоном, указанным изготовителем печи. Затем учитывают площадь остекления, утепление, высоту потолка, желаемый режим парения, допустимую массу камней и требования к дымоходу. Важны также удобство загрузки дров и расположение топочной дверцы.</p>\n<p>В проектах BANGER корпус дровяной печи находится в парной, а топочная дверца выводится в соседнее помещение — помывочную или комнату отдыха — в зависимости от планировки. Это позволяет обслуживать печь, не занося дрова в парную. Но положение корпуса, защитных экранов и дымохода должно быть предусмотрено проектом.</p>\n<h2 id=\"section-9\">Обслуживание каменки</h2>\n<p>Камни осматривают только после полного остывания печи. Удаляют разрушившиеся фрагменты и пыль, проверяют состояние камеры и укладывают загрузку в соответствии с инструкцией. Не превышайте допустимую массу и не перекрывайте воздушные каналы, если производитель требует их свободного прохождения.</p>\n<p>Воду подают только в те места и в том количестве, которые разрешены паспортом печи. Не используйте ароматические смеси, масла и другие добавки, если изготовитель прямо не допускает их применение.</p>\n<h2 id=\"section-11\">Какую каменку выбрать</h2>\n<p>Если важны простота осмотра и привычная подача воды на доступные камни, может подойти открытая конструкция. Если хочется другого режима нагрева и управляемой подачи воды в отдельную камеру, стоит рассмотреть закрытую. Для комбинированных моделей сравните, как работают обе зоны и какие ограничения указаны в инструкции.</p>\n<p>Главный критерий — не модное название, а соответствие печи объёму парной, безопасный монтаж и понятное обслуживание. При заказе бани согласуйте модель печи до изготовления, чтобы правильно расположить топочную дверцу, защиту и дымоход.</p>\n<h3 id=\"subsection-1\">Частые вопросы</h3>\n<section class=\"article-faq-item\"><h3 id=\"faq-1\">Закрытая каменка всегда даёт более лёгкий пар?</h3><p>Нет. Это зависит от конструкции, температуры камней, количества воды и режима эксплуатации.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-2\">Можно ли лить воду на любую часть печи?</h3><p>Нет. Подача воды допускается только в зоны, предусмотренные производителем.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-3\">Можно ли менять камни самостоятельно?</h3><p>Только после полного остывания и по инструкции конкретной печи.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-4\">Что важнее — открытая или закрытая каменка?</h3><p>Важнее, чтобы печь подходила объёму парной и желаемому режиму, а её установка соответствовала требованиям производителя.</p></section>",
     "toc": [
       {
         "id": "section-1",
-        "title": "После каждого использования",
+        "title": "Как устроена открытая каменка",
         "level": 2
       },
       {
         "id": "section-3",
-        "title": "Раз в месяц или по интенсивности",
+        "title": "Как устроена закрытая каменка",
         "level": 2
       },
       {
         "id": "section-5",
-        "title": "Сезонно",
+        "title": "Как каменка влияет на парение",
         "level": 2
       },
       {
         "id": "section-7",
-        "title": "Дымоход",
+        "title": "Что учитывать при выборе печи",
         "level": 2
       },
       {
         "id": "section-9",
-        "title": "Перед морозами",
+        "title": "Обслуживание каменки",
         "level": 2
       },
       {
         "id": "section-11",
-        "title": "История обслуживания",
+        "title": "Какую каменку выбрать",
         "level": 2
       },
       {
-        "id": "section-13",
-        "title": "Факт-чек / опорные источники",
+        "id": "subsection-1",
+        "title": "Частые вопросы",
         "level": 3
       }
     ],
-    "photoBrief": "Календарь обслуживания; чек-лист «после парения/раз в сезон/перед зимой».",
     "relatedSlugs": [
-      "ventilyatsiya-mobilnoy-bani",
-      "fasad-mobilnoy-bani",
-      "voda-i-boyler-v-mobilnoy-bane",
-      "dymohod-v-derevyannoy-bane"
+      "kak-vybrat-pech-dlya-mobilnoy-bani",
+      "kakie-kamni-luchshe-dlya-bani"
     ],
-    "resourceLinks": [],
-    "image": "/images/articles/uhod-za-mobilnoy-baney-cover.webp",
-    "imageAvif": "/images/articles/uhod-za-mobilnoy-baney-cover.avif",
-    "imageAlt": "Просушка и очистка деревянных полков после использования",
+    "resourceLinks": [
+      {
+        "href": "/katalog/bani",
+        "label": "Подобрать баню и комплектацию"
+      },
+      {
+        "href": "/kontakty#zayavka",
+        "label": "Получить консультацию"
+      },
+      {
+        "href": "/nashi-raboty",
+        "label": "Посмотреть реализованные проекты"
+      }
+    ],
+    "updatedAt": "2026-11-27",
+    "presentation": "comparison"
+  },
+  {
+    "id": "editorial-20261116-06",
+    "slug": "kakie-kamni-luchshe-dlya-bani",
+    "title": "Какие камни выбрать для банной печи: порода, размер и уход",
+    "seoTitle": "Камни для банной печи: как выбрать породу, размер и загрузку | BANGER",
+    "metaDescription": "Разбираем популярные породы камней, совместимость с каменкой, правильный размер, укладку, осмотр и замену без мифов о лечебных свойствах.",
+    "excerpt": "Камни в банной печи накапливают тепло и участвуют в образовании пара. Их нельзя выбирать только по цвету, красивому названию или обещаниям продавца о лечебных свойствах. Гораздо важнее совместимость с конкретной печью, подходящий размер, устойчивость к нагреву и правильная укладка.",
+    "category": "Печи и пар",
+    "date": "2026-11-16",
+    "readTime": 4,
+    "coverImage": "/images/articles/2026-11-26/kakie-kamni-luchshe-dlya-bani.webp",
+    "coverAlt": "Фактура и форма камней для каменки; пригодность подтверждают паспортом материала.",
+    "image": "/images/articles/2026-11-26/kakie-kamni-luchshe-dlya-bani.webp",
+    "imageAlt": "Фактура и форма камней для каменки; пригодность подтверждают паспортом материала.",
+    "imageCaption": "3D-визуализация. Фактура и форма камней для каменки; пригодность подтверждают паспортом материала.",
     "imageWidth": 1600,
     "imageHeight": 900,
-    "imageCaption": "3D-визуал к материалу; не является проектом конкретной модели."
+    "content": "<p>Камни в банной печи накапливают тепло и участвуют в образовании пара. Их нельзя выбирать только по цвету, красивому названию или обещаниям продавца о лечебных свойствах. Гораздо важнее совместимость с конкретной печью, подходящий размер, устойчивость к нагреву и правильная укладка.</p>\n<h2 id=\"section-1\">Какие породы используют</h2>\n<p>Для банных каменок продаются габбро-диабаз, жадеит, талькохлорит, кварцит и другие породы. Они отличаются внешним видом, плотностью, структурой и поведением при нагреве. Габбро-диабаз часто выбирают как доступный вариант. Жадеит ценят за характерный зеленоватый оттенок и плотную структуру. Талькохлорит и кварцит имеют собственные особенности и различаются по происхождению и качеству конкретной партии.</p>\n<p>Нельзя оценивать пригодность только по названию породы. Камень должен быть предназначен для банной печи, не иметь видимых трещин и соответствовать требованиям изготовителя каменки. Случайные камни с дороги, строительный щебень, неизвестные минералы и материалы с загрязнениями использовать не следует: при нагреве они могут разрушаться или выделять нежелательные вещества.</p>\n<h2 id=\"section-3\">Почему важен размер камней</h2>\n<p>Производитель печи указывает допустимый размер и массу загрузки. Слишком крупные камни могут не поместиться в камере и нарушить предусмотренную укладку. Слишком мелкие фрагменты могут перекрыть воздушные промежутки или затруднить движение воздуха, если конструкция печи рассчитана на свободную циркуляцию.</p>\n<p>Для разных каменок требования отличаются. В открытой корзине и закрытой камере может использоваться разная фракция и схема укладки. Поэтому не стоит ориентироваться на универсальный совет «чем крупнее, тем лучше». Следуйте паспорту печи и не превышайте допустимую массу загрузки.</p>\n<h2 id=\"section-5\">Как подготовить и уложить камни</h2>\n<p>Перед первой укладкой выполните подготовку, указанную изготовителем камней и печи. Если инструкция рекомендует промыть камни, сделайте это и дайте им высохнуть. Удалите экземпляры с трещинами, расслоениями и заметными повреждениями. Не используйте камни с неизвестным составом или следами загрязнений.</p>\n<p>Укладывайте их так, как предусмотрено конструкцией каменки. Не забивайте пространство слишком плотно, если производитель требует свободного движения воздуха. Не оставляйте крупные пустоты там, где они нарушают опору камней. В электрических каменках особенно важно соблюдать схему, чтобы не перекрывать нагревательные элементы и не создавать локальный перегрев.</p>\n<h2 id=\"section-7\">Когда камни нужно осматривать и менять</h2>\n<p>Срок службы зависит от породы, качества партии, температуры, частоты топок и количества подаваемой воды. Периодически, после полного остывания печи, осматривайте загрузку. Удаляйте расколовшиеся и раскрошившиеся фрагменты, очищайте камеру от пыли и проверяйте состояние элементов печи.</p>\n<p>Если камни быстро разрушаются, проверьте, подходят ли они по размеру и назначению, не перегружена ли каменка и соблюдается ли режим нагрева. Не пытайтесь компенсировать неправильную работу печи покупкой более дорогой породы.</p>\n<h2 id=\"section-9\">Влияют ли камни на качество пара</h2>\n<p>Камни участвуют в накоплении тепла и испарении воды, но качество парения зависит от всей системы: печи, конструкции каменки, температуры, количества воды, вентиляции и объёма помещения. Дорогой камень не исправит неправильно подобранную печь или плохой воздухообмен.</p>\n<p>Также не следует приписывать конкретной породе доказанные лечебные свойства без надёжных медицинских оснований. Выбирать камни нужно по совместимости и эксплуатационным характеристикам, а не по обещаниям «оздоровления».</p>\n<h2 id=\"section-11\">Что уточнить перед покупкой</h2>\n<p>Узнайте модель печи, допустимый размер камней, массу загрузки, требования к укладке и возможность использования выбранной породы. Покупайте камни у поставщика, который указывает происхождение и назначение товара. Сохраняйте упаковку или маркировку, чтобы при замене подобрать совместимый материал.</p>\n<h3 id=\"subsection-1\">Частые вопросы</h3>\n<section class=\"article-faq-item\"><h3 id=\"faq-1\">Какие камни лучше — жадеит или габбро-диабаз?</h3><p>Универсального победителя нет. Сравнивайте качество конкретной партии и требования печи.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-2\">Можно ли использовать камни из природы?</h3><p>Не рекомендуется, если их состав, устойчивость к нагреву и безопасность неизвестны.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-3\">Как часто менять камни?</h3><p>По фактическому состоянию и рекомендациям изготовителя печи. Осматривайте загрузку после полного остывания.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-4\">Можно ли смешивать разные породы?</h3><p>Только если это допускает производитель каменки и камни подходят по размеру и режиму эксплуатации.</p></section>",
+    "toc": [
+      {
+        "id": "section-1",
+        "title": "Какие породы используют",
+        "level": 2
+      },
+      {
+        "id": "section-3",
+        "title": "Почему важен размер камней",
+        "level": 2
+      },
+      {
+        "id": "section-5",
+        "title": "Как подготовить и уложить камни",
+        "level": 2
+      },
+      {
+        "id": "section-7",
+        "title": "Когда камни нужно осматривать и менять",
+        "level": 2
+      },
+      {
+        "id": "section-9",
+        "title": "Влияют ли камни на качество пара",
+        "level": 2
+      },
+      {
+        "id": "section-11",
+        "title": "Что уточнить перед покупкой",
+        "level": 2
+      },
+      {
+        "id": "subsection-1",
+        "title": "Частые вопросы",
+        "level": 3
+      }
+    ],
+    "relatedSlugs": [
+      "otkrytaya-ili-zakrytaya-kamenka",
+      "parovaya-pushka-v-bane"
+    ],
+    "resourceLinks": [
+      {
+        "href": "/katalog/bani",
+        "label": "Подобрать баню и комплектацию"
+      },
+      {
+        "href": "/kontakty#zayavka",
+        "label": "Получить консультацию"
+      },
+      {
+        "href": "/nashi-raboty",
+        "label": "Посмотреть реализованные проекты"
+      }
+    ],
+    "updatedAt": "2026-11-27",
+    "presentation": "reference"
+  },
+  {
+    "id": "editorial-20261116-07",
+    "slug": "parovaya-pushka-v-bane",
+    "title": "Паровая пушка в бане: как работает устройство и когда оно действительно нужно",
+    "seoTitle": "Паровая пушка для банной печи: принцип работы и безопасное использование | BANGER",
+    "metaDescription": "Что такое паровая пушка, чем она отличается от парогенератора, как подаётся вода к нагретым камням и что проверить при выборе совместимой модели.",
+    "excerpt": "Паровая пушка — дополнительное устройство, которое помогает направлять воду в предусмотренную нагретую зону каменки. В зависимости от конструкции вода поступает через воронку, канал или распределительный узел и попадает к камням либо в специальную парообразующую камеру. Цель — сделать подачу воды более управляемой, но само наличие устройства не гарантирует определённый характер пара.",
+    "category": "Печи и пар",
+    "date": "2026-11-16",
+    "readTime": 3,
+    "coverImage": "/images/articles/2026-11-26/parovaya-pushka-v-bane.webp",
+    "coverAlt": "Иллюстрация принципа подачи воды к нагретым камням; не устройство конкретной паровой пушки.",
+    "image": "/images/articles/2026-11-26/parovaya-pushka-v-bane.webp",
+    "imageAlt": "Иллюстрация принципа подачи воды к нагретым камням; не устройство конкретной паровой пушки.",
+    "imageCaption": "3D-визуализация. Иллюстрация принципа подачи воды к нагретым камням; не устройство конкретной паровой пушки.",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "content": "<p>Паровая пушка — дополнительное устройство, которое помогает направлять воду в предусмотренную нагретую зону каменки. В зависимости от конструкции вода поступает через воронку, канал или распределительный узел и попадает к камням либо в специальную парообразующую камеру. Цель — сделать подачу воды более управляемой, но само наличие устройства не гарантирует определённый характер пара.</p>\n<h2 id=\"section-1\">Как работает паровая пушка</h2>\n<p>В обычной каменке воду подают непосредственно на доступные горячие камни. В паровой пушке путь подачи устроен иначе: вода направляется к участку, который предусмотрен изготовителем печи. В некоторых моделях это позволяет подавать воду глубже в каменную загрузку или в отдельную камеру.</p>\n<p>Конструкции различаются. Паровая пушка не обязательно представляет собой отдельную металлическую трубку: встречаются встроенные заводские решения. Это также не то же самое, что внешний электрический парогенератор, который самостоятельно нагревает воду и подаёт пар в помещение.</p>\n<h2 id=\"section-3\">Когда устройство может быть полезно</h2>\n<p>Паровая пушка может быть интересна тем, кто хочет управлять подачей воды и использовать предусмотренную конструкцией горячую зону каменки. Но итог зависит от температуры и массы камней, мощности печи, объёма парной, вентиляции и количества воды. Если печь недостаточно прогрета, дополнительное устройство не создаст ожидаемый эффект.</p>\n<p>Слишком большая порция воды способна охладить камни или привести к резкому выбросу горячего пара. Поэтому нельзя считать, что чем больше воды подано, тем лучше. Подачу выполняют постепенно и только в пределах, указанных производителем.</p>\n<h2 id=\"section-5\">Совместимость с печью</h2>\n<p>Паровая пушка должна быть совместима с конкретной моделью печи и каменки. Нельзя устанавливать случайное самодельное устройство, менять путь выхода пара или герметизировать элементы, которые не предназначены для работы под давлением. Пар и горячая вода могут вызвать ожоги, поэтому конструкция должна соответствовать инструкции изготовителя.</p>\n<p>Перед покупкой уточните, предусмотрена ли установка пушки на выбранную печь, входит ли она в комплект или приобретается отдельно, где располагается точка подачи воды и как устройство обслуживается. Если печь уже установлена, не сверлите корпус и не изменяйте каменку без письменного подтверждения производителя.</p>\n<h2 id=\"section-7\">Как пользоваться безопасно</h2>\n<p>Подавайте воду только в разрешённую зону и в объёме, указанном в инструкции. Не наклоняйтесь над воронкой и выходным отверстием, не держите лицо и руки над местом выхода пара. Не добавляйте ароматизаторы, масла и другие жидкости, если производитель прямо не допускает их использование.</p>\n<p>Осмотр и очистку выполняют только после полного остывания печи. Если устройство засорилось, не пытайтесь прочистить его во время работы. Не используйте самодельные герметичные ёмкости и не перекрывайте выход пара.</p>\n<h2 id=\"section-9\">Паровая пушка в комплектации BANGER</h2>\n<p>В BANGER паровая пушка доступна как дополнительная опция. Совместимость и возможность установки уточняются при выборе печи. Это важно сделать до изготовления, чтобы не пришлось переделывать отделку, каменку или расположение оборудования.</p>\n<p>При заказе согласуйте модель печи, тип каменки, устройство подачи воды и стоимость опции. Не считайте паровую пушку частью базовой комплектации, если она отдельно не указана в предложении.</p>\n<h3 id=\"subsection-1\">Частые вопросы</h3>\n<section class=\"article-faq-item\"><h3 id=\"faq-1\">Паровая пушка — это парогенератор?</h3><p>Нет. Обычно она направляет воду к предусмотренной горячей зоне печи; внешний электрический парогенератор работает по другому принципу.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-2\">Можно ли поставить её на любую печь?</h3><p>Нет. Необходима совместимость с конкретной моделью и разрешение производителя.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-3\">Делает ли пушка пар автоматически лучше?</h3><p>Нет. Результат зависит от прогрева камней, количества воды, печи и вентиляции.</p></section>\n<section class=\"article-faq-item\"><h3 id=\"faq-4\">Можно ли установить самодельную трубку?</h3><p>Не рекомендуется. Изменение конструкции печи может быть опасным и нарушить требования изготовителя.</p></section>",
+    "toc": [
+      {
+        "id": "section-1",
+        "title": "Как работает паровая пушка",
+        "level": 2
+      },
+      {
+        "id": "section-3",
+        "title": "Когда устройство может быть полезно",
+        "level": 2
+      },
+      {
+        "id": "section-5",
+        "title": "Совместимость с печью",
+        "level": 2
+      },
+      {
+        "id": "section-7",
+        "title": "Как пользоваться безопасно",
+        "level": 2
+      },
+      {
+        "id": "section-9",
+        "title": "Паровая пушка в комплектации BANGER",
+        "level": 2
+      },
+      {
+        "id": "subsection-1",
+        "title": "Частые вопросы",
+        "level": 3
+      }
+    ],
+    "relatedSlugs": [
+      "kak-vybrat-pech-dlya-mobilnoy-bani",
+      "kakie-kamni-luchshe-dlya-bani"
+    ],
+    "resourceLinks": [
+      {
+        "href": "/katalog/bani",
+        "label": "Подобрать баню и комплектацию"
+      },
+      {
+        "href": "/kontakty#zayavka",
+        "label": "Получить консультацию"
+      },
+      {
+        "href": "/nashi-raboty",
+        "label": "Посмотреть реализованные проекты"
+      }
+    ],
+    "updatedAt": "2026-11-27",
+    "presentation": "reference"
   }
 ]
+
 
 
 export function formatPrice(price: number): string {
   return new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 0 }).format(price)
 }
-export function getSaunasByPopularity(): Sauna[] { return saunas.filter(s => s.isPopular) }
-export function getHomesByPopularity(): Home[] { return homes.filter(h => h.isPopular) }
-export function getSaunaCount(): number { return saunas.length }
-export function getHomeCount(): number { return homes.length }
+export function getSaunasByPopularity(): Sauna[] { return saunas.filter(s => s.isPublished !== false && s.isPopular) }
+export function getHomesByPopularity(): Home[] { return homes.filter(h => h.isPublished !== false && h.isPopular) }
+export function getSaunaCount(): number { return saunas.filter(s => s.isPublished !== false).length }
+export function getHomeCount(): number { return homes.filter(h => h.isPublished !== false).length }
+
+// BEGIN OWNER APPROVED PUBLICATION 2026-11-18
+// Public selections are derived centrally; archived model routes/data remain available.
+export const publishedSaunas = saunas.filter(model => model.isPublished !== false)
+export const publishedHomes = homes.filter(model => model.isPublished !== false)
+// END OWNER APPROVED PUBLICATION 2026-11-18

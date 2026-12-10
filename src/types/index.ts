@@ -5,6 +5,7 @@ export interface ProductSpec {
 }
 
 export interface Sauna {
+  isPublished?: boolean
   id: string
   slug: string
   name: string
@@ -26,11 +27,14 @@ export interface Sauna {
   tags: string[]     // ['Хит', 'Новинка', 'В наличии', 'Под заказ']
   specs: ProductSpec[]
   features: string[]
+  /** Confirmed additions included in this model's displayed price; informational only. */
+  executionFeatures?: string[]
   isPopular?: boolean
   hasBathroom?: boolean; hasTerrace?: boolean; hasShower?: boolean
 }
 
 export interface Home {
+  isPublished?: boolean
   id: string
   slug: string
   name: string
@@ -55,6 +59,8 @@ export interface Home {
 }
 
 export interface Article {
+  presentation?: 'immersive' | 'comparison' | 'process' | 'anatomy' | 'checklist' | 'reference'
+  updatedAt?: string
   coverImage?: string
   coverAlt?: string
   id: string

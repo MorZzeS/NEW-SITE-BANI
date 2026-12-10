@@ -6,16 +6,37 @@ export type ProjectMedia = {
   thumbnail: string
   alt: string
   caption: string
-  kind: 'catalog-render' | 'photo'
+  kind: 'catalog-render' | 'photo' | 'plan' | 'reference'
   order: number
   width: number
   height: number
   focalPoint: { x: number; y: number }
 }
 
+export type ProjectVideo = {
+  id: string
+  src: string
+  poster: string
+  alt: string
+  caption: string
+}
+
+export type ProjectStorySection = {
+  heading: string
+  paragraphs: string[]
+  bullets?: string[]
+}
+
+export type ProjectSpecificationGroup = {
+  heading: string
+  items: { label: string; value: string }[]
+}
+
 export type PortfolioRecord = {
   id: string
   slug: string
+  /** Legacy static URL that should resolve to the canonical project page. */
+  redirectTo?: string
   title: string
   model?: string
   description: string
@@ -26,22 +47,32 @@ export type PortfolioRecord = {
   characteristics: { label: string; value: string }[]
   media: ProjectMedia[]
   pageHeading?: string
-  caseType?: 'client-case' | 'showroom-example'
+  caseType?: 'client-case' | 'showroom-example' | 'photo-example'
   clientCase?: {
     size: string
     base: string
     duration: string
     selectedExtras: string[]
     ownerFeedback: string
+    gifts?: string[]
   }
   temporaryNote?: string
   cardDescription?: string
+  storySections?: ProjectStorySection[]
+  specificationGroups?: ProjectSpecificationGroup[]
+  videos?: ProjectVideo[]
+  projectCategory?: 'bathhouse' | 'mobile-home'
+  review?: { quote: string; sourceLabel: string; url: string }
+  showBaseEquipment?: boolean
+  executionConfirmed?: boolean
 }
+
+export type PreparedPortfolioRecord = PortfolioRecord & { cover: ProjectMedia; image: string; gallery: ProjectMedia[] }
 
 // One editable content source. No per-component photo/title/order configuration.
 const records: PortfolioRecord[] = manifest.items as unknown as PortfolioRecord[]
 export const homepagePortfolioModels = manifest.homepageModelSlugs
-function prepare(item: PortfolioRecord) {
+function prepare(item: PortfolioRecord): PreparedPortfolioRecord {
   const cover = item.media.find(media => media.id === item.coverMediaId)
   if (!cover) throw new Error(`Portfolio cover missing: ${item.id}`)
   if (new Set(item.media.map(media => media.id)).size !== item.media.length) throw new Error(`Duplicate portfolio media: ${item.id}`)
@@ -51,7 +82,8 @@ function prepare(item: PortfolioRecord) {
     width: entry.width || 1920,
     height: entry.height || 1080,
   }))
-  return { ...item, cover, media, image: cover.src, gallery: media.filter(media => media.id !== cover.id) }
+  const preparedCover = media.find(entry => entry.id === cover.id)!
+  return { ...item, cover: preparedCover, media, image: preparedCover.src, gallery: media.filter(entry => entry.id !== preparedCover.id) }
 }
 
 // Keep hidden legacy detail routes buildable while rendering only visible records in portfolio listings.

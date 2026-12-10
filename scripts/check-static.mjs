@@ -4,7 +4,7 @@ import crypto from 'node:crypto'
 import vm from 'node:vm'
 import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
-import { MODEL_INCREASE, increasedVariant } from './verify-price-update.mjs'
+import { APPROVED_FRAME_ONLY_FEATURE_IDS, APPROVED_MODEL_OVERRIDES, MODEL_INCREASE, HOME_MODEL_INCREASE, increasedVariant } from './verify-price-update.mjs'
 
 const require = createRequire(import.meta.url)
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -35,6 +35,9 @@ for (const file of htmlFiles) {
   const pagePath = relative === 'index.html' ? '/' : '/' + relative.replace(/\.html$/, '')
   const html = fs.readFileSync(file, 'utf8')
   for (const tag of html.matchAll(/<(?:a|link|img|script|source|iframe|video)\b[^>]*>/gi)) {
+    // Canonical metadata intentionally points to the public production domain,
+    // while every navigable or loadable local URL in this build uses basePath.
+    if (/^<link\b/i.test(tag[0]) && /\brel=["']canonical["']/i.test(tag[0])) continue
     for (const attr of tag[0].matchAll(/\b(href|src|srcset|poster)=["']([^"']+)["']/gi)) {
       const raw = attr[2].replaceAll('&amp;', '&')
       if (/^(?:#|tel:|mailto:|data:|javascript:)/i.test(raw)) continue
@@ -77,7 +80,28 @@ for (const file of htmlFiles) {
   if (/href="\/poleznoe\/[^"/?#]+\/(?=["?#])/.test(fs.readFileSync(file, 'utf8'))) errors.push(`${path.relative(dist, file)}: article link has trailing slash`)
 }
 const homepage = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
-if (!homepage.includes(`>${dataExports.saunas.length}<!-- --> моделей</div>`) || !homepage.includes('>6 моделей</div>')) errors.push('homepage catalog counts do not match 25 saunas / 6 homes')
+const publicModels = models.filter(model => model.isPublished !== false)
+for (const file of htmlFiles) {
+  const html = fs.readFileSync(file, 'utf8')
+  for (const model of models.filter(model => model.isPublished === false)) {
+    const route = `/${dataExports.saunas.some(item => item.id === model.id) ? 'banya' : 'dom'}/${model.slug}`
+    if (html.includes(`href="${prefix}${route}"`)) errors.push(`${path.relative(dist, file)}: hidden model offered ${model.id}`)
+    if (sitemap.includes(`<loc>https://banger.su${route}</loc>`)) errors.push(`${model.id}: hidden model remains in sitemap`)
+  }
+  if (path.relative(dist, file).replaceAll(path.sep, "/") !== "katalog/doma.html" && !dataExports.publishedHomes.length && [...html.matchAll(/<a\b[^>]*>/g)].some(match => match[0].includes(`href="${prefix}/katalog/doma"`))) errors.push(`${path.relative(dist, file)}: empty house catalog offered`)
+}
+const directionCounts = [
+  ['Мобильные бани Исток', dataExports.saunas.filter(model => model.isPublished !== false).filter(model => model.series === 'Исток').length],
+  ['Бани Скандинавия', dataExports.saunas.filter(model => model.isPublished !== false).filter(model => ['Скандинавия', 'Север'].includes(model.series)).length],
+  ['Бани Барн', dataExports.saunas.filter(model => model.isPublished !== false).filter(model => model.series === 'Барн').length],
+  ['Бани и дома Усадьба', dataExports.homes.filter(model => model.isPublished !== false).length],
+]
+for (const [name, count] of directionCounts) {
+  const plain = homepage.replaceAll('<!-- -->', '')
+  if (count === 0) { if (plain.includes(`<h3>${name}</h3>`)) errors.push(`hidden direction offered: ${name}`); continue }
+  if (!new RegExp(`>${count} (?:модель|модели|моделей)</div><h3[^>]*>${name}</h3>`).test(plain)) errors.push(`homepage direction count mismatch: ${name}`)
+}
+if (directionCounts.reduce((sum, [, count]) => sum + count, 0) !== publicModels.length) errors.push('catalog directions do not cover all models')
 if (models.length !== 31 || new Set(models.map((m) => m.id)).size !== 31 || new Set(models.map((m) => m.slug)).size !== 31) errors.push('model IDs/slugs are not unique 31/31')
 if (new Set(records.map((r) => r.model_source_sha256)).size !== 31) errors.push('duplicate catalog main image')
 for (const record of records) {
@@ -85,39 +109,58 @@ for (const record of records) {
   if (!fs.existsSync(card)) { errors.push(`${record.id}: missing card`); continue }
   const html = fs.readFileSync(card, 'utf8')
   const model = models.find((m) => m.id === record.id)
-  // Source records retain historical PPT prices; selling prices use the owner's increase.
-  // Avoid a git-history dependency here: CI checkouts can contain just one commit.
-  const expectedVariants = record.price_variants.map(increasedVariant)
+  // Source records retain historical PPT prices; selling prices use the cumulative increase
+  // unless the owner's exact model-card price sheet overrides the current model price.
+  const expectedIncrease = dataExports.saunas.some((sauna) => sauna.id === record.id) ? MODEL_INCREASE : HOME_MODEL_INCREASE
+  const isMobileSauna = dataExports.saunas.some((sauna) => sauna.id === record.id)
+  const expectedVariants = record.price_variants.filter((variant) => !(isMobileSauna && /брус/i.test(variant))).map((variant) => increasedVariant(variant, expectedIncrease))
   if (JSON.stringify(model?.priceVariants || []) !== JSON.stringify(expectedVariants)) errors.push(`${record.id}: alternative prices differ from owner increase`)
-  if (model?.priceFrom !== record.priceFrom + MODEL_INCREASE) errors.push(`${record.id}: base price differs from owner increase`)
+  if (isMobileSauna && (model?.priceVariants || []).some((variant) => /брус/i.test(variant))) errors.push(`${record.id}: bрус execution must not be sold as a price variant for a mobile sauna`)
+  const expectedBasePrice = APPROVED_MODEL_OVERRIDES[record.id]?.priceFrom ?? record.priceFrom + expectedIncrease
+  if (model?.priceFrom !== expectedBasePrice) errors.push(`${record.id}: base price differs from owner-approved price`)
+  if (model?.isPublished === false) {
+    if (!html.includes('временно') || !html.includes('noindex') || html.includes('Оставить заявку на эту комплектацию')) errors.push(`${record.id}: hidden route must be unavailable/noindex without ordering`)
+    continue
+  }
   const priceBlock = html.match(/<section aria-label="Стоимость и варианты исполнения"[^>]*>([\s\S]*?)<\/section>/)?.[1]
   if (!priceBlock) errors.push(`${record.id}: missing price section`)
   const visiblePrice = model && dataExports.formatPrice(model.priceFrom).replace(/\s/g, ' ')
-  if (!priceBlock?.replace(/\s/g, ' ').includes(visiblePrice)) errors.push(`${record.id}: current base price not displayed`)
+  const visibleText = priceBlock?.replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#160;/g, ' ').replace(/[\u00a0\u202f\s]+/g, ' ').trim() ?? ''
+  const priceLabel = record.id === 'bg-20' ? 'Стоимость базовой комплектации' : 'Стоимость базового исполнения'
+  if (!priceBlock?.includes('model-price-primary') || !visibleText.includes(priceLabel) || !visibleText.includes(visiblePrice)) errors.push(`${record.id}: primary price card must show the base-price label and exact catalogue price`)
   for (const variant of expectedVariants) {
     if (!priceBlock?.includes(variant)) errors.push(`${record.id}: alternative price not displayed: ${variant}`)
   }
   for (const field of ['name', 'article', 'size', 'description', 'area']) {
-    if (model?.[field] !== record[field]) errors.push(`${record.id}: data differs from catalog: ${field}`)
+    const approvedDescription = record.id === 'bg-20'
+      ? APPROVED_MODEL_OVERRIDES[record.id].description
+      : record[field]
+    const expectedValue = field === 'name'
+      ? (APPROVED_MODEL_OVERRIDES[record.id]?.name ?? record[field])
+      : field === 'description' ? approvedDescription : record[field]
+    if (model?.[field] !== expectedValue) errors.push(`${record.id}: data differs from catalog: ${field}`)
   }
-  if (JSON.stringify(model?.features) !== JSON.stringify(record.features)) errors.push(`${record.id}: features differ from catalog`)
+  const expectedFeatures = APPROVED_FRAME_ONLY_FEATURE_IDS.includes(record.id)
+    ? record.features.map(feature => feature === 'Каркас 100 мм или брус 90 × 140 мм' ? 'Каркас 100 мм' : feature)
+    : (APPROVED_MODEL_OVERRIDES[record.id]?.features ?? record.features)
+  if (JSON.stringify(model?.features) !== JSON.stringify(expectedFeatures)) errors.push(`${record.id}: features differ from catalog`)
   const mainAsset = path.join(dist, record.model_asset)
   if (!fs.existsSync(mainAsset)) errors.push(`${record.id}: missing main model asset`)
   else if (crypto.createHash('sha256').update(fs.readFileSync(mainAsset)).digest('hex') !== record.model_source_sha256) errors.push(`${record.id}: main image differs from source slide`)
-  if (model?.image !== prefix + '/' + record.model_asset || !html.includes(prefix + '/' + record.model_asset)) errors.push(`${record.id}: wrong main model image`)
-  if (record.plan && model?.floorPlan !== prefix + '/' + record.asset) errors.push(`${record.id}: wrong floorPlan`)
+  if (model?.image !== '/' + record.model_asset || !html.includes('/' + record.model_asset)) errors.push(`${record.id}: wrong main model image`)
+  if (record.plan && (model?.floorPlan !== '/' + record.asset || !html.includes('/' + record.asset))) errors.push(`${record.id}: wrong floorPlan`)
   if (!record.plan && model?.floorPlan) errors.push(`${record.id}: artificial plan`)
   for (const item of record.additional_model_images || []) {
     const asset = path.join(dist, item.asset)
     if (!fs.existsSync(asset) || crypto.createHash('sha256').update(fs.readFileSync(asset)).digest('hex') !== item.sha256) errors.push(`${record.id}: wrong owner-supplied photo`)
-    if (!html.includes(prefix + '/' + item.asset)) errors.push(`${record.id}: additional owner photo not connected`)
+    if (!html.includes('/' + item.asset)) errors.push(`${record.id}: additional owner photo not connected`)
   }
 
   if (record.plan) {
     const asset = path.join(dist, record.asset)
     if (!fs.existsSync(asset)) errors.push(`${record.id}: missing plan asset`)
     else if (crypto.createHash('sha256').update(fs.readFileSync(asset)).digest('hex') !== record.source_image_sha256) errors.push(`${record.id}: plan differs from source`)
-    if (!html.includes(prefix + '/' + record.asset)) errors.push(`${record.id}: plan not connected`)
+    if (!html.includes('/' + record.asset)) errors.push(`${record.id}: plan not connected`)
     const plan = html.indexOf('>Галерея модели</h2>')
     const interior = html.search(/>(?:Интерьеры|Варианты внутреннего исполнения)<\/h2>/)
     if (plan === -1) errors.push(`${record.id}: missing model gallery heading`)
@@ -140,7 +183,7 @@ for (const item of interiors) {
 for (const record of records) {
   const html = fs.readFileSync(path.join(dist, record.route + '.html'), 'utf8')
   if (/>(?:Планировка|Планировка модели)<\/h2>/.test(html)) errors.push(`${record.id}: duplicate standalone plan section`)
-  if (!html.includes('>Варианты внутреннего исполнения</h2>')) errors.push(`${record.id}: missing interiors gallery`)
+  if (models.find(model => model.id === record.id)?.isPublished !== false && !html.includes('>Варианты внутреннего исполнения</h2>')) errors.push(`${record.id}: missing interiors gallery`)
 }
 const baseUrlIndex = process.argv.indexOf('--base-url')
 if (baseUrlIndex !== -1) {
