@@ -23,6 +23,11 @@ function scan(dir) {
         // production export must still contain no test deployment path.
         withoutExpectedPrefix = text.replace("const isGitHubPagesProject = basePath === '/NEW-SITE-BANI'", '')
       }
+      if (!isGitHubPagesTest && file.replaceAll('\\', '/') === 'src/lib/release-policy.ts') {
+        // This source-only guard selects the isolated GitHub Pages profile.
+        // Generated production assets are still scanned without an exception.
+        withoutExpectedPrefix = withoutExpectedPrefix.replace("const isGitHubPagesProject = process.env.NEXT_PUBLIC_BASE_PATH === '/NEW-SITE-BANI'", '')
+      }
       // Check public URL/path references, not absolute build-tool diagnostics
       // that can contain the local checkout folder name in generated chunks.
       const legacyTestUrl = /morzzes\.github\.io|(?:https?:\/\/[^\"'`\s<>]*)?\/NEW-SITE-BANI(?:\/|[\"'?#\s])/i.test(withoutExpectedPrefix)
