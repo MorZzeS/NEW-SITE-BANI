@@ -1,0 +1,38 @@
+name: Prepare LiteHost release artifact
+
+on:
+  workflow_dispatch:
+    inputs:
+      owner_confirmation:
+        description: I confirm that this is a reviewed main-branch build for manual LiteHost deployment.
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    if: github.ref == 'refs/heads/main' && inputs.owner_confirmation && github.actor == 'MorZzeS'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm test
+      - run: npm run build
+      - run: npm run check:static
+      - name: Package static site files only
+        run: cd dist && zip -rq ../banger-static-${{ github.sha }}.zip .
+      - name: Upload owner-confirmed release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: banger-static-${{ github.sha }}
+          path: banger-static-${{ github.sha }}.zip
+          if-no-files-found: error
+          retention-days: 14
