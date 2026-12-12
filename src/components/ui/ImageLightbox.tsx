@@ -3,6 +3,7 @@
 import { useState, useCallback, useEffect } from 'react'
 import { X, ChevronLeft, ChevronRight } from 'lucide-react'
 import { withBasePath } from '@/lib/site-path'
+import { webImage } from '@/lib/web-image'
 
 interface Props {
   images: string[]
@@ -38,7 +39,7 @@ export function ImageLightbox({ images, alt = '' }: Props) {
           className="group block relative aspect-[4/3] rounded-2xl overflow-hidden cursor-zoom-in"
           aria-label={`Открыть фото ${i + 1}`}
         >
-          <img src={withBasePath(src)} alt={`${alt} — фото ${i + 1}`} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
+          <img src={webImage(src)} alt={`${alt} — фото ${i + 1}`} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
           <div className="absolute inset-0 bg-gradient-to-t from-graphite-950/60 via-transparent to-transparent pointer-events-none" />
         </button>
       ))}

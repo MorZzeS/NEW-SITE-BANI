@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import Image from '@/components/ui/WebImage'
 import Link from 'next/link'
 import { projects as allVisibleProjects, projectMediaStyle, type PreparedPortfolioRecord } from '@/data/projects'
 import { withBasePath } from '@/lib/site-path'

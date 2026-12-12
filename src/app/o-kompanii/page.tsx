@@ -1,6 +1,6 @@
 import { defaultOpenGraph } from '@/lib/site-metadata'
 import type { Metadata } from 'next'
-import Image from 'next/image'
+import Image from '@/components/ui/WebImage'
 import { publishedSaunas as saunas, publishedHomes as homes } from '@/data'
 import { Factory, Award, Users, Truck } from 'lucide-react'
 import { CompanyLocations } from '@/components/sections/CompanyLocations'

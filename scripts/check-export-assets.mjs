@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import { checkWebImages } from './check-web-images.mjs'
 
 const isGitHubPagesProject = process.env.BANGER_GITHUB_PAGES === 'true'
 const root = path.resolve(process.argv[2] || (isGitHubPagesProject ? 'dist-pages' : 'dist'))
@@ -75,6 +76,8 @@ for (const cssFile of files.filter((file) => file.endsWith('.css'))) {
     resolveReference(match[1], cssFile)
   }
 }
+
+await checkWebImages(root, basePath, files.filter(file => file.endsWith('.html')))
 
 const result = {
   root,

@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, Clock, Pause, Play } from 'lucide-react'
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import { articles } from '@/data'
 import { withBasePath } from '@/lib/site-path'
+import { webImage } from '@/lib/web-image'
 import { articleCoverPositions } from '@/data/article-visuals'
 import styles from './ArticlesSection.module.css'
 
@@ -99,7 +100,7 @@ export function ArticlesSection() {
               const content = <>
                 {article.coverImage && <picture className={styles.picture}>
                   {article.imageAvif && <source srcSet={withBasePath(article.imageAvif)} type="image/avif" />}
-                  <img src={withBasePath(article.coverImage)} alt={article.coverAlt || article.title}
+                  <img src={webImage(article.coverImage)} alt={article.coverAlt || article.title}
                     width={article.imageWidth || 1600} height={article.imageHeight || 900}
                     loading="lazy" decoding="async" draggable={false}
                     style={{ objectPosition: articleCoverPositions[article.slug] || 'center' }} />

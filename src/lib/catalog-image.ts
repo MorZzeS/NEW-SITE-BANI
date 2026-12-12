@@ -1,9 +1,16 @@
+import { withBasePath } from '@/lib/site-path'
+import { webImage, webImageVariants } from '@/lib/web-image'
+
 /**
  * Card-sized derivatives keep catalog grids from downloading the original
- * multi-megabyte PNG. The source path remains the canonical model image for
- * detail pages and galleries.
+ * multi-megabyte image.
  */
-export function catalogCardImage(source: string, format: 'webp' | 'avif' = 'webp') {
-  return withBasePath(source.replace(/\/model\.(?:png|jpe?g)$/i, `/model-card.${format}`))
+export function catalogCardImage(source: string) {
+  const card = webImageVariants(source)?.card
+  return card ? withBasePath(card) : webImage(source)
 }
-import { withBasePath } from '@/lib/site-path'
+
+export function catalogMobileCover(source: string) {
+  const mobile = webImageVariants(source)?.mobile
+  return mobile ? withBasePath(mobile) : undefined
+}

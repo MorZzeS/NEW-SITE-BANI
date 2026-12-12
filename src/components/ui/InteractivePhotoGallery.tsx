@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import Image from '@/components/ui/WebImage'
 import { useCallback, useState } from 'react'
 import { WorksLightbox, type WorksPhoto } from './WorksLightbox'
 import { withBasePath } from '@/lib/site-path'

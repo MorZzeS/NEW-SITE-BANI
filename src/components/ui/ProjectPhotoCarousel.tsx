@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import Image from '@/components/ui/WebImage'
 import { ChevronLeft, ChevronRight, Expand } from 'lucide-react'
 import { useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import { withBasePath } from '@/lib/site-path'

@@ -665,7 +665,18 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 
 /* Owner media and shared catalogue presentation. */
-.theme-hero .hero-scene { bottom: auto; height: var(--hero-scene-height,100%); }
+.theme-hero .hero-scene {
+  bottom: auto;
+  height: var(--hero-scene-height,100%);
+  --hero-day-image: var(--hero-day-compact);
+  --hero-night-image: var(--hero-night-compact);
+}
+@media (min-width: 1024px) {
+  .theme-hero .hero-scene {
+    --hero-day-image: var(--hero-day-full);
+    --hero-night-image: var(--hero-night-full);
+  }
+}
 .hero-theme-render { background-image: var(--hero-night-image); background-size: cover; background-position: center; }
 [data-theme="light"] .hero-theme-render { background-image: var(--hero-day-image); }
 .theme-hero .hero-theme-alternate { background-size: cover; background-position: center; opacity: 0; transition: opacity 480ms cubic-bezier(.22,1,.36,1); }

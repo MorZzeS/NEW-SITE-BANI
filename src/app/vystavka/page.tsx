@@ -2,7 +2,7 @@ import { defaultOpenGraph } from '@/lib/site-metadata'
 import { siteSettings } from '@/data'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import Image from 'next/image'
+import Image from '@/components/ui/WebImage'
 import { withBasePath } from '@/lib/site-path'
 import { Phone, MessageCircle, Send, CheckCircle } from 'lucide-react'
 

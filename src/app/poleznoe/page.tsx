@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { articles } from '@/data'
 import { withBasePath } from '@/lib/site-path'
+import { webImage } from '@/lib/web-image'
 import { articleCoverPositions } from '@/data/article-visuals'
 
 export const metadata = {
@@ -33,7 +34,7 @@ export default function PoleznoeePage() {
               <article className={`article-index-card-inner article-index-card-inner--${article.presentation || 'reference'}`}>
                 {article.coverImage && <picture className="article-index-image">
                   {article.imageAvif && <source srcSet={withBasePath(article.imageAvif)} type="image/avif" />}
-                  <img src={withBasePath(article.coverImage)} alt={article.coverAlt || article.title} width={article.imageWidth || 1600} height={article.imageHeight || 900} loading="lazy" decoding="async" style={{ objectPosition: articleCoverPositions[article.slug] || 'center' }} />
+                  <img src={webImage(article.coverImage)} alt={article.coverAlt || article.title} width={article.imageWidth || 1600} height={article.imageHeight || 900} loading="lazy" decoding="async" style={{ objectPosition: articleCoverPositions[article.slug] || 'center' }} />
                   {article.imageCaption?.includes('3D-визуализация') && <span className="article-index-visual-badge">3D-визуализация</span>}
                   <span className="article-index-image-label">{article.category}</span>
                 </picture>}

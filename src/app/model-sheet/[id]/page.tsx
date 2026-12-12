@@ -6,6 +6,7 @@ import { DownloadModelPdfButton } from '@/components/catalog/DownloadModelPdfBut
 import { ModelConfigurationProvider } from '@/components/catalog/ModelConfigurationContext'
 import { PrintModelButton } from '@/components/catalog/PrintModelButton'
 import { withBasePath } from '@/lib/site-path'
+import { webImage } from '@/lib/web-image'
 const models = [...saunas, ...homes]
 export function generateStaticParams() { return models.map(model => ({ id: model.id })) }
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
@@ -34,8 +35,8 @@ export default async function ModelSheet({ params }: { params: Promise<{ id: str
     <div className="print-model-action mb-6"><ModelConfigurationProvider model={model} optionsEnabled={false}><DownloadModelPdfButton model={model} /></ModelConfigurationProvider><PrintModelButton /><p className="text-sm mt-3">PDF содержит базовую комплектацию. PDF с выбранными опциями можно скачать на странице модели.</p></div>
     <header className="sheet-heading"><span>БАНИ ГЕРАСИМОВ · BANGER.SU</span><p>Информация о модели</p></header>
     <h1>{model.name}</h1><p>{model.article} · {model.size} · площадь застройки {model.area} м²</p>
-    <div className="sheet-images"><figure><img src={withBasePath(model.image)} alt={model.name} /><figcaption>Визуализация модели</figcaption></figure>
-      {model.floorPlan && <figure><img src={withBasePath(model.floorPlan)} alt={`Планировка ${model.name}`} /><figcaption>Планировка модели</figcaption></figure>}</div>
+    <div className="sheet-images"><figure><img src={webImage(model.image)} alt={model.name} /><figcaption>Визуализация модели</figcaption></figure>
+      {model.floorPlan && <figure><img src={webImage(model.floorPlan)} alt={`Планировка ${model.name}`} /><figcaption>Планировка модели</figcaption></figure>}</div>
     <p>{model.description}</p>
     <h2>Стоимость</h2><p>{model.specs.find(spec => spec.label === 'Исполнение')?.value}</p><p className="sheet-price">{model.priceFrom.toLocaleString('ru-RU')} ₽</p>
     {model.priceVariants?.map(v => <p key={v}>{v}</p>)}

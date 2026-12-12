@@ -56,8 +56,7 @@ export function CategoriesSection() {
           {directions.filter(direction => direction.count > 0).map(direction => (
             <Link key={direction.name} href={direction.href} className="group block rounded-3xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-400">
               <div className="relative overflow-hidden rounded-3xl min-h-80 glass-card border-0 flex items-end">
-                <picture className="absolute inset-0 block">
-                  <source type="image/avif" srcSet={catalogCardImage(direction.image, 'avif')} />
+                <div className="absolute inset-0">
                   <Image
                     src={catalogCardImage(direction.image)}
                     alt={direction.alt}
@@ -66,7 +65,7 @@ export function CategoriesSection() {
                     className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none motion-reduce:transform-none"
                     sizes="(max-width: 768px) 100vw, 50vw"
                   />
-                </picture>
+                </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-graphite-950/90 via-graphite-950/30 to-transparent" />
                 <div className="theme-on-image relative w-full p-7 pt-24">
                   <div className="section-tag mb-3 text-[10px]">{direction.count} {modelCountWord(direction.count)}</div>

@@ -4,7 +4,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { saunas } from '@/data'
 import { projects } from '@/data/projects'
-import { withBasePath } from '@/lib/site-path'
+import { catalogCardImage } from '@/lib/catalog-image'
+import { webImage } from '@/lib/web-image'
 import { CUSTOM_PROJECT_TOPIC, LEAD_TOPIC_EVENT } from '@/lib/lead-topics'
 
 /**
@@ -16,8 +17,8 @@ export function CustomProjectBand() {
   const barn = saunas.find(model => model.id === 'bg-28')!
   const premium = projects.find(project => project.id === 'project-premium-6x26')!
   const offers = [
-    { title: 'Барн Премиум', image: barn.image, href: '/banya/' + barn.slug, price: barn.priceFrom, note: 'Представленное исполнение' },
-    { title: 'Скандинавия 6 × 2,6 м', image: premium.cover.thumbnail, href: '/nashi-raboty/' + premium.slug, price: 1100000, note: 'С доставкой и установкой под ключ' },
+    { title: 'Барн Премиум', image: catalogCardImage(barn.image), href: '/banya/' + barn.slug, price: barn.priceFrom, note: 'Представленное исполнение' },
+    { title: 'Скандинавия 6 × 2,6 м', image: webImage(premium.cover.thumbnail), href: '/nashi-raboty/' + premium.slug, price: 1100000, note: 'С доставкой и установкой под ключ' },
   ]
   function discussProject() {
     window.dispatchEvent(new CustomEvent(LEAD_TOPIC_EVENT, { detail: CUSTOM_PROJECT_TOPIC }))
@@ -51,7 +52,7 @@ export function CustomProjectBand() {
       <div className="flex min-w-0 flex-col items-stretch gap-4">
         <div className="grid grid-cols-1 min-[480px]:grid-cols-2 gap-3" data-custom-project-offers>
           {offers.map(offer => <Link key={offer.href} href={offer.href} className="flex min-w-0 min-[480px]:flex-col overflow-hidden rounded-2xl border border-white/15 bg-black/15 focus-visible:outline-2 focus-visible:outline-gold-400">
-            <span className="relative block w-1/3 shrink-0 min-[480px]:w-full min-[480px]:aspect-[3/2] overflow-hidden"><Image src={withBasePath(offer.image)} alt={offer.title} fill sizes="(min-width: 1024px) 280px, 45vw" className="object-cover" /></span>
+            <span className="relative block w-1/3 shrink-0 min-[480px]:w-full min-[480px]:aspect-[3/2] overflow-hidden"><Image src={offer.image} alt={offer.title} fill sizes="(min-width: 1024px) 280px, 45vw" className="object-cover" /></span>
             <span className="flex flex-1 flex-col gap-2 p-3"><strong className="text-sm leading-snug text-cream">{offer.title}</strong><span className="mt-auto text-base font-bold text-gold-400">{offer.price.toLocaleString('ru-RU')} ₽</span><span className="text-xs leading-relaxed text-cream/70">{offer.note}</span></span>
           </Link>)}
         </div>
