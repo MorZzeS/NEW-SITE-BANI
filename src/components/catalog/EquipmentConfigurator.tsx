@@ -2,7 +2,7 @@
 import { DeliveryFields } from './DeliveryFields'
 import { isLogisticsOption, preliminaryOptionPriceText, resolveOptionPrice, type DeliveryDistrict } from '@/lib/logistics'
 import { useRef, useState } from 'react'
-import Image from 'next/image'
+import Image from '@/components/ui/WebImage'
 import { optionGuidance } from '@/data/option-guidance'
 import { baseEquipmentRows } from '@/data/equipment'
 import { optionCategories } from '@/data/options'

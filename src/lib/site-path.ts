@@ -11,7 +11,7 @@ export function withBasePath(path: string): string {
 }
 
 // Article HTML comes from our local catalog data, not from user input.
-export function articleHtmlWithBasePath(html: string, homeSlugs: string[]): string {
+export function articleHtmlWithBasePath(html: string, homeSlugs: string[], imagePath = withBasePath): string {
   return html.replace(/\b(href|src|srcset)=(['"])([^'"]+)\2/g, (_, attr, quote, url: string) => {
     const home = homeSlugs.find((slug) => url === `/banya/${slug}`)
     const path = home ? `/dom/${home}` : url.replace(/^(\/poleznoe\/[^/?#]+)\/(?=[?#]|$)/, '$1')
@@ -22,9 +22,9 @@ export function articleHtmlWithBasePath(html: string, homeSlugs: string[]): stri
           const [candidateUrl, ...descriptor] = candidate.trim().split(/\s+/)
           const candidateHome = homeSlugs.find((slug) => candidateUrl === `/banya/${slug}`)
           const candidatePath = candidateHome ? `/dom/${candidateHome}` : candidateUrl.replace(/^(\/poleznoe\/[^/?#]+)\/(?=[?#]|$)/, '$1')
-          return [withBasePath(candidatePath), ...descriptor].join(' ')
+          return [imagePath(candidatePath), ...descriptor].join(' ')
         }).join(', ')
-      : withBasePath(path)
+      : attr === 'src' ? imagePath(path) : withBasePath(path)
     return `${attr}=${quote}${value}${quote}`
   })
 }

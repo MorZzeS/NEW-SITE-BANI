@@ -238,9 +238,6 @@ for (const [component, key, product] of [['SaunaCard', 'sauna', catalog.saunas[0
   const galleryImage = gallery.find(node => node.type === 'image')
   assert.equal(galleryImage.props.src, imageHelper.catalogCardImage(product.image))
   assert(galleryImage.props.className.includes('galleryImage'))
-  const gallerySource = gallery.find(node => node.type === 'source')
-  if (/\/model\.(?:png|jpe?g)$/i.test(product.image)) assert.equal(gallerySource?.props.srcSet, imageHelper.catalogCardImage(product.image, 'avif'))
-  else assert.equal(gallerySource, undefined, `${component}: AVIF source is emitted only for the standard model image`)
   const slides = Array.from(new Set([product.image, ...product.images].filter(Boolean)))
   if (slides.length > 1) {
     const nextButton = gallery.find(node => node.type === 'button' && node.props['aria-label'] === `Следующее фото ${product.name}`)

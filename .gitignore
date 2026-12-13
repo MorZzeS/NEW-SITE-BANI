@@ -3,6 +3,8 @@ node_modules/
 dist/
 dist-pages/
 out/
+/.cache/web-images.json
+/public/images/optimized/
 *.log
 .gitignore
 BANGER_TZ_v4.docx

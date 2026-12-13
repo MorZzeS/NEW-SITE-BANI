@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import Image from '@/components/ui/WebImage'
 import { withBasePath } from '@/lib/site-path'
 
 const interiors = [

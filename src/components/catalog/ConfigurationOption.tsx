@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 're
 import { optionGuidance } from '@/data/option-guidance'
 import { additionalOptions } from '@/data/options'
 import { withBasePath } from '@/lib/site-path'
+import { webImage } from '@/lib/web-image'
 import styles from './ConfigurationOption.module.css'
 
 export function OptionImagePreview({ image, optionName, caption }: { image: string; optionName: string; caption: string }) {
@@ -30,7 +31,7 @@ export function OptionImagePreview({ image, optionName, caption }: { image: stri
       aria-label={`Увеличить изображение: ${optionName}`}
       onClick={() => setIsOpen(true)}
     >
-      <Image src={withBasePath(image)} alt="" width={832} height={624} sizes="(max-width: 540px) 76px, 104px" />
+      <Image src={webImage(image)} alt="" width={832} height={624} sizes="(max-width: 540px) 76px, 104px" />
       <span className={styles.zoomHint} aria-hidden="true">Увеличить</span>
     </button>
     <small className={styles.visualCaption}>{caption}</small>

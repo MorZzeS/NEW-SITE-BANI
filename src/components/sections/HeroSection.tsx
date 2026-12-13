@@ -7,39 +7,42 @@ import dynamic from 'next/dynamic'
 import { useEffect, useState } from 'react'
 import { HeroVideoAction } from '@/components/ui/HeroVideoAction'
 import { HeroTrustReveal } from '@/components/ui/HeroTrustReveal'
-import { homepageHeroImages } from '@/data/homepage'
-import { withBasePath } from '@/lib/site-path'
+import { heroDesktopMedia, heroPhotoSources } from '@/lib/homepage-hero'
 import { ArrowRight } from 'lucide-react'
 
 const BathVideoViewer = dynamic(() => import('@/components/ui/BathVideoViewer'), { ssr: false })
+const heroBackground = { light: 'var(--hero-day-image)', dark: 'var(--hero-night-image)' }
 
 export function HeroSection() {
   const [videoOpen, setVideoOpen] = useState(false)
   const [heroTheme, setHeroTheme] = useState<{
-    initial: keyof typeof homepageHeroImages
-    active: keyof typeof homepageHeroImages
+    initial: keyof typeof heroBackground
+    active: keyof typeof heroBackground
     alternateReady: boolean
   } | null>(null)
   useEffect(() => {
     const root = document.documentElement
+    const desktop = window.matchMedia(heroDesktopMedia)
     const initial = root.dataset.theme === 'light' ? 'light' : 'dark'
     const alternate = initial === 'light' ? 'dark' : 'light'
     let disposed = false
     let generation = 0
-    let alternateLoad: Promise<void> | null = null
+    let alternateLoad: { src: string; ready: Promise<void> } | undefined
     setHeroTheme({ initial, active: initial, alternateReady: false })
 
     const loadAlternate = (priority: 'low' | 'high') => {
-      if (!alternateLoad) {
+      const source = heroPhotoSources[alternate][desktop.matches ? 'full' : 'compact']
+      if (alternateLoad?.src !== source) {
         const image = new window.Image()
         image.fetchPriority = priority
-        image.src = withBasePath(homepageHeroImages[alternate])
-        alternateLoad = image.decode().catch((error) => {
-          alternateLoad = null
+        image.src = source
+        const ready: Promise<void> = image.decode().catch((error) => {
+          if (alternateLoad?.ready === ready) alternateLoad = undefined
           throw error
         })
+        alternateLoad = { src: source, ready }
       }
-      return alternateLoad
+      return alternateLoad.ready
     }
     const sync = () => {
       const request = ++generation
@@ -75,13 +78,13 @@ export function HeroSection() {
           className="hero-theme-render absolute inset-0"
           role="img"
           aria-label="Визуализация нашей бани на природе"
-          style={heroTheme ? { backgroundImage: `url('${withBasePath(homepageHeroImages[heroTheme.initial])}')` } : undefined}
+          style={heroTheme ? { backgroundImage: heroBackground[heroTheme.initial] } : undefined}
         />
         <div
           className="hero-theme-alternate absolute inset-0"
           aria-hidden="true"
           data-visible={heroTheme !== null && heroTheme.active !== heroTheme.initial}
-          style={heroTheme?.alternateReady ? { backgroundImage: `url('${withBasePath(homepageHeroImages[heroTheme.initial === 'light' ? 'dark' : 'light'])}')` } : undefined}
+          style={heroTheme?.alternateReady ? { backgroundImage: heroBackground[heroTheme.initial === 'light' ? 'dark' : 'light'] } : undefined}
         />
       </div>
 
@@ -92,10 +95,7 @@ export function HeroSection() {
           <div className="site-container w-full flex flex-col">
             <div className="hero-copy">
                 {/* Headline */}
-                <h1
-                  className="hero-headline hero-reveal font-bold tracking-tight"
-                  style={{ animationDelay: '0.12s' }}
-                >
+                <h1 className="hero-headline font-bold tracking-tight">
                   <span>Мобильные бани</span>{' '}<span>под ключ</span>
                 </h1>
 

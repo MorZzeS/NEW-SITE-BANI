@@ -22,14 +22,12 @@ export function CatalogCardGallery({ image, images, name, size, href, bestSeller
   const slides = Array.from(new Set([image, ...images].filter(Boolean)))
   const [active, setActive] = useState(0)
   const current = slides[active] ?? image
-  const standardCardImage = /\/model\.(?:png|jpe?g)$/i.test(current)
 
   return <div className={styles.gallery} role="region" aria-roledescription="карусель фотографий" aria-label={`Фотографии: ${name}`}>
     <Link href={href} className={styles.galleryPhoto} aria-label={`${name}, ${active + 1} из ${slides.length}. Открыть модель`}>
-      <picture className="absolute inset-0 block">
-        {standardCardImage && <source type="image/avif" srcSet={catalogCardImage(current, 'avif')} />}
+      <div className="absolute inset-0">
         <Image src={catalogCardImage(current)} alt={name} fill loading="lazy" sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 25vw" className={styles.galleryImage} />
-      </picture>
+      </div>
     </Link>
     <div className={styles.badges} aria-label="Размер и отметки модели">
       <span className={styles.sizeBadge}>{size}</span>

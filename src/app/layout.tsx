@@ -12,16 +12,18 @@ import AnalyticsGate from '@/components/privacy/AnalyticsGate'
 import { siteSettings } from '@/data'
 import { themeScript } from '@/lib/theme'
 import { basePath, withBasePath } from '@/lib/site-path'
+import { heroDesktopMedia, heroPhotoSources } from '@/lib/homepage-hero'
 import { releasePolicy } from '@/lib/release-policy'
 import { IdleContactPrompt } from '@/components/ui/IdleContactPrompt'
 
 const isGitHubPagesProject = basePath === '/NEW-SITE-BANI'
 const homepagePath = isGitHubPagesProject ? `${basePath}/` : '/'
-const heroPreloadPrefix = withBasePath('/images/hero/hero-')
-const heroPreloadScript = `if(location.pathname===${JSON.stringify(homepagePath)}){const l=document.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';l.href=${JSON.stringify(heroPreloadPrefix)}+(document.documentElement.dataset.theme==='light'?'day':'night')+'.webp';document.head.appendChild(l)}`
+const heroPreloadScript = `if(location.pathname===${JSON.stringify(homepagePath)}){const theme=document.documentElement.dataset.theme==='light'?'light':'dark';const size=matchMedia(${JSON.stringify(heroDesktopMedia)}).matches?'full':'compact';const l=document.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';l.href=${JSON.stringify(heroPhotoSources)}[theme][size];document.head.appendChild(l)}`
 const heroImageVariables = {
-  '--hero-night-image': `url("${withBasePath('/images/hero/hero-night.webp')}")`,
-  '--hero-day-image': `url("${withBasePath('/images/hero/hero-day.webp')}")`,
+  '--hero-night-full': `url("${heroPhotoSources.dark.full}")`,
+  '--hero-night-compact': `url("${heroPhotoSources.dark.compact}")`,
+  '--hero-day-full': `url("${heroPhotoSources.light.full}")`,
+  '--hero-day-compact': `url("${heroPhotoSources.light.compact}")`,
 } as CSSProperties
 
 const inter = Inter({

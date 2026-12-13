@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { X, ZoomIn } from 'lucide-react'
 import type { Article } from '@/types'
 import { withBasePath } from '@/lib/site-path'
+import { webImage } from '@/lib/web-image'
 
 type HeroImage = {
   src: string
@@ -69,7 +70,7 @@ export function ArticleMediaAndContent({ presentation, hero, title, html }: Prop
           data-article-alt={hero.alt}
           aria-label={`Увеличить изображение: ${hero.alt}`}
         >
-          <img src={withBasePath(hero.src)} alt={hero.alt} width={hero.width} height={hero.height} fetchPriority="high" />
+          <img src={webImage(hero.src)} alt={hero.alt} width={hero.width} height={hero.height} fetchPriority="high" />
           <span className="article-image-zoom-label"><ZoomIn aria-hidden="true" /> Увеличить</span>
         </button>
         {hero.caption && <figcaption>{hero.caption}</figcaption>}

@@ -15,7 +15,7 @@ import { modelOptionAvailability } from '@/lib/model-option-availability'
 import { useModelConfiguration } from './ModelConfigurationContext'
 import { ConfigurationCategoryTitle, ConfigurationOption } from './ConfigurationOption'
 import styles from './ModelBaseConfiguration.module.css'
-import { withBasePath } from '@/lib/site-path'
+import { webImage } from '@/lib/web-image'
 
 type Option = ReturnType<typeof modelOptionAvailability>[number]['option']
 
@@ -96,7 +96,7 @@ export function ModelBaseConfiguration({ model }: { model: Sauna | Home }) {
       <div className={styles.calculatorGrid}>
         <aside className={styles.summary} aria-label={`Итог расчёта для модели ${model.name}`}>
           <div className={`${styles.modelVisual} ${model.image.includes('/bg-28/') ? styles.wideModelVisual : ''}`}>
-            <Image src={withBasePath(model.image)} alt={model.name} fill sizes="(max-width: 900px) 100vw, 360px" priority />
+            <Image src={webImage(model.image)} alt={model.name} fill sizes="(max-width: 900px) 100vw, 360px" />
             <span className={styles.visualLabel}>Выбранная модель</span>
           </div>
           <div className={styles.modelDetails}>

@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { Clock, ArrowLeft } from 'lucide-react'
 import { articles, publishedHomes as homes } from '@/data'
 import { articleHtmlWithBasePath, withBasePath } from '@/lib/site-path'
+import { webImage } from '@/lib/web-image'
 import { articleAliases } from '@/data/article-aliases'
 import { articlePublicationNotices } from '@/data/article-publication-notices'
 import type { Metadata } from 'next'
@@ -140,7 +141,7 @@ export default async function ArticlePage({ params }: Props) {
           <ArticleMediaAndContent
             presentation={presentation}
             title={article.title}
-            html={articleHtmlWithBasePath(contentWithVisuals(article.slug, article.content), homes.map((home) => home.slug))}
+            html={articleHtmlWithBasePath(contentWithVisuals(article.slug, article.content), homes.map((home) => home.slug), webImage)}
           />
         </div>
 

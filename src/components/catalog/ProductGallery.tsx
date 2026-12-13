@@ -4,6 +4,8 @@ import Image from 'next/image'
 import { createPortal } from 'react-dom'
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
 import { withBasePath } from '@/lib/site-path'
+import { catalogMobileCover } from '@/lib/catalog-image'
+import { webImage } from '@/lib/web-image'
 import { approvedColorVariantsFor } from '@/data/catalog-color-variants'
 import { useReducedMotion } from 'framer-motion'
 
@@ -38,11 +40,18 @@ function GalleryImage({ item, priority = false, full = false, contain = false, o
     const image = imageRef.current
     if (image?.complete) settleImage(image)
   }, [item.src, settleImage])
-  return <>
-    <Image ref={imageRef} draggable={false} src={withBasePath(item.src)} alt={item.alt} fill priority={priority}
+  const mobileCover = full ? undefined : catalogMobileCover(item.src)
+  const source = full && item.type !== 'PLAN' ? withBasePath(item.src) : webImage(item.src)
+  const image = <Image ref={imageRef} draggable={false} src={source} alt={item.alt} fill
+      priority={priority && !mobileCover} fetchPriority={priority ? 'high' : undefined}
       loading={priority ? 'eager' : 'lazy'} sizes={full ? '90vw' : '(max-width: 768px) 100vw, 80vw'}
       onLoad={(event) => settleImage(event.currentTarget)} onError={() => setStatus('error')}
       className={`${full || contain || item.type === 'PLAN' || item.type === 'INTERIOR_EXAMPLE' ? 'object-contain' : 'object-cover'} ${item.type === 'PLAN' && !full ? 'bg-white' : contain || item.type === 'INTERIOR_EXAMPLE' ? 'bg-graphite-950' : ''} ${item.type === 'INTERIOR_EXAMPLE' ? 'product-gallery-interior-image' : ''} ${status === 'error' ? 'invisible' : ''}`} />
+  return <>
+    {mobileCover ? <picture>
+      <source media="(max-width: 767px)" type="image/webp" srcSet={mobileCover} />
+      {image}
+    </picture> : image}
     {status !== 'ready' && <span role="status" className="theme-on-image absolute inset-0 flex items-center justify-center px-16 text-center text-sm text-white bg-graphite-950/60 pointer-events-none">
       {status === 'error' ? 'Изображение недоступно. Выберите другой кадр или обновите страницу.' : item.type === 'PLAN' ? 'Загружаем планировку…' : 'Загружаем изображение…'}
     </span>}
@@ -238,7 +247,7 @@ export function ProductGallery({ items: sourceItems, title, compact = false, mod
               i === current ? 'border-gold-400' : 'border-transparent opacity-65 hover:opacity-100'
             }`}
           >
-            <Image src={withBasePath(item.src)} alt={item.alt} fill className={item.type === 'PLAN' ? 'object-contain bg-white' : 'object-cover'} loading="lazy" />
+            <Image src={webImage(item.src)} alt={item.alt} fill className={item.type === 'PLAN' ? 'object-contain bg-white' : 'object-cover'} loading="lazy" />
           </button>
         ))}
       </div>}
