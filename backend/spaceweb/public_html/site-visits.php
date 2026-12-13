@@ -21,10 +21,19 @@ if ($length !== '' && (!ctype_digit((string)$length) || (int)$length !== 0)) sit
 $body = file_get_contents('php://input', false, null, 0, 1);
 if ($body !== '') siteVisitsReply(400, ['ok' => false]);
 if (!in_array($_SERVER['HTTPS'] ?? '', ['on', '1'], true)
-    || ($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '') !== 'same-origin'
-    || ($_SERVER['HTTP_SEC_FETCH_MODE'] ?? '') !== 'same-origin'
-    || ($_SERVER['HTTP_SEC_FETCH_DEST'] ?? '') !== 'empty'
     || ($_SERVER['HTTP_X_BANGER_VISIT'] ?? '') !== '1') siteVisitsReply(403, ['ok' => false]);
+// Fetch Metadata is absent in older Safari. Reject every supplied conflicting
+// value; absent metadata must be backed by an exact trusted Origin below.
+$metadata = [
+    'HTTP_SEC_FETCH_SITE' => 'same-origin',
+    'HTTP_SEC_FETCH_MODE' => 'same-origin',
+    'HTTP_SEC_FETCH_DEST' => 'empty',
+];
+$completeMetadata = true;
+foreach ($metadata as $key => $expected) {
+    if (!isset($_SERVER[$key])) { $completeMetadata = false; continue; }
+    if ($_SERVER[$key] !== $expected) siteVisitsReply(403, ['ok' => false]);
+}
 $userAgent = $_SERVER['HTTP_USER_AGENT'] ?? '';
 if (!is_string($userAgent) || $userAgent === '' || strlen($userAgent) > 512
     || preg_match('/(?:bot|crawler|spider|headlesschrome|phantomjs|lighthouse|pagespeed|playwright|puppeteer|selenium)/i', $userAgent)) {
@@ -43,12 +52,18 @@ try {
         || ($c['visitor_stats_https_proxy_verified'] ?? false) !== true
         || !in_array($c['environment'] ?? '', ['TEST', 'PRODUCTION'], true)
         || !is_array($origins) || !$origins) siteVisitsReply(503, ['ok' => false]);
-    // Both the exact HTTPS Origin and Host must match the private allowlist. No CORS.
-    if (!is_string($origin) || !in_array($origin, $origins, true)) siteVisitsReply(403, ['ok' => false]);
-    $parsed = parse_url($origin);
-    $expectedHost = is_array($parsed) ? strtolower((string)($parsed['host'] ?? '')) . (isset($parsed['port']) ? ':' . (int)$parsed['port'] : '') : '';
-    if (($parsed['scheme'] ?? '') !== 'https' || $expectedHost === ''
-        || strtolower((string)($_SERVER['HTTP_HOST'] ?? '')) !== $expectedHost) siteVisitsReply(403, ['ok' => false]);
+    // Host is independently bound to an exact allowlisted HTTPS origin. No CORS.
+    $hostOrigin = 'https://' . strtolower((string)($_SERVER['HTTP_HOST'] ?? ''));
+    if (!in_array($hostOrigin, $origins, true)) siteVisitsReply(403, ['ok' => false]);
+    // Same-origin/no-referrer fetch may serialize Origin as null (notably WebKit).
+    // Modern browsers must then supply complete same-origin Fetch Metadata.
+    // Older browsers without metadata must supply the exact trusted Origin.
+    if (!is_string($origin)) siteVisitsReply(403, ['ok' => false]);
+    if ($origin === '' || $origin === 'null') {
+        if (!$completeMetadata) siteVisitsReply(403, ['ok' => false]);
+    } elseif ($origin !== $hostOrigin) {
+        siteVisitsReply(403, ['ok' => false]);
+    }
 
     // Moscow calendar date is part of the public counter contract; no DB timezone tables required.
     $today = (new DateTimeImmutable('now', new DateTimeZone('Europe/Moscow')))->format('Y-m-d');

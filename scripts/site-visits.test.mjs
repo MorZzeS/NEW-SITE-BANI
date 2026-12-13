@@ -39,7 +39,7 @@ assert.deepEqual(valid.values, [{ today: 2, total: 9 }])
 assert.equal(valid.requests[0].url, '/site-visits.php')
 assert.deepEqual(valid.requests[0].options, {
   method: 'POST', mode: 'same-origin', credentials: 'omit', cache: 'no-store',
-  referrerPolicy: 'no-referrer', headers: { Accept: 'application/json', 'X-Banger-Visit': '1' },
+  referrerPolicy: 'origin', headers: { Accept: 'application/json', 'X-Banger-Visit': '1' },
 })
 for (const response of [null, { ok: false }, { ok: true, today: -1, total: 9 },
   { ok: true, today: 10, total: 9 }, { ok: true, today: 1, total: Number.MAX_SAFE_INTEGER + 1 }]) {
