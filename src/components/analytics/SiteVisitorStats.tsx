@@ -31,7 +31,7 @@ export function SiteVisitorStats() {
       mode: 'same-origin',
       credentials: 'omit',
       cache: 'no-store',
-      referrerPolicy: 'no-referrer',
+      referrerPolicy: 'origin',
       headers: { Accept: 'application/json', 'X-Banger-Visit': '1' },
     }).then(async response => {
       if (!response.ok) return null

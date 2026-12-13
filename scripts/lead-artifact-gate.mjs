@@ -119,7 +119,7 @@ function isApprovedSiteVisitPost(call) {
       || propertyString(options, 'mode') !== 'same-origin'
       || propertyString(options, 'credentials') !== 'omit'
       || propertyString(options, 'cache') !== 'no-store'
-      || propertyString(options, 'referrerPolicy') !== 'no-referrer') return false
+      || propertyString(options, 'referrerPolicy') !== 'origin') return false
   const headers = objectProperty(options, 'headers')
   return hasOnlyObjectProperties(headers, ['Accept', 'X-Banger-Visit'])
     && propertyString(headers, 'Accept') === 'application/json'

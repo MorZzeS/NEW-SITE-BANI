@@ -98,7 +98,12 @@ const react = {
 }
 const styles = { default: new Proxy({}, { get: (_, key) => String(key) }) }
 const sitePath = load('src/lib/site-path.ts', undefined, { process: { env: {} } })
-const imageHelper = load('src/lib/catalog-image.ts', id => { assert.equal(id, '@/lib/site-path'); return sitePath })
+const webImageHelper = load('src/lib/web-image.ts', id => { assert.equal(id, '@/lib/site-path'); return sitePath }, { process: { env: {} } })
+const imageHelper = load('src/lib/catalog-image.ts', id => {
+  if (id === '@/lib/site-path') return sitePath
+  assert.equal(id, '@/lib/web-image')
+  return webImageHelper
+})
 const catalogFilters = load('src/lib/catalog-filters.ts')
 function shared(id) {
   if (id === 'react') return react
@@ -114,6 +119,7 @@ function shared(id) {
   if (id === '@/data/option-guidance') return guidance
   if (id === '@/data/model-configuration') return configuration
   if (id === '@/lib/site-path') return sitePath
+  if (id === '@/lib/web-image') return webImageHelper
   if (id === '@/lib/catalog-filters') return catalogFilters
   if (id === '@/lib/catalog-image') return imageHelper
   if (id === '@/lib/catalog-labels') return { modelCountWord: () => 'моделей', catalogPriceLabel: () => 'Базовая комплектация' }

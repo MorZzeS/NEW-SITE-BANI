@@ -107,7 +107,7 @@ const uiReact={useState: initial=>{const n=uiHook++;return [uiState[n]??initial,
 const ui=load('src/components/catalog/EquipmentConfigurator.tsx',id=>{
  if(id==='react')return uiReact;
  if(id==='react/jsx-runtime')return {jsx,jsxs:jsx};
- if(id==='next/image')return {default:'test-image'};
+ if(id==='next/image'||id==='@/components/ui/WebImage')return {default:'test-image'};
  if(id==='@/lib/logistics')return logistics;
  if(id==='@/lib/site-path')return {withBasePath:value=>value};
  if(id==='@/data/option-guidance')return load('src/data/option-guidance.ts');
