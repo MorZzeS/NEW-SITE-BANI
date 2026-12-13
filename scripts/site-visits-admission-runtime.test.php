@@ -49,13 +49,13 @@ foreach (['HTTP_SEC_FETCH_SITE' => 'cross-site', 'HTTP_SEC_FETCH_MODE' => 'cors'
     $cases[] = ["empty $key", array_replace($base, [$key => '']), 403];
     $cases[] = ["incomplete metadata with null origin: $key", array_replace(array_diff_key($base, [$key => true]), ['HTTP_ORIGIN' => 'null']), 403];
 }
-foreach ($cases as [$name, $server, $expected]) {
+foreach ($cases as [$name, $server, $expectedStatus]) {
     $_SERVER = $server;
     $_POST = [];
     $c = ['origins' => ['https://banger.su'], 'visitor_stats_enabled' => true,
         'visitor_stats_approved' => true, 'visitor_stats_https_proxy_verified' => true, 'environment' => 'TEST'];
-    try { eval($admission); $actual = 200; }
-    catch (RuntimeException $error) { if ($error->getMessage() !== 'reply') throw $error; $actual = $error->getCode(); }
-    if ($actual !== $expected) throw new RuntimeException("{$name}: expected $expected, got $actual");
+    try { eval($admission); $actualStatus = 200; }
+    catch (RuntimeException $error) { if ($error->getMessage() !== 'reply') throw $error; $actualStatus = $error->getCode(); }
+    if ($actualStatus !== $expectedStatus) throw new RuntimeException("{$name}: expected $expectedStatus, got $actualStatus");
 }
 echo 'Endpoint admission runtime: ' . count($cases) . " cases PASS (no bootstrap or DB executed)\n";
