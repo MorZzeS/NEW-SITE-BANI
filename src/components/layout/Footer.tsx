@@ -58,7 +58,7 @@ export function Footer({ settings }: Props) {
                   className="w-9 h-9 glass rounded-xl flex items-center justify-center text-cream/70 hover:text-cream hover:bg-white/10 transition-all text-xs font-bold">
                   VK
                 </a>}
-                <a href={settings.telegram} target="_blank" rel="noopener noreferrer"
+                <a href={settings.telegram} aria-label="Бани Герасимов в Telegram" target="_blank" rel="noopener noreferrer"
                   className="w-9 h-9 glass rounded-xl flex items-center justify-center text-cream/70 hover:text-cream hover:bg-white/10 transition-all">
                   <MessageCircle className="w-4 h-4" />
                 </a>
@@ -71,7 +71,7 @@ export function Footer({ settings }: Props) {
 
             {/* Catalog links */}
             <div>
-              <h4 className="text-sm font-semibold text-cream mb-4">Каталог</h4>
+              <h2 className="text-sm font-semibold text-cream mb-4">Каталог</h2>
               <ul className="space-y-2.5">
                 {footerLinks.catalog.map((l) => (
                   <li key={l.href}>
@@ -85,7 +85,7 @@ export function Footer({ settings }: Props) {
 
             {/* Info links */}
             <div>
-              <h4 className="text-sm font-semibold text-cream mb-4">Компания</h4>
+              <h2 className="text-sm font-semibold text-cream mb-4">Компания</h2>
               <ul className="space-y-2.5">
                 {footerLinks.info.map((l) => (
                   <li key={l.href}>
@@ -99,7 +99,7 @@ export function Footer({ settings }: Props) {
 
             {/* Contacts */}
             <div>
-              <h4 className="text-sm font-semibold text-cream mb-4">Контакты</h4>
+              <h2 className="text-sm font-semibold text-cream mb-4">Контакты</h2>
               <ul className="space-y-3">
                 <li>
                   <PhoneLinks />

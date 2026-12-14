@@ -5,6 +5,7 @@ import { publishedSaunas as saunas, publishedHomes as homes } from '@/data'
 import { Factory, Award, Users, Truck } from 'lucide-react'
 import { CompanyLocations } from '@/components/sections/CompanyLocations'
 import { withBasePath } from '@/lib/site-path'
+import { webImageVariants } from '@/lib/web-image'
 import styles from './About.module.css'
 
 export const metadata: Metadata = {
@@ -45,8 +46,11 @@ const values = [
 ]
 
 export default function OKompaniiPage() {
+  const showroom = '/images/showroom/exhibition.webp'
+  const mobilePhoto = webImageVariants(showroom)?.mobile
+
   return (
-    <div className="about-page pt-28 pb-12">
+    <div className={`${styles.page} about-page pt-28 pb-12`}>
       <div className="site-container">
         <div className="text-center mb-8">
           <div className="section-tag mb-4">О нас</div>
@@ -58,7 +62,18 @@ export default function OKompaniiPage() {
 
         {/* Hero image */}
         <div className={`${styles.photo} about-photo relative overflow-hidden mb-5`}>
-          <Image src={withBasePath('/images/showroom/exhibition.webp')} alt="Наша выставка бань в Раменском" fill className="object-cover" sizes="(min-width: 1280px) 1216px, 100vw" />
+          <picture>
+            {mobilePhoto && <source media="(max-width: 639px)" type="image/webp" srcSet={withBasePath(mobilePhoto)} />}
+            <Image
+              src={showroom}
+              alt="Наша выставка бань в Раменском"
+              fill
+              className="object-cover"
+              sizes="(min-width: 1280px) 1216px, 100vw"
+              loading="eager"
+              fetchPriority="high"
+            />
+          </picture>
         </div>
 
         {/* Story */}
