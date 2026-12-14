@@ -25,7 +25,7 @@ export function CompanyLocations() {
       })}
     </div>
     <div className={styles.integrations}>
-      <YandexMapEmbed embedUrl={locations.mapEmbedUrl} mapUrl={locations.mapUrl} title="Производство и выставка на карте" className={styles.map} />
+      <YandexMapEmbed mapUrl={locations.mapUrl} title="Адреса и маршруты" className={styles.map} />
       <YandexReviewsWidget
         embedUrl={`https://yandex.ru/maps-reviews-widget/${locations.businessId}?comments`}
         businessUrl={locations.reviewsUrl}
