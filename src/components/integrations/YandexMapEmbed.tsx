@@ -1,3 +1,5 @@
+'use client'
+
 import { type CSSProperties } from 'react'
 import { ExternalLink, Factory, MapPin, MapPinned } from 'lucide-react'
 import { useTheme } from '@/components/ui/ThemeProvider'
