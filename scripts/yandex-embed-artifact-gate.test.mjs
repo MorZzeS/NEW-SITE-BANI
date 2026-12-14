@@ -86,7 +86,7 @@ test('does not let a safe PDF source on a different iframe bless an unchecked va
 
 test('rejects HTML string sinks that can inject iframe markup', () => {
   assert.throws(
-    () => assertNoUnsafeDynamicIframes('container.innerHTML = \`<iframe src="https://evil.example"></iframe>\`', 'chunk.js'),
+    () => assertNoUnsafeDynamicIframes('container.innerHTML = `<iframe src="https://evil.example"></iframe>`', 'chunk.js'),
     /Dynamic iframe HTML injection/
   )
 })
