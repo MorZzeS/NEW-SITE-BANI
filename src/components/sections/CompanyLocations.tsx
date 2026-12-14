@@ -20,7 +20,7 @@ export function CompanyLocations() {
           <p className={styles.address}>{location.address}</p>
           <p>{location.description}</p>
           <p className={styles.directions}>{location.directions}</p>
-          <a href={route} target="_blank" rel="noopener noreferrer" aria-label={`Построить маршрут: ${location.title}, ${location.address}`}>Маршрут {index === 0 ? 'на производство' : 'на выставку'}<ExternalLink size={15} aria-hidden="true" /></a>
+          <a href={route} target="_blank" rel="noopener noreferrer" aria-description={location.address}>Маршрут {index === 0 ? 'на производство' : 'на выставку'}<ExternalLink size={15} aria-hidden="true" /></a>
         </article>
       })}
     </div>

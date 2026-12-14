@@ -2,6 +2,7 @@
 
 import { type CSSProperties } from 'react'
 import { ExternalLink, Star } from 'lucide-react'
+import { NearbyFrame } from './NearbyFrame'
 import { useTheme } from '@/components/ui/ThemeProvider'
 import { releasePolicy } from '@/lib/release-policy'
 
@@ -92,14 +93,16 @@ export function YandexReviewsWidget({
           data-yandex-reviews-scroll
           className="mt-5 box-border h-[500px] max-w-[760px] overflow-y-auto overflow-x-hidden rounded-[var(--radius-md)] border border-[var(--glass-border-subtle)] bg-[var(--glass-bg-dark)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-color)]"
         >
-          <iframe
-            key={themedEmbedUrl}
-            src={themedEmbedUrl}
-            title="Отзывы о Бани Герасимов на Яндексе"
-            loading="eager"
-            referrerPolicy="strict-origin-when-cross-origin"
-            className="block h-[1200px] w-full border-0"
-          />
+          <NearbyFrame>
+            <iframe
+              key={themedEmbedUrl}
+              src={themedEmbedUrl}
+              title="Отзывы о Бани Герасимов на Яндексе"
+              loading="eager"
+              referrerPolicy="strict-origin-when-cross-origin"
+              className="block h-[1200px] w-full border-0"
+            />
+          </NearbyFrame>
         </div>
       ) : (
         <div className="mt-5 rounded-[var(--radius-md)] border border-dashed border-[var(--glass-border)] bg-[var(--glass-bg-dark)] p-5 text-sm text-[var(--color-text-muted)]">

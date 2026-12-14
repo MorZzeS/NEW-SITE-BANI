@@ -1,3 +1,4 @@
+.page { font-family: var(--font-inter), system-ui, sans-serif; }
 .title { font-size: clamp(2.1rem, 4vw, 3rem); line-height: 1.1; }
 .photo { aspect-ratio: 16 / 9; border-radius: var(--radius-lg); }
 .photo img { object-position: 50% 45%; }

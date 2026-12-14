@@ -15,6 +15,7 @@ const profiles = {
   display: { edge: 1600, quality: 85 },
   card: { edge: 960, quality: 84 },
   mobile: { edge: 1120, quality: 84 },
+  showroom: { edge: 864, quality: 85 },
 }
 const planCompression = { lossless: true, exact: true, effort: 6 }
 
@@ -105,6 +106,7 @@ async function preparePhoto(file) {
       if (format !== 'webp') entry.display = await variant(profiles.display)
     } else {
       entry.display = await variant(profiles.display)
+      if (url.startsWith('/images/showroom/')) entry.mobile = await variant(profiles.showroom)
       if (/^\/images\/catalog\/[^/]+\/model\.(?:png|jpe?g|webp)$/i.test(url)) {
         entry.card = await variant(profiles.card)
       }

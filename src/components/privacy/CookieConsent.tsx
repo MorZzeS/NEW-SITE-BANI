@@ -136,7 +136,7 @@ export default function CookieConsent() {
         {' · '}<button type="button" className={styles.settings} onClick={showSettings}>Настройки</button>
       </p>
       <div className={styles.actions}>
-        <button type="button" className={styles.acknowledge} onClick={() => analyticsAvailable ? saveAnalyticsChoice(true, false) : dismissWithoutAnalytics()} aria-label={analyticsAvailable ? 'Я согласен, разрешить статистику Яндекс Метрики' : 'Я согласен, закрыть уведомление'}>Я согласен, мне всё ясно</button>
+        <button type="button" className={styles.acknowledge} onClick={() => analyticsAvailable ? saveAnalyticsChoice(true, false) : dismissWithoutAnalytics()} aria-description={analyticsAvailable ? 'Я согласен, разрешить статистику Яндекс Метрики' : 'Закрыть уведомление'}>Я согласен, мне всё ясно</button>
       </div>
       {storageBlocked && <div className={styles.storageError}><p role="status">{status}</p></div>}
     </section>}

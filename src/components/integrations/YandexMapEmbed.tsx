@@ -2,6 +2,7 @@
 
 import { type CSSProperties } from 'react'
 import { ExternalLink, MapPinned } from 'lucide-react'
+import { NearbyFrame } from './NearbyFrame'
 import { useTheme } from '@/components/ui/ThemeProvider'
 import { releasePolicy } from '@/lib/release-policy'
 import companyLocations from '@/data/company-locations.json'
@@ -80,14 +81,16 @@ export function YandexMapEmbed({
 
       {safeEmbedUrl ? (
         <div data-yandex-map-frame className="mt-5 overflow-hidden rounded-[var(--radius-md)] border border-[var(--glass-border-subtle)] bg-[var(--glass-bg-dark)]">
-          <iframe
-            src={safeEmbedUrl}
-            title={title}
-            loading="eager"
-            referrerPolicy="strict-origin-when-cross-origin"
-            allowFullScreen
-            className="block h-[360px] w-full border-0 sm:h-[500px]"
-          />
+          <NearbyFrame>
+            <iframe
+              src={safeEmbedUrl}
+              title={title}
+              loading="eager"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+              className="block h-[360px] w-full border-0 sm:h-[500px]"
+            />
+          </NearbyFrame>
         </div>
       ) : (
         <div className="mt-5 flex min-h-[180px] items-center justify-center rounded-[var(--radius-md)] border border-dashed border-[var(--glass-border)] bg-[var(--glass-bg-dark)] p-5 text-center text-sm text-[var(--color-text-muted)]">
