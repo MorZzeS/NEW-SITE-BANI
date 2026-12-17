@@ -1,5 +1,4 @@
 const APPROVED_REVIEW_PATH = '/maps-reviews-widget/68540156780'
-const APPROVED_MAP_PATH = '/map-widget/v1/'
 const DYNAMIC_IFRAME_CREATION = /\b(?:(?:var|let|const)\s+)?(?<variable>[$A-Z_a-z][\w$]*)\s*=\s*(?:[$A-Z_a-z][\w$]*\s*\.\s*)*(?:document|window)\s*(?:\.\s*createElement|\[\s*['"]createElement['"]\s*\])\s*\(\s*['"]iframe['"]\s*\)/gi
 const HTML_IFRAME_SINKS = [
   /\bdocument\s*\.\s*write(?:ln)?\s*\([^)]*<iframe\b/is,
@@ -46,21 +45,15 @@ function readSingleSrc(tag, pageName) {
   return (attributes[0][1] ?? attributes[0][2] ?? attributes[0][3]).replaceAll('&amp;', '&')
 }
 
-function isApprovedWidgetUrl(raw) {
+function isApprovedReviewsWidgetUrl(raw) {
   try {
     const url = new URL(raw)
     if (url.protocol !== 'https:' || url.hostname !== 'yandex.ru' || url.username || url.password || url.port || url.hash) return false
-    if (url.toString() === companyLocations.mapEmbedUrl) return true
     const keys = [...url.searchParams.keys()].sort()
-    return (url.pathname === APPROVED_REVIEW_PATH
+    return url.pathname === APPROVED_REVIEW_PATH
       && keys.join(',') === 'comments,theme'
       && url.searchParams.get('comments') === ''
-      && ['dark', 'light'].includes(url.searchParams.get('theme'))) ||
-      (url.pathname === APPROVED_MAP_PATH
-        && keys.join(',') === 'oid,ol,z'
-        && url.searchParams.get('ol') === 'biz'
-        && url.searchParams.get('oid') === '68540156780'
-        && url.searchParams.get('z') === '16')
+      && ['dark', 'light'].includes(url.searchParams.get('theme'))
   } catch {
     return false
   }
@@ -80,19 +73,13 @@ export function validateYandexEmbedArtifact(html, pageName, automaticEnabled) {
     }
     return sources
   }
-  if (!automaticEnabled || normalizedPage !== 'o-kompanii.html' || iframeTags.length !== 2) {
+  if (!automaticEnabled || normalizedPage !== 'o-kompanii.html' || iframeTags.length !== 1) {
     throw new Error(`Unexpected embed surface: ${pageName}`)
   }
 
   const sources = iframeTags.map(tag => readSingleSrc(tag, pageName))
-  if (sources.some(source => !isApprovedWidgetUrl(source))) {
+  if (sources.some(source => !isApprovedReviewsWidgetUrl(source))) {
     throw new Error(`Unapproved iframe origin or widget: ${pageName}`)
   }
-  const reviewCount = sources.filter(source => new URL(source).pathname === APPROVED_REVIEW_PATH).length
-  const mapCount = sources.filter(source => new URL(source).pathname === APPROVED_MAP_PATH).length
-  if (reviewCount !== 1 || mapCount !== 1) throw new Error(`Expected exactly one approved Yandex review and map widget: ${pageName}`)
   return sources
 }
-import fs from 'node:fs'
-
-const companyLocations = JSON.parse(fs.readFileSync(new URL('../src/data/company-locations.json', import.meta.url), 'utf8'))
