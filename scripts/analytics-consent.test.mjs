@@ -4,7 +4,10 @@ import ts from 'typescript'
 
 function loadTsModule(file, requireMock = () => { throw new Error('Unexpected import') }) {
   const source = readFileSync(new URL(file, import.meta.url), 'utf8')
-  const output = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText
+  const output = ts.transpileModule(source, {
+    fileName: file,
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX },
+  }).outputText
   const loaded = { exports: {} }
   new Function('exports', 'require', 'module', output)(loaded.exports, requireMock, loaded)
   return loaded.exports
@@ -101,6 +104,42 @@ assert.equal(analyticsPath.analyticsRouteGoal('/unknown'), null)
 assert.equal(analyticsPath.safeAnalyticsReferer('https://banger.su/banya/model?phone=123', 'https://banger.su'), 'https://banger.su/banya/model')
 assert.equal(analyticsPath.safeAnalyticsReferer('https://search.example/search?q=private', 'https://banger.su'), 'https://search.example/')
 assert.equal(analyticsPath.safeAnalyticsReferer('javascript:alert(1)', 'https://banger.su'), '')
+
+// Exercise the redirect and the tracking gate together, without loading the external tag.
+function checkCatalogRedirect(search, expected, base = '', path = '/katalog') {
+  const previous = window.location
+  const targets = []
+  window.location = { ...previous, pathname: base + path, search, replace: url => targets.push(url) }
+  const dependencies = name => {
+    if (name === 'react') return {
+      useEffect: run => run(),
+      useState: initial => [initial, () => {}],
+      useRef: current => ({ current }),
+    }
+    if (name === 'react/jsx-runtime') return { jsx: () => null, jsxs: () => null }
+    if (name === 'next/navigation') return { usePathname: () => path }
+    if (name === '@/lib/site-path') return { withBasePath: path => base + path }
+    if (name === '@/lib/analytics-path') return analyticsPath
+    if (name === '@/lib/analytics-consent') return consentModule
+    if (name === '@/lib/analytics') return {
+      approvedMetrikaId: () => assert.fail('the redirect must not initialize a counter'),
+    }
+    throw new Error(`Unexpected import ${name}`)
+  }
+  try {
+    loadTsModule('../src/components/privacy/AnalyticsGate.tsx', dependencies).default()
+    loadTsModule('../src/app/katalog/redirect.tsx', dependencies).KatalogRedirect()
+    assert.deepEqual(targets, [base + '/katalog/bani' + expected])
+  } finally {
+    window.location = previous
+  }
+}
+const catalogTags = '?yclid=12345678901234567890&utm_source=ya&utm_medium=cpc&utm_campaign=winter&utm_content=a%26b&utm_term=%D0%B1+8%2B'
+checkCatalogRedirect(catalogTags + '&utm_source=ignored&phone=123&next=https://example.com', catalogTags)
+checkCatalogRedirect('?email=private&yclid=', '', '', '/katalog/')
+checkCatalogRedirect('', '')
+checkCatalogRedirect('?utm_source=ya', '?utm_source=ya', '/NEW-SITE-BANI')
+
 consentModule.writeAnalyticsConsent(true)
 blockWrites = true
 assert.equal(consentModule.writeAnalyticsConsent(false), true, 'cookie/session denial fallback persists a refusal when localStorage writes fail')
