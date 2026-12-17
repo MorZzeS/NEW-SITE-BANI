@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react'
 import { usePathname } from 'next/navigation'
 import { ANALYTICS_CONSENT_CHANNEL, ANALYTICS_CONSENT_EVENT, ANALYTICS_CONSENT_STORAGE_KEY, analyticsConsentEventAllowsLoading, canResumeAnalyticsForTab, clearAnalyticsSessionRevocation, markAnalyticsRevokedInCurrentTab, readAnalyticsConsent } from '@/lib/analytics-consent'
-import { analyticsRouteGoal, cleanInternalPath, safeAnalyticsPath, safeAnalyticsReferer } from '@/lib/analytics-path'
+import { analyticsEntryQuery, analyticsRouteGoal, cleanInternalPath, safeAnalyticsPath, safeAnalyticsReferer } from '@/lib/analytics-path'
 import { approvedMetrikaId, isProductionAnalyticsHost, setAnalyticsInitialized, trackGoal, type AnalyticsGoal } from '@/lib/analytics'
 
 type YandexWindow = Window & {
@@ -40,24 +40,51 @@ export default function AnalyticsGate() {
     if (!counterId || !isProductionAnalyticsHost(window.location.hostname, window.location.protocol)) return
     const analyticsWindow = window as YandexWindow
     let script: HTMLScriptElement | null = null
+    // Keep only entry tags in memory until the first consented view, even across SPA navigation.
+    let entryQuery = analyticsEntryQuery(window.location.search)
+
+    // The tag can send simultaneous hits out of order. Let the tagged view go first.
+    let entryTimer: number | undefined
+    const flushAfterEntry = () => {
+      if (entryTimer === undefined) return
+      window.clearTimeout(entryTimer)
+      entryTimer = undefined
+      const queued = routeQueue.current
+      routeQueue.current = []
+      queued.forEach(route => sendRoute.current(route))
+    }
 
     sendRoute.current = route => {
       if (!initialized.current || !readAnalyticsConsent()?.analytics) return
       const routePath = cleanInternalPath(route)
+      if (entryTimer !== undefined) {
+        if (routeQueue.current.at(-1) !== routePath) routeQueue.current.push(routePath)
+        return
+      }
       if (lastSentRoute.current === routePath) return
       const path = safeAnalyticsPath(routePath)
       const previousPath = lastSentPath.current
       const referer = previousPath
         ? `${window.location.origin}${previousPath}`
         : safeAnalyticsReferer(document.referrer, window.location.origin)
-      analyticsWindow.ym?.(counterId, 'hit', `${window.location.origin}${path}`, { title: 'Бани Герасимов', ...(referer ? { referer } : {}) })
+      const query = entryQuery
+      entryQuery = ''
       lastSentPath.current = path
       lastSentRoute.current = routePath
+      // Do not block subsequent navigation indefinitely if the callback never arrives.
+      if (query) entryTimer = window.setTimeout(flushAfterEntry, 2000)
+      analyticsWindow.ym?.(counterId, 'hit', `${window.location.origin}${path}${query}`, {
+        title: 'Бани Герасимов',
+        ...(referer ? { referer } : {}),
+        ...(query ? { callback: flushAfterEntry } : {}),
+      })
       const goal = analyticsRouteGoal(routePath)
       if (goal) trackGoal(goal)
     }
 
     const stop = (resetPageviewAfterRevocation = false) => {
+      window.clearTimeout(entryTimer)
+      entryTimer = undefined
       if (initialized.current) analyticsWindow.ym?.(counterId, 'destruct')
       initialized.current = false
       loading.current = false
@@ -105,6 +132,9 @@ export default function AnalyticsGate() {
         if (currentConsent.behaviorReplay !== behaviorReplay) { stop(); start(); return }
         analyticsWindow.ym?.(counterId, 'init', {
           defer: true,
+          // The tag also sends a nohit request during initialization.
+          url: `${window.location.origin}${safeAnalyticsPath(routeQueue.current[0])}`,
+          referrer: safeAnalyticsReferer(document.referrer, window.location.origin),
           webvisor: behaviorReplay,
           clickmap: behaviorReplay,
           trackLinks: false,
@@ -194,7 +224,7 @@ export default function AnalyticsGate() {
     if (lastObservedPath.current === route) return
     lastObservedPath.current = route
     if (!readAnalyticsConsent()?.analytics) return
-    if (initialized.current && lastSentRoute.current !== route) sendRoute.current(route)
+    if (initialized.current) sendRoute.current(route)
     else if (loading.current && routeQueue.current.at(-1) !== route) routeQueue.current.push(route)
   }, [pathname])
 

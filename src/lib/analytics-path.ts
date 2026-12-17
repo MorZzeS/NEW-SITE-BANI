@@ -13,6 +13,18 @@ export function cleanInternalPath(value: string | null | undefined): string {
   return path.length > 1 ? path.replace(/\/+$/, '') || '/' : '/'
 }
 
+const ENTRY_TAGS = ['yclid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']
+
+export function analyticsEntryQuery(search: string): string {
+  const incoming = new URLSearchParams(search)
+  const tags = new URLSearchParams()
+  for (const key of ENTRY_TAGS) {
+    const value = incoming.get(key)
+    if (value) tags.set(key, value)
+  }
+  return tags.size ? `?${tags}` : ''
+}
+
 export type AnalyticsRouteGoal = 'model_view' | 'project_view'
 
 export function analyticsRouteGoal(value: string | null | undefined): AnalyticsRouteGoal | null {
