@@ -8,7 +8,7 @@ export function isDistrictPricedOption(id: string) { return id === 'delivery' ||
 export function resolveOptionPrice(option: { id: string; salePrice: number | null }, district: DeliveryDistrict = 'unknown') {
   return isDistrictPricedOption(option.id) && district !== 'ramenskoe' ? null : option.salePrice
 }
-export function isPreliminaryLogisticsEstimate(id: string) { return isDistrictPricedOption(id) }
+export function isPreliminaryLogisticsEstimate(id: string) { return id === 'delivery' }
 export function preliminaryOptionPriceText(id: string, price: number | null, quantity = 1) {
   if (price === null) return 'Индивидуальный расчёт'
   const formatted = (price * quantity).toLocaleString('ru-RU') + ' ₽'

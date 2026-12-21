@@ -29,6 +29,28 @@ export function isScandinaviaModel(model: Sauna | Home): boolean {
   return 'series' in model && /^Скандинавия(?:\s|$)/i.test(model.name)
 }
 
+export const RAMENSKOE_COMFORT = 'Комфорт (Раменское)'
+export const RAMENSKOE_COMFORT_DELIVERY = 'Доставка учтена по условиям расчёта для Раменского. Другой адрес и разгрузка — по согласованию.'
+
+export function isRamenskoeComfort(model: Pick<Sauna, 'specs'>): boolean {
+  return model.specs.some(spec => spec.label === 'Исполнение' && spec.value === RAMENSKOE_COMFORT)
+}
+
+export const ramenskoeComfortRows: ModelConfigurationRow[] = [
+  { label: 'Конструкция', value: 'Сухой деревянный каркас 100 мм' },
+  { label: 'Основание', value: 'Обвязка, лаги, черновой и чистовой пол. В парной — проливной пол' },
+  { label: 'Утепление', value: 'Минеральная вата ISOVER или URSA, 100 мм в стенах, полу и потолке' },
+  { label: 'Пароизоляция и ветровлагозащита', value: 'Ветровлагозащита и пароизоляция. В парной — фольгированная пароизоляция' },
+  { label: 'Наружная отделка', value: 'Имитация бруса' },
+  { label: 'Кровля', value: 'Односкатная крыша с профлистом' },
+  { label: 'Внутренняя отделка', value: 'Хвойная вагонка, в парной — осина класса А' },
+  { label: 'Окна и двери', value: 'Стандартные белые, по планировке модели' },
+  { label: 'Электрика', value: 'Скрытая электропроводка' },
+  { label: 'Контробрешётка', value: 'Внутри и снаружи' },
+  { label: 'Мебель', value: 'Стол и две лавки — в подарок' },
+  { label: 'Входные ступени', value: 'В подарок' },
+]
+
 const pending = 'Согласуется при заказе'
 
 export function requiresBaseConfigurationConfirmation(value: string): boolean {
@@ -114,6 +136,10 @@ export function modelBaseConfiguration(model: Sauna | Home): ModelConfigurationR
     : 'Парная, моечная / душевая и комната отдыха; по планировке модели'
   const bathroom = ('hasBathroom' in model && model.hasBathroom) || number >= 29
   const terrace = ('hasTerrace' in model && model.hasTerrace) || number === 31
+  if (isRamenskoeComfort(model)) return [
+    ...ramenskoeComfortRows,
+    { label: 'Помещения', value: [rooms, hasPlan && bathroom && 'санузел по планировке', hasPlan && terrace && 'терраса / крыльцо'].filter(Boolean).join('; ') },
+  ]
   const knownStove = model.features.find(feature => /печь|печное/i.test(feature))
   const stove = number <= 8
     ? 'Печь-каменка «Ермак» с дымоходом — актуальная базовая комплектация'
