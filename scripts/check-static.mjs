@@ -11,6 +11,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const config = require(path.join(root, 'next.config.js'))
 const prefix = config.basePath || ''
 const dist = path.join(root, config.distDir || 'dist')
+const comfortPrices = {"bg-10":612540,"bg-11":640040,"bg-12":673040,"bg-13":678540,"bg-14":634540,"bg-15":799540,"bg-16":640040,"bg-17":678540,"bg-19":640040,"bg-20":678540,"bg-21":799540,"bg-09":563040}
 const origin = 'https://banger.su'
 const errors = []
 const urls = new Set()
@@ -113,10 +114,11 @@ for (const record of records) {
   // unless the owner's exact model-card price sheet overrides the current model price.
   const expectedIncrease = dataExports.saunas.some((sauna) => sauna.id === record.id) ? MODEL_INCREASE : HOME_MODEL_INCREASE
   const isMobileSauna = dataExports.saunas.some((sauna) => sauna.id === record.id)
-  const expectedVariants = record.price_variants.filter((variant) => !(isMobileSauna && /брус/i.test(variant))).map((variant) => increasedVariant(variant, expectedIncrease))
+  const comfortPrice = comfortPrices[record.id]
+  const expectedVariants = comfortPrice ? [] : record.price_variants.filter((variant) => !(isMobileSauna && /брус/i.test(variant))).map((variant) => increasedVariant(variant, expectedIncrease))
   if (JSON.stringify(model?.priceVariants || []) !== JSON.stringify(expectedVariants)) errors.push(`${record.id}: alternative prices differ from owner increase`)
   if (isMobileSauna && (model?.priceVariants || []).some((variant) => /брус/i.test(variant))) errors.push(`${record.id}: bрус execution must not be sold as a price variant for a mobile sauna`)
-  const expectedBasePrice = APPROVED_MODEL_OVERRIDES[record.id]?.priceFrom ?? record.priceFrom + expectedIncrease
+  const expectedBasePrice = comfortPrice ?? APPROVED_MODEL_OVERRIDES[record.id]?.priceFrom ?? record.priceFrom + expectedIncrease
   if (model?.priceFrom !== expectedBasePrice) errors.push(`${record.id}: base price differs from owner-approved price`)
   if (model?.isPublished === false) {
     if (!html.includes('временно') || !html.includes('noindex') || html.includes('Оставить заявку на эту комплектацию')) errors.push(`${record.id}: hidden route must be unavailable/noindex without ordering`)
@@ -126,21 +128,24 @@ for (const record of records) {
   if (!priceBlock) errors.push(`${record.id}: missing price section`)
   const visiblePrice = model && dataExports.formatPrice(model.priceFrom).replace(/\s/g, ' ')
   const visibleText = priceBlock?.replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#160;/g, ' ').replace(/[\u00a0\u202f\s]+/g, ' ').trim() ?? ''
-  const priceLabel = record.id === 'bg-20' ? 'Стоимость базовой комплектации' : 'Стоимость базового исполнения'
+  const priceLabel = comfortPrice ? 'Комфорт (Раменское)' : 'Стоимость базового исполнения'
   if (!priceBlock?.includes('model-price-primary') || !visibleText.includes(priceLabel) || !visibleText.includes(visiblePrice)) errors.push(`${record.id}: primary price card must show the base-price label and exact catalogue price`)
+  if (comfortPrice && (visibleText.includes('без доставки') || !visibleText.includes('Доставка учтена'))) errors.push(record.id + ': price must describe included delivery')
   for (const variant of expectedVariants) {
     if (!priceBlock?.includes(variant)) errors.push(`${record.id}: alternative price not displayed: ${variant}`)
   }
   for (const field of ['name', 'article', 'size', 'description', 'area']) {
-    const approvedDescription = record.id === 'bg-20'
-      ? APPROVED_MODEL_OVERRIDES[record.id].description
+    const approvedDescription = ['bg-19', 'bg-20', 'bg-21'].includes(record.id)
+      ? 'Мобильная баня в комплектации «Комфорт» с планировкой по проекту модели.'
       : record[field]
     const expectedValue = field === 'name'
       ? (APPROVED_MODEL_OVERRIDES[record.id]?.name ?? record[field])
       : field === 'description' ? approvedDescription : record[field]
     if (model?.[field] !== expectedValue) errors.push(`${record.id}: data differs from catalog: ${field}`)
   }
-  const expectedFeatures = APPROVED_FRAME_ONLY_FEATURE_IDS.includes(record.id)
+  const expectedFeatures = comfortPrice
+    ? ['Сухой деревянный каркас 100 мм', 'Утепление ISOVER или URSA, 100 мм', 'Проливной пол в парной', 'Скрытая электропроводка']
+    : APPROVED_FRAME_ONLY_FEATURE_IDS.includes(record.id)
     ? record.features.map(feature => feature === 'Каркас 100 мм или брус 90 × 140 мм' ? 'Каркас 100 мм' : feature)
     : (APPROVED_MODEL_OVERRIDES[record.id]?.features ?? record.features)
   if (JSON.stringify(model?.features) !== JSON.stringify(expectedFeatures)) errors.push(`${record.id}: features differ from catalog`)
