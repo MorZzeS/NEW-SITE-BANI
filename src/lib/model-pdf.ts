@@ -1,7 +1,7 @@
 import { deliveryDistrictLabel, isPreliminaryLogisticsEstimate, isLogisticsOption, preliminaryOptionPriceText } from '@/lib/logistics'
 import { jsPDF } from 'jspdf'
 import type { Sauna, Home } from '@/types'
-import { modelBaseConfiguration, modelFeatures, requiresBaseConfigurationConfirmation } from '@/data/model-configuration'
+import { isRamenskoeComfort, RAMENSKOE_COMFORT, RAMENSKOE_COMFORT_DELIVERY, modelBaseConfiguration, modelFeatures, requiresBaseConfigurationConfirmation } from '@/data/model-configuration'
 import { additionalOptions } from '@/data/options'
 import { optionGuidance } from '@/data/option-guidance'
 import { siteSettings } from '@/data'
@@ -195,6 +195,7 @@ export function createModelPdf(model: Sauna | Home, configuration: ModelConfigur
 
   heading('Доставка и адрес')
   const districtLabel = deliveryDistrictLabel(configuration.deliveryDistrict)
+  if (isRamenskoeComfort(model)) write(RAMENSKOE_COMFORT_DELIVERY, 8, colors.ink, 1)
   write(districtLabel === 'Район не указан' ? 'Район доставки не указан.' : `Район доставки: ${districtLabel}`, 8, colors.ink, 1)
   if (configuration.deliveryAddress) {
     write('Адрес доставки:', 7, colors.soft, 0)
@@ -211,7 +212,7 @@ export function createModelPdf(model: Sauna | Home, configuration: ModelConfigur
   if (craneOption) logisticsRows.push(['Разгрузка краном', craneOption.price === null ? 'Индивидуальный расчёт' : preliminaryOptionPriceText(craneOption.id, craneOption.price, craneOption.quantity).replace(/^\+/, '')])
   if (assemblyOption) logisticsRows.push(['Сборка, разгрузка и установка на участке', money((assemblyOption.price ?? 0) * assemblyOption.quantity)])
   const priceRows: [string, string][] = [
-    ['Базовая стоимость модели', money(configuration.basePrice)],
+    [isRamenskoeComfort(model) ? RAMENSKOE_COMFORT : 'Базовая стоимость модели', money(configuration.basePrice)],
     ['Дополнительное оборудование', money(configuration.equipmentSubtotal)],
     ...logisticsRows,
   ]

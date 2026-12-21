@@ -3,7 +3,7 @@ import { ModelBaseConfiguration } from '@/components/catalog/ModelBaseConfigurat
 import { ModelBaseSpecification } from '@/components/catalog/ModelBaseSpecification'
 import { ModelTechnicalDimensions } from '@/components/catalog/ModelTechnicalDimensions'
 import { PremiumConfigurationInfo } from '@/components/catalog/PremiumConfigurationInfo'
-import { modelFeatures } from '@/data/model-configuration'
+import { isRamenskoeComfort, modelFeatures } from '@/data/model-configuration'
 import { ModelOverview } from '@/components/catalog/ModelOverview'
 import { ModelViewTracker } from '@/components/catalog/ModelViewCount'
 import { PresentedExecution } from '@/components/catalog/PresentedExecution'
@@ -80,8 +80,8 @@ export default async function SaunaPage({ params }: Props) {
         </div>
 
         <ModelOverview model={sauna} />
-        <PresentedExecution model={sauna} />
-        {sauna.executionFeatures?.length ? <section className="mb-10 rounded-2xl border border-gold-400/30 bg-gold-400/5 p-5 sm:p-6" aria-labelledby="model-execution-features" data-included-execution-features>
+        {!isRamenskoeComfort(sauna) && <PresentedExecution model={sauna} />}
+        {!isRamenskoeComfort(sauna) && sauna.executionFeatures?.length ? <section className="mb-10 rounded-2xl border border-gold-400/30 bg-gold-400/5 p-5 sm:p-6" aria-labelledby="model-execution-features" data-included-execution-features>
           <h2 id="model-execution-features" className="text-xl font-bold text-cream">Особенности исполнения уже учтены в цене</h2>
           <p className="mt-2 text-sm text-cream/70">Цена модели «{sauna.name}» — {formatPrice(sauna.priceFrom)} ₽. Перечисленные позиции не прибавляются к ней повторно.</p>
           <ul className="mt-4 grid grid-cols-1 gap-x-8 gap-y-2 text-sm text-cream/85 sm:grid-cols-2">

@@ -1,5 +1,5 @@
 import type { Home, Sauna } from '@/types'
-import { isScandinaviaModel, modelBaseConfiguration, requiresBaseConfigurationConfirmation } from '@/data/model-configuration'
+import { isRamenskoeComfort, isScandinaviaModel, RAMENSKOE_COMFORT_DELIVERY, modelBaseConfiguration, requiresBaseConfigurationConfirmation } from '@/data/model-configuration'
 import { DEFAULT_EXTERIOR_FINISH_ID, enabledEquipmentOptions, exteriorFinishOptionIds } from '@/lib/equipment-selection'
 
 export type ModelOptionStatus = 'available' | 'included' | 'unavailable' | 'unknown'
@@ -117,7 +117,7 @@ function confirmedZones(model: Sauna | Home) {
     lounge: plan && /комната отдыха/i.test(rooms),
     stove: plan && /печь/i.test(confirmed('Печное решение')),
     windows: plan && Boolean(confirmed('Окна и двери')),
-    electrics: plan && Boolean(confirmed('Электрика')) && Boolean(confirmed('Освещение')),
+    electrics: plan && Boolean(confirmed('Электрика')) && (isRamenskoeComfort(model) || Boolean(confirmed('Освещение'))),
     building: plan,
   } satisfies Record<Zone | 'plan', boolean>
 }
@@ -149,6 +149,7 @@ export type ModelOptionRow = {
 export function modelOptionAvailability(model: Sauna | Home): ModelOptionRow[] {
   const zones = confirmedZones(model)
   const included = includedEvidence(model)
+  const comfort = isRamenskoeComfort(model)
   const isSauna = 'series' in model
   const isBarnPremium = isSauna && model.slug === 'barn-premium'
   const modelOptions = enabledEquipmentOptions.filter(option =>
@@ -159,11 +160,25 @@ export function modelOptionAvailability(model: Sauna | Home): ModelOptionRow[] {
     const row = (status: ModelOptionStatus, reason: string, source: string): ModelOptionRow => ({
       option, status, reason, source, blockedReason: status === 'available' ? undefined : reason,
     })
+    if (comfort) {
+      if (option.id === 'delivery') return row('included', RAMENSKOE_COMFORT_DELIVERY, availabilitySources.base)
+      if (option.id === 'hidden-wiring') return row('included', 'Включено: скрытая электропроводка.', availabilitySources.base)
+      if (option.id === 'floor') return row('included', 'Включено: проливной пол в парной. Отдельный пол в моечной согласуется при заказе.', availabilitySources.base)
+      if (option.id === 'external-light' || option.id === 'outdoor-lighting') {
+        const reason = 'Скрытая электропроводка уже включена. Состав и доплата за наружное освещение согласуются отдельно.'
+        return { ...row('unknown', reason, availabilitySources.unconfirmed), option: { ...option, salePrice: null, description: reason } }
+      }
+      if (option.id === 'ceiling-height') {
+        const reason = 'Высота и доплата за её увеличение уточняются для выбранной модели.'
+        return { ...row('unknown', reason, availabilitySources.unconfirmed), option: { ...option, salePrice: null, description: reason } }
+      }
+    }
     if (option.id === 'ceiling-height' && isScandinaviaModel(model)) {
       const reason = 'Высота 210 см по нижней стороне и 230 см по верхней уже входит в базовую стоимость. Дополнительное увеличение высоты, его размеры и доплата согласуются отдельно и до подтверждения в итог не включаются.'
       return { ...row('unknown', reason, 'Базовая комплектация Скандинавии, редакция 08.12.2026'), option: { ...option, salePrice: null, description: reason } }
     }
-    if (option.id === 'delivery' || option.id === 'crane-unload') return row('available', 'Предварительная услуга с ориентиром цены для Раменского района; адрес и окончательная стоимость согласуются при заказе.', availabilitySources.options)
+    if (option.id === 'crane-unload') return row('available', 'Отдельная разгрузка по согласованию. Условия зависят от адреса и работы техники.', availabilitySources.options)
+    if (option.id === 'delivery') return row('available', 'Предварительная услуга с ориентиром цены для Раменского района; адрес и окончательная стоимость согласуются при заказе.', availabilitySources.options)
     if (option.id === 'onsite-assembly') return row('available', 'Отдельная услуга сборки, разгрузки и установки. При её выборе разгрузка краном отдельно не начисляется; доставка до участка согласуется отдельно.', availabilitySources.options)
     if (option.id === 'replanning') return row('available', option.description, 'Решение владельца от 10.11.2026')
     if (exteriorFinishOptionIds.includes(option.id as typeof exteriorFinishOptionIds[number])) {
@@ -179,7 +194,10 @@ export function modelOptionAvailability(model: Sauna | Home): ModelOptionRow[] {
       return row('unknown', 'Планировка и комплектация модели не подтверждены: совместимость опции требует согласования.', availabilitySources.noPlan)
     }
     const replacement = replacementOptions[option.id]
-    if (replacement) return row('unknown', replacement, availabilitySources.unconfirmed)
+    if (replacement) {
+      const evidence = row('unknown', replacement, availabilitySources.unconfirmed)
+      return option.id === 'ermak' || option.id === 'ermak-base' ? { ...evidence, option: { ...option, salePrice: null } } : evidence
+    }
     const requirement = optionRequirements[option.id]
     if (!requirement) return row('unknown', 'Совместимость с этой моделью не подтверждена: уточните у менеджера.', availabilitySources.unconfirmed)
     if (!zones[requirement.zone]) {

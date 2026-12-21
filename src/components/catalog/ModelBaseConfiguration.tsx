@@ -4,13 +4,14 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
 import { DownloadModelPdfButton } from './DownloadModelPdfButton'
 import { formatPrice } from '@/data'
+import { isRamenskoeComfort, RAMENSKOE_COMFORT, RAMENSKOE_COMFORT_DELIVERY } from '@/data/model-configuration'
 import { optionCategories } from '@/data/options'
 import type { Home, Sauna } from '@/types'
 import { CTAFormInline } from '@/components/forms/CTAFormInline'
 import { configurationManagerText } from '@/lib/model-configuration-selection'
 import { isLogisticsOption, preliminaryOptionPriceText, resolveOptionPrice } from '@/lib/logistics'
 import { DeliveryFields } from './DeliveryFields'
-import { equipmentSelection, optionCountLabel, optionQuantityLimit, optionSelectionGroup } from '@/lib/equipment-selection'
+import { optionCountLabel, optionQuantityLimit, optionSelectionGroup } from '@/lib/equipment-selection'
 import { modelOptionAvailability } from '@/lib/model-option-availability'
 import { useModelConfiguration } from './ModelConfigurationContext'
 import { ConfigurationCategoryTitle, ConfigurationOption } from './ConfigurationOption'
@@ -35,11 +36,11 @@ export function ModelBaseConfiguration({ model }: { model: Sauna | Home }) {
   const included = useMemo(() => availability.filter(row => row.status === 'included'), [availability])
   const unknown = useMemo(() => availability.filter(row => row.status === 'unknown'), [availability])
   const unavailable = useMemo(() => availability.filter(row => row.status === 'unavailable'), [availability])
-  const selection = equipmentSelection(selectedIds, Object.fromEntries(configuration.options.map(option => [option.id, option.quantity])), configuration)
-  const { selected } = selection
+  const comfort = isRamenskoeComfort(model)
+  const selected = configuration.options
   const knownTotal = configuration.optionsSubtotal
   const unpricedCount = configuration.unpricedCount
-  const selectedIdsSet = new Set(selected.map(option => option.id))
+  const selectedIdsSet = new Set(selectedIds)
   const { discount, discountLabel, total } = configuration
   const basePriceText = formatPrice(model.priceFrom)
   const hasLogisticsEstimate = configuration.options.some(option => option.id === 'delivery' || option.id === 'crane-unload')
@@ -84,7 +85,7 @@ export function ModelBaseConfiguration({ model }: { model: Sauna | Home }) {
     return rows.map(({ option, reason, source, status }) => <li className={styles.statusRow} data-option-id={option.id} data-option-price={option.salePrice ?? ''} data-option-status={status} data-option-selectable="false" key={option.id}>
       <span className={styles.statusIcon} aria-hidden="true">{kind === 'included' ? '✓' : kind === 'unavailable' ? '×' : '!'}</span>
       <div className={styles.statusBody}>
-        <p className={styles.statusName}>{option.name}{kind === 'included' ? ' — в базовой стоимости' : option.salePrice === null && 'confirmedRetailPrice' in option && typeof option.confirmedRetailPrice === 'number' ? ` — полная цена печи ${formatPrice(option.confirmedRetailPrice)}; доплата за замену не определена` : option.salePrice === null ? ' — цена по запросу' : ` — опубликованная цена ${formatPrice(option.salePrice)}${option.priceUnit === 'шт.' ? ' / 1 шт.' : ''}`}</p>
+        <p className={styles.statusName}>{option.name}{kind === 'included' ? ' — Включено' : option.salePrice === null && 'confirmedRetailPrice' in option && typeof option.confirmedRetailPrice === 'number' ? ` — полная цена печи ${formatPrice(option.confirmedRetailPrice)}; доплата за замену не определена` : option.salePrice === null ? ' — цена по запросу' : ` — опубликованная цена ${formatPrice(option.salePrice)}${option.priceUnit === 'шт.' ? ' / 1 шт.' : ''}`}</p>
         <p className={styles.statusReason}>{reason}</p>
         <p className={styles.statusSource}>{source}</p>
       </div>
@@ -108,7 +109,7 @@ export function ModelBaseConfiguration({ model }: { model: Sauna | Home }) {
           <div className={styles.priceBreakdown}>
             <p className={styles.eyebrow}>Предварительный расчёт</p>
             <dl className={`${styles.summaryRows} ym-hide-content`}>
-              <div><dt>Базовая комплектация</dt><dd>{basePriceText}</dd></div>
+              <div><dt>{comfort ? RAMENSKOE_COMFORT : 'Базовая комплектация'}</dt><dd>{basePriceText}</dd></div>
               <div><dt>Дополнительное оборудование</dt><dd>+{formatPrice(configuration.equipmentSubtotal)}</dd></div>
               {transportOptions.length > 0 && <div><dt>Доставка и разгрузка</dt><dd>{unpricedTransport ? 'Индивидуальный расчёт' : `от ${formatPrice(transportSubtotal)}`}</dd></div>}
               {assemblyOption && <div><dt>Сборка и установка</dt><dd>+{formatPrice(assemblyOption.price! * assemblyOption.quantity)}</dd></div>}
@@ -121,7 +122,7 @@ export function ModelBaseConfiguration({ model }: { model: Sauna | Home }) {
                   const quantity = configuration.options.find(item => item.id === option.id)?.quantity ?? 1
                   return <li key={option.id}>
                     <span>{option.name}{option.id === 'ceiling-height' ? ` (+${quantity * 10} см)` : quantity > 1 ? ` · ${quantity} шт.` : ''}</span>
-                    <strong>{option.salePrice === null ? 'По согласованию' : preliminaryOptionPriceText(option.id, option.salePrice, quantity)}</strong>
+                    <strong>{option.price === null ? 'По согласованию' : preliminaryOptionPriceText(option.id, option.price, quantity)}</strong>
                   </li>
                 })}
               </ul> : <p className={styles.emptySelection}>Пока без дополнений. Выберите подходящие опции справа — они появятся здесь.</p>}
@@ -131,9 +132,9 @@ export function ModelBaseConfiguration({ model }: { model: Sauna | Home }) {
               <strong key={total}>{totalText}</strong>
             </div>
             {unpricedCount > 0 && <p className={styles.unavailable}>В сумму не включены {optionCountLabel(unpricedCount)} индивидуального расчёта.</p>}
-            {hasLogisticsEstimate && <p className={styles.unavailable}>Стоимость доставки и разгрузки указана как ориентир «от»; итог подтвердит менеджер по адресу и условиям подъезда.</p>}
+            {transportOptions.some(option => option.price !== null) && <p className={styles.unavailable}>Стоимость доставки указана как ориентир «от». Условия подъезда и разгрузку уточнит менеджер.</p>}
             {discount > 0 && <p className={styles.availabilityNote}>Скидка 15 000 ₽ применена по действующей акции для бань; окончательные условия подтверждаются при оформлении.</p>}
-            <p className={styles.summaryFine}>Базовая цена указана без стоимости доставки. Применимость дополнений и окончательная комплектация подтверждаются при заказе.</p>
+            <p className={styles.summaryFine}>{comfort ? RAMENSKOE_COMFORT_DELIVERY : 'Базовая цена указана без стоимости доставки.'} Применимость дополнений и окончательная комплектация подтверждаются при заказе.</p>
             <button type="button" className={styles.requestButton} data-calculator-request onClick={goToContacts}>Оставить заявку на эту комплектацию</button>
             <button type="button" className={styles.resetButton} data-calculator-reset onClick={resetSelection}>Сбросить выбор</button>
             <div className="mt-4"><DownloadModelPdfButton model={model} /></div>
