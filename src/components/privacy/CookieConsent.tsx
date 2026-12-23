@@ -154,7 +154,10 @@ export default function CookieConsent() {
           <input type="checkbox" checked={analyticsEnabled} onChange={event => { const checked = event.target.checked; setAnalyticsEnabled(checked); if (!checked) setBehaviorReplayEnabled(false) }} />
           <span><strong>Разрешить статистику посещений</strong><small>При включении сайт загрузит счётчик 111684946; Яндекс получает технические сведения о посещении, включая IP-адрес и сведения о браузере/устройстве. Передаются только события, перечисленные в политике. Нажатие кнопки отправки не считается успешной заявкой: цель отправляется после подтверждения сервера. Автоматические цели не создаются по другим ссылкам; Вебвизор и карты кликов/ссылок приостановлены. Поля заявки, адрес, комментарий, номер и сумма не передаются в цели. Настройка не влияет на работу сайта и формы.</small></span>
         </label>
-        <p>Вебвизор и карты кликов/ссылок приостановлены. Ваш выбор статистики сохранится отдельно.</p>
+        <label className={styles.preference}>
+          <input type="checkbox" checked={releasePolicy.webvisor && behaviorReplayEnabled} disabled={!releasePolicy.webvisor || !analyticsEnabled} onChange={event => setBehaviorReplayEnabled(event.target.checked)} />
+          <span><strong>Разрешить Вебвизор и карты кликов/ссылок</strong><small>{releasePolicy.webvisor ? "Отдельный выбор для записи сеанса и карт кликов и ссылок." : "Запись сеансов и карты кликов и ссылок приостановлены."}</small></span>
+        </label>
       </> : <p>Счётчик аналитики в этой версии выключен.</p>}
       <p>Карта и отзывы доступны на странице «О компании» по внешним ссылкам на Яндекс.</p>
       <div className={styles.clearActions}>
