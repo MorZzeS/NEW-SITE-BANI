@@ -13,17 +13,34 @@ export function cleanInternalPath(value: string | null | undefined): string {
   return path.length > 1 ? path.replace(/\/+$/, '') || '/' : '/'
 }
 
-const ENTRY_TAGS = ['yclid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']
+// IDs checked in the BANGER Yandex Direct account. Keep ads scoped to their campaign.
+const DIRECT_ADS: ReadonlyMap<string, ReadonlySet<string>> = new Map([
+  ['717297407', new Set(['1929418526919369193', '1929418526919369192', '1929324933138768877', '1929324888043044525', '1929324933138768876', '1929324888043044524', '1929324888043044523'])],
+  ['717297409', new Set(['1929324979312986409'])],
+  ['717297408', new Set(['1929324979312015196'])],
+])
 
 export function analyticsEntryQuery(search: string): string {
   const incoming = new URLSearchParams(search)
   const tags = new URLSearchParams()
-  for (const key of ENTRY_TAGS) {
-    const value = incoming.get(key)
-    if (!value || value.length > 128) continue
-    if (key === 'yclid' ? !/^\d+$/.test(value) : /@|[\u0000-\u001f\u007f]|(?:\d[\s()+.\-]*){10,}/u.test(value)) continue
-    tags.set(key, value)
+  const readSingle = (key: string) => {
+    const values = incoming.getAll(key)
+    return values.length === 1 ? values[0] : ''
   }
+  const clickId = readSingle('yclid')
+  // Accept only long decimal click IDs. Do not retain arbitrary text or phone-length numbers.
+  if (/^[1-9]\d{15,19}$/.test(clickId) && (clickId.length < 20 || clickId <= '18446744073709551615')) tags.set('yclid', clickId)
+
+  const campaign = readSingle('utm_campaign')
+  const ads = DIRECT_ADS.get(campaign)
+  if (ads && readSingle('utm_source') === 'yandex' && readSingle('utm_medium') === 'cpc') {
+    tags.set('utm_source', 'yandex')
+    tags.set('utm_medium', 'cpc')
+    tags.set('utm_campaign', campaign)
+    const ad = readSingle('utm_content')
+    if (ads.has(ad)) tags.set('utm_content', ad)
+  }
+  // The {keyword} macro yields free text. Attribution to Direct continues through yclid.
   return tags.size ? `?${tags}` : ''
 }
 

@@ -82,13 +82,18 @@ assert.equal(consentModule.analyticsConsentEventAllowsLoading({ analytics: true 
 assert.equal(consentModule.analyticsConsentEventAllowsLoading({ analytics: false }, persistedOptIn), false)
 const analyticsPath = loadTsModule('../src/lib/analytics-path.ts')
 assert.equal(analyticsPath.analyticsEntryQuery(''), '')
-assert.equal(analyticsPath.analyticsEntryQuery('?utm_source=qa&yclid=abc&utm_medium=a%40example.invalid&utm_term=%2B7%20900%20000-00-00'), '?utm_source=qa')
-assert.equal(analyticsPath.analyticsEntryQuery('?phone=123&utm_id=hidden&yclid=&email=private'), '')
-assert.equal(analyticsPath.analyticsEntryQuery('?utm_source=first&utm_source=second&yclid=12345678901234567890'), '?yclid=12345678901234567890&utm_source=first')
-assert.equal(
-  analyticsPath.analyticsEntryQuery('?yclid=42&utm_source=ya&utm_medium=cpc&utm_campaign=winter&utm_content=a%26b%3Dc&utm_term=баня+8%2B&other=off'),
-  '?yclid=42&utm_source=ya&utm_medium=cpc&utm_campaign=winter&utm_content=a%26b%3Dc&utm_term=%D0%B1%D0%B0%D0%BD%D1%8F+8%2B',
-)
+const directEntry = '?utm_source=yandex&utm_medium=cpc&utm_campaign=717297407&utm_content=1929418526919369193'
+assert.equal(analyticsPath.analyticsEntryQuery(directEntry + '&utm_term=баня&phone=123'), directEntry)
+assert.equal(analyticsPath.analyticsEntryQuery(directEntry + '&yclid=12345678901234567890'), '?yclid=12345678901234567890&' + directEntry.slice(1))
+assert.equal(analyticsPath.analyticsEntryQuery('?utm_source=first&utm_source=second&yclid=12345678901234567890'), '?yclid=12345678901234567890')
+assert.equal(analyticsPath.analyticsEntryQuery('?utm_source=yandex&utm_medium=cpc&utm_campaign=717297499&utm_content=1929418526919369193'), '')
+assert.equal(analyticsPath.analyticsEntryQuery('?utm_source=yandex&utm_medium=cpc&utm_campaign=717297408&utm_content=1929418526919369193'), '?utm_source=yandex&utm_medium=cpc&utm_campaign=717297408')
+assert.equal(analyticsPath.analyticsEntryQuery('?utm_source=yandex&utm_medium=cpc&utm_campaign=717297409&utm_content=1929324979312986409'), '?utm_source=yandex&utm_medium=cpc&utm_campaign=717297409&utm_content=1929324979312986409')
+for (const value of ['Иван Тестов', 'Тестовая улица, дом 12', '1234567', '+79000000000', 'arbitrary-code', 'a@example.invalid']) {
+  const unapproved = new URLSearchParams({yclid: value, utm_source: value, utm_medium: value, utm_campaign: value, utm_content: value, utm_term: value})
+  assert.equal(analyticsPath.analyticsEntryQuery('?'+unapproved), '')
+  assert.equal(analyticsPath.analyticsEntryQuery(directEntry.replace('1929418526919369193', encodeURIComponent(value))+'&utm_term='+encodeURIComponent(value)), '?utm_source=yandex&utm_medium=cpc&utm_campaign=717297407')
+}
 assert.equal(analyticsPath.safeAnalyticsPath('/privacy?phone=%2B79000000000#form'), '/privacy')
 assert.equal(analyticsPath.safeAnalyticsPath('/banya/scandinavia-6?email=private@example.com'), '/banya/model')
 assert.equal(analyticsPath.safeAnalyticsPath('/nashi-raboty/customer-alex-ivanov'), '/nashi-raboty/project')
