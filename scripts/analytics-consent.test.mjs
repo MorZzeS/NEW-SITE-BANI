@@ -82,6 +82,7 @@ assert.equal(consentModule.analyticsConsentEventAllowsLoading({ analytics: true 
 assert.equal(consentModule.analyticsConsentEventAllowsLoading({ analytics: false }, persistedOptIn), false)
 const analyticsPath = loadTsModule('../src/lib/analytics-path.ts')
 assert.equal(analyticsPath.analyticsEntryQuery(''), '')
+assert.equal(analyticsPath.analyticsEntryQuery('?utm_source=qa&yclid=abc&utm_medium=a%40example.invalid&utm_term=%2B7%20900%20000-00-00'), '?utm_source=qa')
 assert.equal(analyticsPath.analyticsEntryQuery('?phone=123&utm_id=hidden&yclid=&email=private'), '')
 assert.equal(analyticsPath.analyticsEntryQuery('?utm_source=first&utm_source=second&yclid=12345678901234567890'), '?yclid=12345678901234567890&utm_source=first')
 assert.equal(

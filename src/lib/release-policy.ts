@@ -32,10 +32,10 @@ export const releasePolicy = Object.freeze({
   visitorStatsDemo,
   visitorStats: visitorStatsConfigured,
   /** Owner-approved supplied color renders are available on supported model cards. */
-  /** Webvisor is available only after an additional visitor choice at runtime. */
-  webvisor: analyticsConfigured,
+  /** Session replay is paused pending verification of masking. */
+  webvisor: false,
   weather: 'disabled',
   weatherTransport: 'none',
-  embeddedYandex: 'automatic',
+  embeddedYandex: false,
   promotionalOffer: true,
 } as const)

@@ -129,7 +129,6 @@ export function Footer({ settings }: Props) {
             <p>© {new Date().getFullYear()} Бани Герасимов. Все права защищены.</p>
             <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
               <a href="https://max.ru/u/f9LHodD0cOIxMWBIqevncnKjjJjmhro04Avs206ALKtkVorTXnbzx5mVTVs" target="_blank" rel="noopener noreferrer" className="text-xs text-cream/40 hover:text-cream/70 transition-colors">MAX</a>
-              <Link href="/politika" className="hover:text-cream/70 transition-colors">Данные и контакты</Link>
               <Link href="/privacy" className="hover:text-cream/70 transition-colors">Конфиденциальность</Link>
               <Link href="/cookie" className="hover:text-cream/70 transition-colors">Cookie</Link>
               <SiteSettingsButton />

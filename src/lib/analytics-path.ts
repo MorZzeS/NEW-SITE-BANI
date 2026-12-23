@@ -20,7 +20,9 @@ export function analyticsEntryQuery(search: string): string {
   const tags = new URLSearchParams()
   for (const key of ENTRY_TAGS) {
     const value = incoming.get(key)
-    if (value) tags.set(key, value)
+    if (!value || value.length > 128) continue
+    if (key === 'yclid' ? !/^\d+$/.test(value) : /@|[\u0000-\u001f\u007f]|(?:\d[\s()+.\-]*){10,}/u.test(value)) continue
+    tags.set(key, value)
   }
   return tags.size ? `?${tags}` : ''
 }

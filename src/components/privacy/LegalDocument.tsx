@@ -17,13 +17,14 @@ function inline(text: string): ReactNode[] {
   })
 }
 
-export function LegalDocument({ kind, useLeadSnapshot = kind === 'consent' || kind === 'policy' }: { kind: keyof typeof documents; useLeadSnapshot?: boolean }) {
+export function LegalDocument({ kind, useLeadSnapshot = kind === 'consent' || kind === 'policy', showArchiveNotice = false }: { kind: keyof typeof documents; useLeadSnapshot?: boolean; showArchiveNotice?: boolean }) {
   const document = documents[kind]
   const snapshot = releasePolicy.onlineLeads && leadDocumentBundle.documents && useLeadSnapshot && (kind === 'consent' || kind === 'policy')
     ? leadDocumentBundle.documents[kind]
     : null
   return <article className="pt-28 pb-20"><div className="prose-column">
     <h1 className="text-3xl sm:text-4xl font-bold text-cream mb-5">{snapshot && kind === 'consent' ? 'Согласие на обработку персональных данных' : document.title}</h1>
+    {showArchiveNotice && <p className="mb-6 text-sm leading-7 text-cream/75">Здесь приведена редакция, закреплённая за формой заявки. Текущий режим работы сайта, включая аналитику, описан в <a className="underline underline-offset-4 text-gold-400" href={withBasePath('/privacy')}>актуальной политике</a>.</p>}
     {snapshot && (kind === 'consent' || kind === 'policy') ? <div className="text-sm leading-7 text-cream/75"><ApprovedLeadText kind={kind} document={snapshot} paragraphs /></div> : <>
     <nav aria-label="Содержание документа" className="mb-9"><ol className="space-y-2 text-sm text-gold-400">{document.sections.map((section, index) => <li key={section.id}><a href={`#${section.id}`} className="underline underline-offset-4">{/^\d+\./.test(section.title) ? section.title : `${index + 1}. ${section.title}`}</a></li>)}</ol></nav>
     <div className="space-y-10">{document.sections.map((section, sectionIndex) => <section id={section.id} key={section.id} className="scroll-mt-28">

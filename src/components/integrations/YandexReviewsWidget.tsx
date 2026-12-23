@@ -60,7 +60,7 @@ export function YandexReviewsWidget({
 }: YandexReviewsWidgetProps) {
   const { theme } = useTheme()
   const safeBusinessUrl = trustedYandexUrl(businessUrl)
-  const safeEmbedUrl = releasePolicy.embeddedYandex === 'automatic' ? trustedReviewsWidgetUrl(embedUrl) : null
+  const safeEmbedUrl = Boolean(releasePolicy.embeddedYandex) ? trustedReviewsWidgetUrl(embedUrl) : null
   const themedEmbedUrl = safeEmbedUrl ? (() => {
     const url = new URL(safeEmbedUrl)
     url.searchParams.set('theme', theme === 'light' ? 'light' : 'dark')

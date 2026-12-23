@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { usePathname } from 'next/navigation'
+import { releasePolicy } from '@/lib/release-policy'
 import { ANALYTICS_CONSENT_CHANNEL, ANALYTICS_CONSENT_EVENT, ANALYTICS_CONSENT_STORAGE_KEY, analyticsConsentEventAllowsLoading, canResumeAnalyticsForTab, clearAnalyticsSessionRevocation, markAnalyticsRevokedInCurrentTab, readAnalyticsConsent } from '@/lib/analytics-consent'
 import { analyticsEntryQuery, analyticsRouteGoal, cleanInternalPath, safeAnalyticsPath, safeAnalyticsReferer } from '@/lib/analytics-path'
 import { approvedMetrikaId, isProductionAnalyticsHost, setAnalyticsInitialized, trackGoal, type AnalyticsGoal } from '@/lib/analytics'
@@ -107,7 +108,7 @@ export default function AnalyticsGate() {
     const start = () => {
       const consent = readAnalyticsConsent()
       if (!consent?.analytics) return
-      const behaviorReplay = consent.behaviorReplay
+      const behaviorReplay = releasePolicy.webvisor && consent.behaviorReplay
       if (initialized.current || loading.current || script) {
         const currentMode = initialized.current ? activeBehaviorReplay.current : requestedBehaviorReplay.current
         if (currentMode === behaviorReplay) return
@@ -129,7 +130,7 @@ export default function AnalyticsGate() {
         const currentConsent = readAnalyticsConsent()
         if (!currentConsent?.analytics) { stop(true); return }
         if (!isProductionAnalyticsHost(window.location.hostname, window.location.protocol)) { stop(); return }
-        if (currentConsent.behaviorReplay !== behaviorReplay) { stop(); start(); return }
+        if ((releasePolicy.webvisor && currentConsent.behaviorReplay) !== behaviorReplay) { stop(); start(); return }
         analyticsWindow.ym?.(counterId, 'init', {
           defer: true,
           // The tag also sends a nohit request during initialization.
@@ -156,8 +157,8 @@ export default function AnalyticsGate() {
     const sync = () => {
       const consent = readAnalyticsConsent()
       if (!consent || !canResumeAnalyticsForTab(revokedInThisTab.current, consent)) { stop(true); return }
-      if (initialized.current && activeBehaviorReplay.current !== consent.behaviorReplay) stop()
-      if (loading.current && requestedBehaviorReplay.current !== consent.behaviorReplay) stop()
+      if (initialized.current && activeBehaviorReplay.current !== (releasePolicy.webvisor && consent.behaviorReplay)) stop()
+      if (loading.current && requestedBehaviorReplay.current !== (releasePolicy.webvisor && consent.behaviorReplay)) stop()
       start()
     }
     const onConsentChange = (event: Event) => {
