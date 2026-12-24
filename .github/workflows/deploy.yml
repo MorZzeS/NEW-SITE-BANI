@@ -28,6 +28,14 @@ jobs:
         run: npx tsc --noEmit
       - name: Test suite
         run: npm test
+      - name: Synthetic MySQL retention fixtures
+        env:
+          MYSQL_PWD: root
+          BANGER_RETENTION_FIXTURES: '1'
+        run: |
+          sudo systemctl start mysql.service
+          mysql --host=127.0.0.1 --user=root --execute='CREATE DATABASE banger_retention_fixtures'
+          /usr/bin/php backend/spaceweb/tests/retention-policy.php
       - name: Production build
         run: npm run build
       - name: Static resource checks
