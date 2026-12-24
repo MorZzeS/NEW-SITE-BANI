@@ -28,6 +28,17 @@ jobs:
         run: npx tsc --noEmit
       - name: Test suite
         run: npm test
+      - name: Synthetic MySQL retention fixtures
+        env:
+          MYSQL_PWD: root
+          BANGER_RETENTION_FIXTURES: '1'
+        run: |
+          sudo systemctl start mysql.service
+          mysql --host=127.0.0.1 --user=root --execute='CREATE DATABASE banger_retention_fixtures'
+          /usr/bin/php backend/spaceweb/tests/retention-policy.php
+          mysql --host=127.0.0.1 --user=root --execute='CREATE DATABASE banger_lead_fixtures'
+          mysql --host=127.0.0.1 --user=root banger_lead_fixtures < backend/spaceweb/schema.sql
+          SPACEWEB_TEST_DB_ACK=ISOLATED_SYNTHETIC_DATABASE SPACEWEB_TEST_DSN='mysql:host=127.0.0.1;dbname=banger_lead_fixtures;charset=utf8mb4' SPACEWEB_TEST_USER=root SPACEWEB_TEST_PASSWORD="$MYSQL_PWD" /usr/bin/php backend/spaceweb/tests/integration.php
       - name: Production build
         run: npm run build
       - name: Static resource checks

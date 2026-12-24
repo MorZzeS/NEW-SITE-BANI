@@ -62,7 +62,7 @@ export function YandexMapEmbed({
   className = '',
 }: YandexMapEmbedProps) {
   const { theme } = useTheme()
-  const safeEmbedUrl = releasePolicy.embeddedYandex === 'automatic' ? trustedYandexMapWidgetUrl(embedUrl) : null
+  const safeEmbedUrl = Boolean(releasePolicy.embeddedYandex) ? trustedYandexMapWidgetUrl(embedUrl) : null
   const safeMapUrl = trustedYandexUrl(mapUrl)
   const safeRouteUrl = trustedYandexUrl(routeUrl)
   const style = { '--integration-accent': 'var(--color-accent)' } as CSSProperties

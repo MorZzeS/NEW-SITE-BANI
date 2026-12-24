@@ -24,7 +24,7 @@ export default function CookieConsent() {
       const preference = getSitePreferences()
       const consent = readAnalyticsConsent()
       setAnalyticsEnabled(consent?.analytics === true)
-      setBehaviorReplayEnabled(consent?.behaviorReplay === true)
+      setBehaviorReplayEnabled(releasePolicy.webvisor && consent?.behaviorReplay === true)
       setBannerOpen(analyticsAvailable ? consent === null : preference === null)
     }
     sync()
@@ -67,7 +67,7 @@ export default function CookieConsent() {
     previousFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
     const consent = readAnalyticsConsent()
     setAnalyticsEnabled(consent?.analytics === true)
-    setBehaviorReplayEnabled(consent?.behaviorReplay === true)
+    setBehaviorReplayEnabled(releasePolicy.webvisor && consent?.behaviorReplay === true)
     dialog.current?.showModal()
   }
 
@@ -86,7 +86,7 @@ export default function CookieConsent() {
     dialog.current?.close()
   }
 
-  function saveAnalyticsChoice(choice = analyticsEnabled, behaviorReplay = behaviorReplayEnabled) {
+  function saveAnalyticsChoice(choice = analyticsEnabled, behaviorReplay = releasePolicy.webvisor && behaviorReplayEnabled) {
     if (!analyticsAvailable) {
       setSitePreferences(false)
       setBannerOpen(false)
@@ -152,14 +152,14 @@ export default function CookieConsent() {
       {analyticsAvailable ? <>
         <label className={styles.preference}>
           <input type="checkbox" checked={analyticsEnabled} onChange={event => { const checked = event.target.checked; setAnalyticsEnabled(checked); if (!checked) setBehaviorReplayEnabled(false) }} />
-          <span><strong>Разрешить статистику посещений</strong><small>При включении сайт загрузит счётчик 111684946; Яндекс получает технические сведения о посещении, включая IP-адрес и сведения о браузере/устройстве. Передаются только события, перечисленные в политике. Нажатие кнопки отправки не считается успешной заявкой: цель отправляется после подтверждения сервера. Автоматические цели не создаются по другим ссылкам; карты кликов/ссылок доступны только при отдельном согласии на запись поведения. Поля заявки, адрес, комментарий, номер и сумма не передаются в цели. Настройка не влияет на работу сайта и формы.</small></span>
+          <span><strong>Разрешить статистику посещений</strong><small>При включении сайт загрузит счётчик 111684946; Яндекс получает технические сведения о посещении, включая IP-адрес и сведения о браузере/устройстве. Передаются только события, перечисленные в политике. Нажатие кнопки отправки не считается успешной заявкой: цель отправляется после подтверждения сервера. Автоматические цели не создаются по другим ссылкам; Вебвизор и карты кликов/ссылок приостановлены. Поля заявки, адрес, комментарий, номер и сумма не передаются в цели. Настройка не влияет на работу сайта и формы.</small></span>
         </label>
         <label className={styles.preference}>
-          <input type="checkbox" checked={behaviorReplayEnabled} disabled={!analyticsEnabled} onChange={event => setBehaviorReplayEnabled(event.target.checked)} />
-          <span><strong>Разрешить Вебвизор и карты кликов/ссылок</strong><small>Отдельная настройка включает запись сессий Вебвизора и карты кликов/ссылок: видимых действий, перемещения курсора, прокрутки, нажатий и переходов по ссылкам. Карта скроллинга и отчёты аналитики форм на используемой SPA-версии сайта не поддерживаются и не используются. Значения полей с именем, телефоном, адресом, моделью и комментарием, сводка комплектации, номер заявки и динамические сообщения закрываются средствами Яндекс Метрики. В кабинете Метрики выключена запись нажатий клавиш во всех полях. Введённые значения не передаются.</small></span>
+          <input type="checkbox" checked={releasePolicy.webvisor && behaviorReplayEnabled} disabled={!releasePolicy.webvisor || !analyticsEnabled} onChange={event => setBehaviorReplayEnabled(event.target.checked)} />
+          <span><strong>Разрешить Вебвизор и карты кликов/ссылок</strong><small>{releasePolicy.webvisor ? "Отдельный выбор для записи сеанса и карт кликов и ссылок." : "Запись сеансов и карты кликов и ссылок приостановлены."}</small></span>
         </label>
       </> : <p>Счётчик аналитики в этой версии выключен.</p>}
-      <p>Карта и отзывы Яндекса на странице «О компании» загружаются автоматически независимо от выбора аналитики. При этом браузер обращается к Яндексу; внешняя карта может получать IP-адрес и технические заголовки по правилам Яндекса.</p>
+      <p>Карта и отзывы доступны на странице «О компании» по внешним ссылкам на Яндекс.</p>
       <div className={styles.clearActions}>
         <button type="button" onClick={clearConfigurations}>Удалить сохранённые комплектации</button>
         <button type="button" onClick={() => clearSetting(WEATHER_CITY_KEY, 'Город погоды')}>Удалить сохранённый город</button>
