@@ -114,3 +114,74 @@ if ($snapshot() !== $before) {
     throw new RuntimeException('Fixture deletion was not rolled back');
 }
 echo "Synthetic MySQL retention selection, deletion and rollback PASS (15 fixtures)\n";
+
+// A separate additive draft table models explicit operator decisions. Old rows remain unclassified.
+$createLifecycle = static function () use ($db): void {
+    $db->exec("CREATE TEMPORARY TABLE IF NOT EXISTS fixture_lifecycle (
+        lead_id INT PRIMARY KEY, lifecycle VARCHAR(12) NOT NULL,
+        decided_at DATETIME NOT NULL, actor VARCHAR(30) NOT NULL, reason VARCHAR(40) NOT NULL
+    ) ENGINE=InnoDB");
+};
+$createLifecycle();
+$decide = static function (string $actor, int $id, string $state, string $reason) use ($db, $now, $timestamp): void {
+    if ($actor !== 'synthetic-owner') {
+        throw new DomainException('Decision requires the authorized operator');
+    }
+    $db->prepare('INSERT INTO fixture_lifecycle VALUES (?, ?, ?, ?, ?)')
+        ->execute([$id, $state, $timestamp($now), $actor, $reason]);
+};
+try {
+    $decide('synthetic-outsider', 1, 'completed', 'purpose_reached');
+    throw new RuntimeException('Unexpected decision by an unauthorized actor');
+} catch (DomainException) {
+    // Refusal must not create metadata.
+}
+$decide('synthetic-owner', 4, 'completed', 'purpose_reached');
+$createLifecycle();
+$readLifecycle = static fn(): array => $db->query('SELECT * FROM fixture_lifecycle ORDER BY lead_id')->fetchAll(PDO::FETCH_ASSOC);
+$metadata = $readLifecycle();
+if (count($metadata) !== 1 || (int)$metadata[0]['lead_id'] !== 4 || $metadata[0]['reason'] !== 'purpose_reached') {
+    throw new RuntimeException('Manual decision or repeat migration failed');
+}
+$unclassified = $db->query("SELECT COALESCE(m.lifecycle,'unknown') FROM fixture_leads l
+    LEFT JOIN fixture_lifecycle m ON m.lead_id = l.id WHERE l.id = 1")->fetchColumn();
+if ($unclassified !== 'unknown') {
+    throw new RuntimeException('Legacy queue state must not classify a lead');
+}
+
+// Every delivered part must have a successful, known result before marking the copy removed.
+$removed = static function (array $parts, array $responses): bool {
+    if ($parts === [] || count(array_unique($parts)) !== count($parts)) {
+        return false;
+    }
+    foreach ($parts as $part) {
+        if (($responses[$part]['status'] ?? 0) !== 200 || ($responses[$part]['success'] ?? false) !== true) {
+            return false;
+        }
+    }
+    return true;
+};
+$ok = ['status' => 200, 'success' => true];
+$parts = ['synthetic-part-a', 'synthetic-part-b'];
+if (!$removed($parts, array_fill_keys($parts, $ok))
+    || $removed($parts, [$parts[0] => $ok])
+    || $removed($parts, [$parts[0] => $ok, $parts[1] => ['status' => 200, 'success' => false]])
+    || $removed([$parts[0], $parts[0]], [$parts[0] => $ok])
+    || $removed([], [])
+    || $snapshot() !== $before) {
+    throw new RuntimeException('MAX fixture reconciliation altered source data or accepted an incomplete result');
+}
+
+$db->exec('DROP TEMPORARY TABLE fixture_lifecycle');
+if ($snapshot() !== $before) {
+    throw new RuntimeException('Dropping synthetic metadata touched the original rows');
+}
+$createLifecycle();
+$restoreDecision = $db->prepare('INSERT INTO fixture_lifecycle VALUES (?, ?, ?, ?, ?)');
+foreach ($metadata as $row) {
+    $restoreDecision->execute(array_values($row));
+}
+if ($readLifecycle() !== $metadata || $snapshot() !== $before) {
+    throw new RuntimeException('Synthetic metadata restore failed');
+}
+echo "Synthetic lifecycle migration, rollback, restore and MAX copy reconciliation PASS\n";
