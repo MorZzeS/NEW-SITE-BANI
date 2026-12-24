@@ -36,6 +36,7 @@ $fixtures = [
     [8, 'TEST', 'unknown', $cutoff, null, 0, 'sent'],
     [9, 'PRODUCTION', 'unfinished', $cutoff, null, 0, 'sent'],
     [10, 'TEST', 'unfinished', $cutoff, null, 1, 'dead'],
+    [15, 'TEST', 'completed', $now->modify('-2 days'), $now->modify('-1 day'), 0, 'dead'],
 ];
 foreach (['pending', 'processing', 'retry', 'unknown'] as $index => $state) {
     $fixtures[] = [11 + $index, 'TEST', 'unfinished', $cutoff, null, 0, $state];
@@ -57,7 +58,7 @@ $eligible = $db->prepare("SELECT l.id FROM fixture_leads l
     ORDER BY l.id");
 $eligible->execute([$timestamp($cutoff), $timestamp($now)]);
 $ids = array_map('intval', $eligible->fetchAll(PDO::FETCH_COLUMN));
-if ($ids !== [1, 2, 4]) {
+if ($ids !== [1, 2, 4, 15]) {
     throw new RuntimeException('Unexpected retention selection');
 }
 $snapshot = static fn(): array => [
@@ -112,4 +113,4 @@ try {
 if ($snapshot() !== $before) {
     throw new RuntimeException('Fixture deletion was not rolled back');
 }
-echo "Synthetic MySQL retention selection, deletion and rollback PASS (14 fixtures)\n";
+echo "Synthetic MySQL retention selection, deletion and rollback PASS (15 fixtures)\n";
