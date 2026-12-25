@@ -497,10 +497,10 @@
       "colorCode": "01",
       "colorName": "Оранжевый",
       "src": "/images/catalog/color-variants/bg-19/01.webp",
-      "width": 2752,
-      "height": 1536,
-      "sourceSha256": "206f32f1c1755faef3592c1fc45246c5cec1c61fd9072be3989f810d0a9eb9c2",
-      "webpSha256": "b40729d9a921fd7de06abdddcb422173dd038c361c171a568de4a8f4366a8cb6",
+      "width": 1678,
+      "height": 937,
+      "sourceSha256": "1547a9dfe693ae6049b88da6aa39ced85ac087f22849035f76a21cf5cabaa019",
+      "webpSha256": "d0711ef978b89b88587b04b6c2f5cc3d56deeac2d9e94fb1bc9c81a4dc1ef978",
       "reviewStatus": "owner-approved"
     },
     {

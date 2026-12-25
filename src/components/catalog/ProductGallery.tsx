@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom'
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
 import { withBasePath } from '@/lib/site-path'
 import { catalogMobileCover } from '@/lib/catalog-image'
-import { webImage } from '@/lib/web-image'
+import { webImage, webImageVariants } from '@/lib/web-image'
 import { approvedColorVariantsFor } from '@/data/catalog-color-variants'
 import { useReducedMotion } from 'framer-motion'
 
@@ -90,6 +90,7 @@ export function ProductGallery({ items: sourceItems, title, compact = false, mod
   const swipeYRef = useRef(0)
   const swipedRef = useRef(false)
   const openerRef = useRef<HTMLButtonElement>(null)
+  const thumbnailNavRef = useRef<HTMLDivElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
   const dialogRef = useRef<HTMLDivElement>(null)
   const [lightbox, setLightbox] = useState(false)
@@ -107,6 +108,23 @@ export function ProductGallery({ items: sourceItems, title, compact = false, mod
     setAutoplayEnabled(false)
     go(dir)
   }, [go])
+
+  const selectSlide = (index: number) => {
+    setAutoplayEnabled(false)
+    setCurrent(index)
+  }
+
+  useEffect(() => {
+    const nav = thumbnailNavRef.current
+    const active = nav?.querySelector<HTMLButtonElement>('button[aria-current="true"]')
+    if (!nav || !active) return
+    const navBounds = nav.getBoundingClientRect()
+    const activeBounds = active.getBoundingClientRect()
+    if (activeBounds.left < navBounds.left + 4 || activeBounds.right > navBounds.right - 4) {
+      const offset = (activeBounds.left + activeBounds.right - navBounds.left - navBounds.right) / 2
+      nav.scrollLeft += offset
+    }
+  }, [current])
 
   useEffect(() => {
     setMotionPreferenceReady(true)
@@ -221,10 +239,23 @@ export function ProductGallery({ items: sourceItems, title, compact = false, mod
         </button>
       </div>
 
-      {modelColorGallery && slides.length > 1 && <div role="group" aria-label="Переключить цвет или планировку" className="product-gallery-slide-nav">
-        {slides.map((slide, index) => <button key={`${slide.src}-${index}`} type="button" aria-label={`Показать слайд ${index + 1}: ${slide.label ?? slide.alt}`} aria-current={current === index ? 'true' : undefined} title={slide.label ?? slide.alt} onClick={() => { setAutoplayEnabled(false); setCurrent(index) }}>
-          {slide.type === 'PLAN' ? <span>План</span> : <span aria-hidden="true">{index + 1}</span>}
-        </button>)}
+      {modelColorGallery && !single && <div ref={thumbnailNavRef} role="group" aria-label="Переключить цвет или планировку" className="product-gallery-slide-nav"
+        onKeyDown={event => {
+          const index = ['ArrowLeft', 'ArrowRight', 'Home', 'End'].indexOf(event.key)
+          if (index < 0) return
+          event.preventDefault()
+          const next = index === 2 ? 0 : index === 3 ? slides.length - 1 : (current + (index === 0 ? -1 : 1) + slides.length) % slides.length
+          selectSlide(next)
+          event.currentTarget.querySelectorAll('button')[next]?.focus({ preventScroll: true })
+        }}>
+        {slides.map((slide, index) => {
+          const thumbnail = webImageVariants(slide.src)?.thumbnail
+          return <button key={`${slide.src}-${index}`} type="button" aria-label={`Показать слайд ${index + 1}: ${slide.label ?? slide.alt}`} aria-current={current === index ? 'true' : undefined} tabIndex={current === index ? 0 : -1}
+            className={slide.type === 'PLAN' ? 'product-gallery-plan-thumbnail' : undefined} title={slide.label ?? slide.alt} onClick={() => selectSlide(index)}>
+            {thumbnail && <Image src={withBasePath(thumbnail)} alt="" fill sizes="68px" loading="lazy" draggable={false} />}
+            {slide.type === 'PLAN' && <span>План</span>}
+          </button>
+        })}
         <span className="sr-only" aria-live="polite" aria-atomic="true">{displayItem.label ?? displayItem.alt}, {current + 1} из {slides.length}</span>
       </div>}
 
