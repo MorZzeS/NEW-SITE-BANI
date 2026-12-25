@@ -68,7 +68,7 @@ export interface Article {
   title: string
   excerpt: string
   category: string
-  date: string
+  date?: string
   readTime: number
   image?: string
   imageAvif?: string
