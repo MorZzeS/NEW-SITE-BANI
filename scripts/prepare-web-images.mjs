@@ -16,6 +16,7 @@ const profiles = {
   card: { edge: 960, quality: 84 },
   mobile: { edge: 1120, quality: 84 },
   showroom: { edge: 864, quality: 85 },
+  thumbnail: { edge: 192, quality: 80 },
 }
 const planCompression = { lossless: true, exact: true, effort: 6 }
 
@@ -92,15 +93,16 @@ async function preparePhoto(file) {
     const { width, height, format, pages, depth } = await sharp(input).metadata()
     if (!width || !height || (pages ?? 1) > 1) return
     const digest = createHash('sha256').update(input).digest('hex')
-    if (url.startsWith('/images/plans/')) {
-      if (format === 'webp' || depth !== 'uchar') return
-      const display = await createPlanVariant(input, digest)
-      return display ? [url, { display }] : undefined
-    }
-
     const variant = profile => createVariant(input, digest, width, height, format === 'webp', profile)
     const colorPhoto = url.startsWith('/images/catalog/color-variants/')
+    if (url.startsWith('/images/plans/')) {
+      const thumbnail = await variant(profiles.thumbnail)
+      const display = format !== 'webp' && depth === 'uchar' ? await createPlanVariant(input, digest) : undefined
+      return thumbnail || display ? [url, { thumbnail, display }] : undefined
+    }
+
     const entry = {}
+    if (url.startsWith('/images/catalog/')) entry.thumbnail = await variant(profiles.thumbnail)
     if (colorPhoto) {
       entry.mobile = await variant(profiles.mobile)
       if (format !== 'webp') entry.display = await variant(profiles.display)

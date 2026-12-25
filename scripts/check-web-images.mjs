@@ -18,8 +18,9 @@ export async function checkWebImages(root, basePath, htmlFiles) {
   if (!Object.keys(manifest).length) fail('Список WebP пуст.')
 
   const generated = new Set()
+  const thumbnails = new Set()
   const byDisplay = new Map()
-  const limits = { display: 1600, card: 960, mobile: 1120 }
+  const limits = { display: 1600, card: 960, mobile: 1120, thumbnail: 192 }
   for (const [source, variants] of Object.entries(manifest)) {
     if (!source.startsWith('/images/') || source.split('/').includes('..')) fail(`Некорректный путь ${source}.`)
     const original = path.join(root, source)
@@ -34,7 +35,7 @@ export async function checkWebImages(root, basePath, htmlFiles) {
       if (fs.statSync(target).size >= fs.statSync(original).size) fail(`${url} не меньше ${source}.`)
       const { format, width, height } = await sharp(target).metadata()
       if (format !== 'webp') fail(`${url} имеет неверный формат.`)
-      if (source.startsWith('/images/plans/')) {
+      if (source.startsWith('/images/plans/') && profile === 'display') {
         const input = await sharp(original).autoOrient().ensureAlpha().raw().toBuffer({ resolveWithObject: true })
         const output = await sharp(target).ensureAlpha().raw().toBuffer()
         if (input.info.width !== width || input.info.height !== height || !input.data.equals(output)) {
@@ -44,6 +45,7 @@ export async function checkWebImages(root, basePath, htmlFiles) {
         fail(`${url} превышает ${limits[profile]} пикселей для ${profile}.`)
       }
       generated.add(url)
+      if (profile === 'thumbnail') thumbnails.add(url)
     }
   }
 
@@ -63,6 +65,12 @@ export async function checkWebImages(root, basePath, htmlFiles) {
       }
       const title = doc.querySelector('h1')
       if (!title || title.classList.contains('hero-reveal')) fail('Проверьте отображение H1 без задержки на главной.')
+    }
+    for (const button of doc.querySelectorAll('.product-gallery-slide-nav button')) {
+      const preview = button.querySelector('img')
+      if (!thumbnails.has(local(preview?.getAttribute('src'))) || preview?.getAttribute('loading') !== 'lazy') {
+        fail(`${page} должна использовать отдельный WebP для каждой миниатюры галереи.`)
+      }
     }
     for (const img of doc.querySelectorAll('img')) {
       const src = local(img.getAttribute('src'))
