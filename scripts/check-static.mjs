@@ -197,6 +197,13 @@ for (const model of publicModels.filter(item => comfortPrices[item.id])) {
   const delivery = html.match(/<[^>]*data-option-id="delivery"[^>]*>/)?.[0] || ''
   if (!delivery.includes('data-option-price=""') || !delivery.includes('data-option-selectable="true"') || !delivery.includes('data-option-status="available"')) errors.push(model.id + ': delivery must be separately selectable without a fixed tariff')
 }
+// BG-21 listing must actually show the corrected orange render, without replacing the archived catalog slide.
+const webImageMap = JSON.parse(fs.readFileSync(path.join(root, '.cache/web-images.json'), 'utf8'))
+const bg21Corrected = '/images/catalog/color-variants/bg-21/01.webp'
+const bg21CardImage = webImageMap[bg21Corrected]?.mobile || bg21Corrected
+const bg21Catalog = fs.readFileSync(path.join(dist, 'katalog/bani.html'), 'utf8')
+const bg21Card = bg21Catalog.match(/aria-label="Скандинавия 8 С-Д, 1 из 1. Открыть модель"[^>]*>[\s\S]*?<img[^>]*src="([^"]+)"/)
+if (!bg21Card || bg21Card[1] !== prefix + bg21CardImage) errors.push('BG-21: catalog card must show the exact corrected orange render or its mobile derivative')
 const baseUrlIndex = process.argv.indexOf('--base-url')
 if (baseUrlIndex !== -1) {
   const baseUrl = process.argv[baseUrlIndex + 1]
