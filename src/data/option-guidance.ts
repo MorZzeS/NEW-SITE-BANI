@@ -1,7 +1,7 @@
 export type OptionGuidance = { explanation: string; notes: string; image?: string; caption: string; visualKind?: 'photo' | 'illustration' | 'diagram' | 'pending' }
 const schematic = (file: string, explanation: string, notes: string): OptionGuidance => ({ explanation, notes, image: `/images/options/guidance/${file}.svg`, caption: 'Условная схема опции; внешний вид и исполнение согласуются.', visualKind: 'diagram' })
 export const optionGuidance: Record<string, OptionGuidance> = {
-  delivery: schematic('delivery', 'Доставка модели на участок; разгрузка краном выбирается отдельно.', 'Ориентир в Раменском районе — от 20 000 ₽, обычно 20 000–25 000 ₽. Итог зависит от адреса и подъезда; в других районах — индивидуальный расчёт.'),
+  delivery: schematic('delivery', 'Доставка модели на участок; разгрузка краном выбирается отдельно.', 'Доставка не входит в стоимость модели и рассчитывается отдельно по адресу и условиям подъезда.'),
   'crane-unload': schematic('crane-unload', 'Разгрузка краном на участке; доставка считается отдельно.', 'Стоимость разгрузки согласуется отдельно с учётом адреса и условий работы техники.'),
   'onsite-assembly': schematic('assembly', 'Сборка, разгрузка и установка на участке, если готовую баню нельзя доставить целиком.', 'Для бригады заказчик обеспечивает проживание примерно на 2–4 дня, электричество, воду, доступ к туалету и подготовленную площадку. Сроки и состав работ согласуются до начала. Доставка и сторонние расходы — по согласованному предложению.'),
   'wooden-window-600': schematic('window', 'Деревянное окно размером 600 × 600 мм.', 'Цена 7 000 ₽ за одно окно. Расположение согласуется с планировкой модели.'),

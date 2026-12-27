@@ -146,7 +146,9 @@ for (const scenario of scenarios) {
     assert.equal(configuration.deliveryAddress, scenario.input.deliveryAddress, `${scenario.name}: synthetic address must stay within the UI limit and remain intact`)
     assert.ok(allText.includes(normalize(configuration.deliveryAddress)), `${scenario.name}: full delivery address was truncated`)
     assert.ok(allText.includes('Раменский район'), `${scenario.name}: delivery district missing`)
-    assert.equal(configuration.logisticsSubtotal, 20_000)
+    assert.equal(configuration.logisticsSubtotal, 0)
+    assert.equal(configuration.options.find(option => option.id === "delivery")?.price, null)
+    assert.ok(allText.includes("Цена по согласованию"), `${scenario.name}: delivery must show individual quotation`)
     assert.equal(configuration.options.find(option => option.id === "crane-unload")?.price, null)
   }
   if (scenario.name === '06-stove-replacement-price-by-agreement') {

@@ -55,7 +55,7 @@ export function configurationManagerText(configuration: ModelConfigurationCalcul
       ...(configuration.options.some(option => option.kind === 'logistics') || configuration.deliveryAddress || configuration.deliveryDistrict !== 'unknown'
         ? [`Район ${deliveryDistrictLabel(configuration.deliveryDistrict)}${configuration.deliveryAddress ? '; адрес ' + configuration.deliveryAddress : ''}`]
         : []),
-      ...(hasOnsiteAssembly ? ['Сборка на участке — ориентир 300 000 ₽; условия доставки согласуются без повторного начисления уже учтённой доставки. Состав работ и включение разгрузки/установки уточняются в предложении.'] : []),
+      ...(hasOnsiteAssembly ? ['Сборка на участке — ориентир 300 000 ₽; доставка рассчитывается отдельно. Состав работ и включение разгрузки/установки уточняются в предложении.'] : []),
       ...(configuration.discount ? ['Скидка −' + money(configuration.discount)] : []),
       (hasEstimatedTariff ? 'Предварительный итог от: ' : 'Итого: ') + money(configuration.total),
       'Согл. вне итога.',
@@ -69,8 +69,8 @@ export function configurationManagerText(configuration: ModelConfigurationCalcul
     'Оборудование: ' + money(configuration.equipmentSubtotal), 'Логистика: ' + logisticsText,
     ...(configuration.options.some(option => option.kind === 'logistics') || configuration.deliveryAddress || configuration.deliveryDistrict !== 'unknown' ? ['Район: ' + deliveryDistrictLabel(configuration.deliveryDistrict), ...(configuration.deliveryAddress ? ['Адрес: ' + configuration.deliveryAddress] : [])] : []),
     ...(hasOnsiteAssembly ? [compact
-      ? 'Сборка на участке — ориентир 300 000 ₽; условия доставки согласуются без повторного начисления уже учтённой доставки. Состав работ, площадка и условия согласуются в предложении.'
-      : 'Сборка на участке — ориентир 300 000 ₽; условия доставки согласуются без повторного начисления уже учтённой доставки. Состав работ, включение разгрузки и установки, площадка и другие условия фиксируются в предложении до заказа.'
+      ? 'Сборка на участке — ориентир 300 000 ₽; доставка рассчитывается отдельно. Состав работ, площадка и условия согласуются в предложении.'
+      : 'Сборка на участке — ориентир 300 000 ₽; доставка рассчитывается отдельно. Состав работ, включение разгрузки и установки, площадка и другие условия фиксируются в предложении до заказа.'
     ] : []),
     ...(configuration.discount ? [configuration.discountLabel + ': −' + money(configuration.discount)] : []),
     (hasEstimatedTariff ? 'Предварительный итог от: ' : 'Итого: ') + money(configuration.total),

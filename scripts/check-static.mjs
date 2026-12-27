@@ -130,7 +130,7 @@ for (const record of records) {
   const visibleText = priceBlock?.replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#160;/g, ' ').replace(/[\u00a0\u202f\s]+/g, ' ').trim() ?? ''
   const priceLabel = comfortPrice ? 'Комфорт (Раменское)' : 'Стоимость базового исполнения'
   if (!priceBlock?.includes('model-price-primary') || !visibleText.includes(priceLabel) || !visibleText.includes(visiblePrice)) errors.push(`${record.id}: primary price card must show the base-price label and exact catalogue price`)
-  if (comfortPrice && (visibleText.includes('без доставки') || !visibleText.includes('Доставка учтена'))) errors.push(record.id + ': price must describe included delivery')
+  if (comfortPrice && (!visibleText.includes('Доставка не входит в стоимость') || visibleText.includes('Доставка учтена'))) errors.push(record.id + ': delivery must be separately quoted')
   for (const variant of expectedVariants) {
     if (!priceBlock?.includes(variant)) errors.push(`${record.id}: alternative price not displayed: ${variant}`)
   }
@@ -189,6 +189,13 @@ for (const record of records) {
   const html = fs.readFileSync(path.join(dist, record.route + '.html'), 'utf8')
   if (/>(?:Планировка|Планировка модели)<\/h2>/.test(html)) errors.push(`${record.id}: duplicate standalone plan section`)
   if (models.find(model => model.id === record.id)?.isPublished !== false && !html.includes('>Варианты внутреннего исполнения</h2>')) errors.push(`${record.id}: missing interiors gallery`)
+}
+const equipmentHtml = fs.readFileSync(path.join(dist, 'komplektaciya.html'), 'utf8')
+if (!equipmentHtml.includes('<h2 id="equipment-base-title">Базовая комплектация Комфорт</h2>') || equipmentHtml.includes('Для моделей с ценой') || equipmentHtml.includes('Проливной пол в парной, скрытая проводка и доставка') || (equipmentHtml.match(/data-base-gift="true"/g) || []).length !== 2 || !equipmentHtml.includes('equipment-option-delivery')) errors.push('equipment: Comfort title, gifts or separately quoted delivery missing')
+for (const model of publicModels.filter(item => comfortPrices[item.id])) {
+  const html = fs.readFileSync(path.join(dist, 'banya', model.slug + '.html'), 'utf8')
+  const delivery = html.match(/<[^>]*data-option-id="delivery"[^>]*>/)?.[0] || ''
+  if (!delivery.includes('data-option-price=""') || !delivery.includes('data-option-selectable="true"') || !delivery.includes('data-option-status="available"')) errors.push(model.id + ': delivery must be separately selectable without a fixed tariff')
 }
 const baseUrlIndex = process.argv.indexOf('--base-url')
 if (baseUrlIndex !== -1) {
