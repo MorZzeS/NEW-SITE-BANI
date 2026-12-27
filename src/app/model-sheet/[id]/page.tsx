@@ -1,5 +1,5 @@
 import { defaultOpenGraph } from '@/lib/site-metadata'
-import { modelFeatures, modelBaseConfiguration } from '@/data/model-configuration'
+import { isRamenskoeComfort, RAMENSKOE_COMFORT, RAMENSKOE_COMFORT_DELIVERY, modelFeatures, modelBaseConfiguration } from '@/data/model-configuration'
 import { notFound } from 'next/navigation'
 import { saunas, homes, siteSettings } from '@/data'
 import { DownloadModelPdfButton } from '@/components/catalog/DownloadModelPdfButton'
@@ -44,8 +44,9 @@ export default async function ModelSheet({ params }: { params: Promise<{ id: str
       <div><dt>Размер</dt><dd>{model.size}</dd></div><div><dt>Площадь застройки</dt><dd>{model.area} м²</dd></div><div><dt>Артикул</dt><dd>{model.article}</dd></div>
       {model.specs.filter(s => !['Размер','Площадь застройки'].includes(s.label)).map(s => <div key={s.label}><dt>{s.label}</dt><dd>{s.value}</dd></div>)}</dl>
     <h2>Комплектация и особенности по каталогу</h2><ul>{modelFeatures(model).map(f => <li key={f}>{f}</li>)}</ul>
-    <h2>Базовая комплектация</h2><dl className="model-parameters">{modelBaseConfiguration(model).map(row => <div key={row.label}><dt>{row.label}</dt><dd>{row.value}</dd></div>)}</dl>
-    <p className="sheet-note">Окончательное исполнение, доставка и монтаж согласуются при заказе. Дополнительные опции рассчитываются отдельно.</p>
+    <h2>{isRamenskoeComfort(model) ? RAMENSKOE_COMFORT : 'Базовая комплектация'}</h2><dl className="model-parameters">{modelBaseConfiguration(model).map(row => <div key={row.label}><dt>{row.label}</dt><dd>{row.value}</dd></div>)}</dl>
+    {'series' in model && model.presentedFeatures?.length ? <><h2>Особенности индивидуального исполнения</h2><ul>{model.presentedFeatures.map(feature => <li key={feature}>{feature}</li>)}</ul><p>Стоимость и состав индивидуальных решений согласуются отдельно.</p></> : null}
+    <p className="sheet-note">{isRamenskoeComfort(model) ? RAMENSKOE_COMFORT_DELIVERY : 'Окончательное исполнение, доставка и монтаж согласуются при заказе.'} Дополнительные опции рассчитываются отдельно.</p>
     <footer className="sheet-footer">BANGER.SU · <a href={`tel:${siteSettings.phone}`}>{siteSettings.phoneDisplay}</a> · <a href={`tel:${siteSettings.phone2}`}>{siteSettings.phoneDisplay2}</a><br />{siteSettings.email} · {siteSettings.addressShowroom}</footer>
   </article>
 }

@@ -29,6 +29,8 @@ export interface Sauna {
   features: string[]
   /** Confirmed additions included in this model's displayed price; informational only. */
   executionFeatures?: string[]
+  /** Features shown in an individual execution, not assumed to be included in the Comfort price. */
+  presentedFeatures?: string[]
   isPopular?: boolean
   hasBathroom?: boolean; hasTerrace?: boolean; hasShower?: boolean
 }
@@ -68,7 +70,7 @@ export interface Article {
   title: string
   excerpt: string
   category: string
-  date: string
+  date?: string
   readTime: number
   image?: string
   imageAvif?: string

@@ -1,6 +1,6 @@
 import { basePath, withBasePath } from '@/lib/site-path'
 
-type Variants = { display?: string; card?: string; mobile?: string }
+type Variants = { display?: string; card?: string; mobile?: string; thumbnail?: string }
 const manifest = JSON.parse(process.env.BANGER_WEB_IMAGES || '{}') as Record<string, Variants>
 
 export function webImageVariants(source: string): Variants | undefined {

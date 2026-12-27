@@ -25,7 +25,7 @@ const { calculateModelConfiguration, configurationManagerText } = require(path.j
 const { modelOptionAvailability } = require(path.join(root, 'src/lib/model-option-availability.ts'))
 const { toggleEquipmentOption } = require(path.join(root, 'src/lib/equipment-selection.ts'))
 const { approvedColorVariantsFor } = require(path.join(root, 'src/data/catalog-color-variants.ts'))
-const { saunas } = require(path.join(root, 'src/data/index.ts'))
+const { saunas, articles } = require(path.join(root, 'src/data/index.ts'))
 const { additionalOptions } = require(path.join(root, 'src/data/options.ts'))
 const ownerApprovedPrices = new Map([
   ['bg-09', 563040], ['bg-10', 612540], ['bg-11', 640040], ['bg-12', 673040],
@@ -51,6 +51,31 @@ for (const model of saunas.filter(model => model.specs.some(spec => spec.value =
   }
 }
 assert.equal(saunas.filter(model => model.specs.some(spec => spec.value === 'Комфорт (Раменское)')).length, 12)
+// Exact public price examples must agree with SKU-based catalogue pricing; no duplicate delivery.
+const priceArticle = articles.find(item => item.slug === 'skolko-stoit-mobilnaya-banya-6-7-metrov').content
+const layoutArticle = articles.find(item => item.slug === 'mobilnaya-banya-6-65-7-metrov-vybor-planirovki').content
+const rubles = value => String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽'
+for (const id of ['bg-10', 'bg-11', 'bg-12']) {
+  const price = rubles(ownerApprovedPrices.get(id))
+  assert(priceArticle.includes(price), `${id} must be updated in cost article`)
+  assert(layoutArticle.includes(price), `${id} must be updated in layout article`)
+}
+assert(priceArticle.includes(rubles(ownerApprovedPrices.get('bg-17'))))
+assert(priceArticle.includes(rubles(ownerApprovedPrices.get('bg-17') - ownerApprovedPrices.get('bg-12'))))
+for (const article of [priceArticle, layoutArticle]) {
+  assert(article.includes('Доставка уже учтена') || article.includes('доставка учтена'))
+  assert(!/607 000|640 000|646 000|698 000|52 000|без доставки/u.test(article), 'Stale price or delivery claim in editorial content')
+}
+for (const [id, price] of [['floor',20600], ['shower',24500],['bucket',18000],['larch-wash',null],['crane-unload',null]]) {
+  assert.equal(additionalOptions.find(option => option.id === id)?.salePrice, price, `${id}: previously approved retail price remains exact`)
+}
+for (const id of ['bg-19','bg-20','bg-21']) {
+  const model = saunas.find(item => item.id === id)
+  assert(model.presentedFeatures?.length > 0, `${id}: individual display details retained separately`)
+  const availability = modelOptionAvailability(model)
+  for (const key of ['boiler','bucket','shower','lamination','decor']) assert.notEqual(availability.find(row => row.option.id === key)?.status, 'included', `${id}: individual shown extras must not be automatically included in the Comfort price`)
+}
+
 
 const exteriorIds = ['exterior-imitation-board', 'exterior-blockhouse', 'exterior-profile-sheet']
 const finishRows = additionalOptions.filter(option => exteriorIds.includes(option.id))

@@ -138,6 +138,10 @@ export function modelBaseConfiguration(model: Sauna | Home): ModelConfigurationR
   const terrace = ('hasTerrace' in model && model.hasTerrace) || number === 31
   if (isRamenskoeComfort(model)) return [
     ...ramenskoeComfortRows,
+    { label: 'Высота потолка', value: pending },
+    { label: 'Печное решение', value: pending },
+    { label: 'Полки', value: pending },
+    { label: 'Освещение', value: pending },
     { label: 'Помещения', value: [rooms, hasPlan && bathroom && 'санузел по планировке', hasPlan && terrace && 'терраса / крыльцо'].filter(Boolean).join('; ') },
   ]
   const knownStove = model.features.find(feature => /печь|печное/i.test(feature))

@@ -145,7 +145,7 @@ export function createModelPdf(model: Sauna | Home, configuration: ModelConfigur
   const sourceRows = modelBaseConfiguration(model)
   const confirmedRows = sourceRows.filter(row => !requiresBaseConfigurationConfirmation(row.value)).map(row => ({ label: row.label, value: row.value }))
   const pendingRows = sourceRows.filter(row => requiresBaseConfigurationConfirmation(row.value)).map(row => ({ label: row.label, value: row.value }))
-  heading('Базовая комплектация')
+  heading(isRamenskoeComfort(model) ? RAMENSKOE_COMFORT : 'Базовая комплектация')
   write('Позиции ниже отражают состав модели; подарочные элементы помечены отдельно.', 7, colors.muted, 1.5)
   drawTwoColumnRows(confirmedRows)
   if (pendingRows.length) {
@@ -158,6 +158,12 @@ export function createModelPdf(model: Sauna | Home, configuration: ModelConfigur
   if (features.length) {
     heading('Особенности модели')
     for (const feature of features) write(`• ${feature}`, 7, colors.muted, 0.6)
+  }
+
+  if ('series' in model && model.presentedFeatures?.length) {
+    heading('Особенности индивидуального исполнения')
+    write('Стоимость и состав индивидуальных решений согласуются отдельно.', 7, colors.muted, 1)
+    for (const feature of model.presentedFeatures) write(`• ${feature}`, 7, colors.muted, 0.6)
   }
 
   nextPage()

@@ -37,14 +37,20 @@ const articles = readInitializer(source, 'articles', sourcePath)
 const articleVisuals = readInitializer(fs.readFileSync(visualsPath, 'utf8'), 'articleInlineVisuals', visualsPath)
 const preservedKeys = ['id', 'slug', 'coverImage', 'coverAlt', 'image', 'imageAvif', 'imageAlt', 'imageCaption', 'imageWidth', 'imageHeight', 'category', 'date', 'presentation', 'relatedSlugs', 'resourceLinks', 'photoBrief']
 
-assert.equal(articles.length, 28, 'Public article count must be 28')
+const newSlugs = [
+  'skolko-stoit-mobilnaya-banya-6-7-metrov',
+  'mobilnaya-banya-6-65-7-metrov-vybor-planirovki',
+  'zimniy-prostoy-mobilnoy-bani',
+]
+const originalArticles = articles.filter(article => !newSlugs.includes(article.slug))
+assert.equal(articles.length, 31, 'Preserve 28 articles and add exactly three reviewed articles')
+assert.equal(originalArticles.length, 28, 'Original public set must be preserved')
 assert.equal(clean.articles.length, 28, 'Source article count must be 28')
-assert.equal(new Set(articles.map(article => article.slug)).size, 28, 'Routes must be unique')
-assert.equal(new Set(articles.map(article => article.title)).size, 28, 'Titles must be unique')
-assert.equal(new Set(articles.map(article => article.seoTitle)).size, 28, 'SEO titles must be unique')
-assert.equal(new Set(articles.map(article => article.metaDescription)).size, 28, 'SEO descriptions must be unique')
-assert.equal(new Set(articles.map(article => article.coverImage)).size, 28, 'Existing unique covers must remain')
-assert.equal(articles.map(article => article.slug).join('\n'), clean.articles.map(article => article.slug).join('\n'), 'Existing route order and slugs must be retained')
+for (const key of ['slug', 'title', 'seoTitle', 'metaDescription']) {
+  assert.equal(new Set(articles.map(article => article[key])).size, articles.length, key + ' must be unique')
+}
+assert.equal(new Set(originalArticles.map(article => article.coverImage)).size, 28, 'Existing unique covers must remain')
+assert.equal(originalArticles.map(article => article.slug).join('\n'), clean.articles.map(article => article.slug).join('\n'), 'Existing route order and slugs must be retained')
 assert.equal(preserved.length, 28, 'Preservation fixture must cover every article')
 
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char])
@@ -74,7 +80,7 @@ function expectedArticle(blocks) {
 
 let retainedImages = 0, totalBlocks = 0
 const sourceBySlug = new Map(clean.articles.map(article => [article.slug, article]))
-for (const article of articles) {
+for (const article of originalArticles) {
   const item = sourceBySlug.get(article.slug)
   const original = preservedBySlug.get(article.slug)
   assert(item && original, article.slug + ': source/preservation row missing')
@@ -111,6 +117,24 @@ for (const article of articles) {
   totalBlocks += item.contentBlocks.length
   retainedImages += 1
 }
+const allSlugs = new Set(articles.map(article => article.slug))
+for (const slug of newSlugs) {
+  const article = articles.find(item => item.slug === slug)
+  assert(article?.seoTitle && article.metaDescription && article.excerpt, slug + ': incomplete article metadata')
+  assert(!article.date || /^\d{4}-\d{2}-\d{2}$/u.test(article.date), slug + ': invalid publication date')
+  assert(article.coverAlt?.trim(), slug + ': cover alt text missing')
+  if (slug === 'zimniy-prostoy-mobilnoy-bani') {
+    assert.equal(article.coverImage, '/images/articles/2026-11-26/voda-i-boyler-v-mobilnoy-bane.webp')
+    assert(fs.existsSync(resolveArticleAssetUrl(root, article.coverImage)))
+  } else {
+    assert.equal(article.coverImage, `/images/articles/2026-12-editorial/${slug}.jpg`)
+    assert(fs.existsSync(resolvePublicTarget(root, `public${article.coverImage}`)))
+  }
+  assert(article.toc?.length >= 5, slug + ': contents missing')
+  for (const { id, level } of article.toc) assert(article.content.includes(`<h${level} id="${id}">`), slug + ': missing contents anchor')
+  assert(!/<(?:h1|script|iframe)\b|\bon[a-z]+="|javascript:|Редакционные данные/iu.test(article.content), slug + ': unsafe or editorial markup')
+  assert(article.relatedSlugs?.every(related => allSlugs.has(related)), slug + ': broken related article')
+}
 
 assert.throws(() => resolvePublicTarget(root, 'public/../../outside-file'), /canonical asset path/)
 assert.throws(() => resolvePublicTarget(root, 'public//images/articles/2026-11-26/image.webp'), /canonical asset path/)
@@ -119,4 +143,4 @@ assert.throws(() => toArticleHtml('<img src=x onerror="alert(1)">\n\n## Section\
 assert.throws(() => toArticleHtml('[bad](javascript:alert(1))\n\n## Section\n\n## Next', 'untrusted'), /approved JAMA Network HTTPS source/)
 assert.throws(() => toArticleHtml('[bad](https://evil.example/track)\n\n## Section\n\n## Next', 'untrusted'), /approved JAMA Network HTTPS source/)
 
-console.log(JSON.stringify({ status: 'PASS', articles: articles.length, uniqueRoutes: 28, totalSourceBlocks: totalBlocks, existingCoversRetained: retainedImages, inlineVisualAnchors: Object.values(articleVisuals).flat().length, slugsAndRelatedRoutesPreserved: true }, null, 2))
+console.log(JSON.stringify({ status: 'PASS', articles: articles.length, uniqueRoutes: articles.length, totalSourceBlocks: totalBlocks, existingCoversRetained: retainedImages, inlineVisualAnchors: Object.values(articleVisuals).flat().length, slugsAndRelatedRoutesPreserved: true }, null, 2))
