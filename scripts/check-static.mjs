@@ -190,6 +190,13 @@ for (const record of records) {
   if (/>(?:Планировка|Планировка модели)<\/h2>/.test(html)) errors.push(`${record.id}: duplicate standalone plan section`)
   if (models.find(model => model.id === record.id)?.isPublished !== false && !html.includes('>Варианты внутреннего исполнения</h2>')) errors.push(`${record.id}: missing interiors gallery`)
 }
+const equipmentHtml = fs.readFileSync(path.join(dist, 'komplektaciya.html'), 'utf8')
+if (!equipmentHtml.includes('<h2 id="equipment-base-title">Базовая комплектация Комфорт</h2>') || equipmentHtml.includes('Для моделей с ценой') || equipmentHtml.includes('Проливной пол в парной, скрытая проводка и доставка') || (equipmentHtml.match(/data-base-gift="true"/g) || []).length !== 2 || !equipmentHtml.includes('equipment-option-delivery')) errors.push('equipment: Comfort title, gifts or separately quoted delivery missing')
+for (const model of publicModels.filter(item => comfortPrices[item.id])) {
+  const html = fs.readFileSync(path.join(dist, 'banya', model.slug + '.html'), 'utf8')
+  const delivery = html.match(/<[^>]*data-option-id="delivery"[^>]*>/)?.[0] || ''
+  if (!delivery.includes('data-option-price=""') || !delivery.includes('data-option-selectable="true"') || !delivery.includes('data-option-status="available"')) errors.push(model.id + ': delivery must be separately selectable without a fixed tariff')
+}
 const baseUrlIndex = process.argv.indexOf('--base-url')
 if (baseUrlIndex !== -1) {
   const baseUrl = process.argv[baseUrlIndex + 1]
