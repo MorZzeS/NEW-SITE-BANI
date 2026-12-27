@@ -62,7 +62,7 @@ export function equipmentSelection(ids: readonly string[], quantities: Readonly<
     if (compact) return [
       compactOptions.length ? 'Опции: ' + compactOptions.join('; ') : 'Доп. опции не выбраны',
       `Известно: ${money(knownTotal)}`,
-      ...(hasOnsiteAssembly ? ['Сборка на участке — ориентир 300 000 ₽; доставка отдельно, состав работ и условия участка уточняются в предложении.'] : []),
+      ...(hasOnsiteAssembly ? ['Сборка на участке — ориентир 300 000 ₽; условия доставки, состав работ и условия участка уточняются в предложении.'] : []),
       ...(selected.some(option => option.kind === 'logistics') || deliveryAddress || deliveryDistrict !== 'unknown'
         ? [`Район: ${deliveryDistrictLabel(deliveryDistrict)}${deliveryAddress ? '; адрес: ' + deliveryAddress : ''}`]
         : []),
@@ -74,8 +74,8 @@ export function equipmentSelection(ids: readonly string[], quantities: Readonly<
       'Оборудование: ' + money(equipmentSubtotal),
       (hasPreliminaryLogistics || hasUnpricedLogistics ? 'Логистика, предварительно: ' : 'Логистика: ') + logisticsText,
       (hasPreliminaryLogistics && !unpricedCount ? 'Предварительная сумма дополнений от: ' : 'Итого дополнений: ') + money(knownTotal),
-      ...(hasPreliminaryLogistics ? ['Ориентир Раменского района: доставка от 20 000 ₽ (обычно 20 000–25 000 ₽); разгрузка краном от 25 000 ₽ (обычно 25 000–30 000 ₽). Итог зависит от адреса и условий подъезда.'] : []),
-      ...(hasOnsiteAssembly ? ['Сборка на участке — ориентир 300 000 ₽; доставка отдельно. Состав работ, включение разгрузки и установки, площадка и другие условия фиксируются в предложении до заказа.'] : []),
+      ...(hasPreliminaryLogistics ? ['Ориентир Раменского района: доставка от 20 000 ₽ (обычно 20 000–25 000 ₽); разгрузка краном по согласованию. Итог зависит от адреса и условий подъезда.'] : []),
+      ...(hasOnsiteAssembly ? ['Сборка на участке — ориентир 300 000 ₽; условия доставки согласуются. Состав работ, включение разгрузки и установки, площадка и другие условия фиксируются в предложении до заказа.'] : []),
       ...(selected.some(option => option.kind === 'logistics') || deliveryAddress || deliveryDistrict !== 'unknown' ? ['Район: ' + deliveryDistrictLabel(deliveryDistrict), ...(deliveryAddress ? ['Адрес: ' + deliveryAddress] : [])] : []),
       ...(unpricedCount ? ['Предварительная сумма не включает позиции индивидуального расчёта.'] : []),
     ].join('\n')

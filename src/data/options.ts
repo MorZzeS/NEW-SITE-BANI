@@ -304,13 +304,13 @@ export const additionalOptions = [
   {
     "id": "crane-unload",
     "name": "Разгрузка краном — Раменский район",
-    "salePrice": 25000,
+    "salePrice": null,
     "category": "Логистика",
     "description": "Услуга выбирается отдельно от доставки. Итог зависит от адреса и условий работы техники.",
     "priceUnit": "услуга",
     "enabled": true,
     "source": "owner-2026-11-03",
-    "priceSource": "25 000 ₽ только при явно выбранном Раменском районе. Иначе — индивидуальный расчёт."
+    "priceSource": "Отдельная разгрузка по согласованию."
   },
   {
     "id": "onsite-assembly",
@@ -448,13 +448,13 @@ export const additionalOptions = [
   {
     "id": "ermak-base",
     "name": "Базовая печь Ермак 12",
-    "salePrice": 0,
+    "salePrice": null,
     "category": "Печь и безопасность",
     "priceUnit": "опция",
     "description": "Базовая печь входит в стоимость бани. Точная заводская модификация не подтверждена; её характеристики пока не указаны.",
     "enabled": true,
     "source": "owner-2026-11-09",
-    "priceSource": "0 ₽ — владелец, 09.11.2026.",
+    "priceSource": "Доплата за замену базовой печи не утверждена.",
     "specificationStatus": "pending-exact-model",
     "specificationNote": "Не подменять карточкой «12 Стандарт» или «12 Классика»."
   },
