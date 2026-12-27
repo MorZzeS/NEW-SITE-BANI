@@ -653,10 +653,10 @@
       "colorCode": "01",
       "colorName": "Оранжевый",
       "src": "/images/catalog/color-variants/bg-21/01.webp",
-      "width": 2752,
-      "height": 1536,
-      "sourceSha256": "dae1cdaccd99166c1ad6deee165a9e2dfaebae85baf02fd00b72ebd76fc42c11",
-      "webpSha256": "2b8cef2d58b5c5f2f0e54f8ce1c1bff400011f1c6027247687d7181ba0f37a56",
+      "width": 1672,
+      "height": 941,
+      "sourceSha256": "4f8777150028647249763900a1b1b710303545d389a643e2e07b5e3f5696f29f",
+      "webpSha256": "08befd9d64641b92999e9d0f8657ec3b90a2d2621dd6363e1ee353297fd5d1a1",
       "reviewStatus": "owner-approved"
     },
     {
@@ -666,10 +666,10 @@
       "colorCode": "02",
       "colorName": "Тёмная ночь",
       "src": "/images/catalog/color-variants/bg-21/02.webp",
-      "width": 2752,
-      "height": 1536,
-      "sourceSha256": "88f32a2b154a936113608cefcd6fbde5a4621b2cab6d59b4038807384fb9e973",
-      "webpSha256": "8d5806d0b01909a0015730c2bd37df71c866e1059dd1d456f2921482af3e2622",
+      "width": 1672,
+      "height": 941,
+      "sourceSha256": "e87d1277852d4bf001cd05cea06af3f9970cc37a7eee7a4de4c7b7a55694485c",
+      "webpSha256": "23de9e6f293c017008495b08addf8ff014149b23eb83bac0e4184cf05193c62b",
       "reviewStatus": "owner-approved"
     },
     {
@@ -679,10 +679,10 @@
       "colorCode": "03",
       "colorName": "Белый",
       "src": "/images/catalog/color-variants/bg-21/03.webp",
-      "width": 2752,
-      "height": 1536,
-      "sourceSha256": "5aa3c41d2c5d4e6bd755c9d6fc3311c97146f3c074ef1ece9f7453bd8ffcea6e",
-      "webpSha256": "02c9d1f70d857eb8a5eddf99de7a0bcdd79fc3a80718e90cd333b2238f228d53",
+      "width": 1672,
+      "height": 941,
+      "sourceSha256": "dc2e18a7a8b7a6604807557aa95c33f7ad4ada5e732e1f7c38a86104c0de0e4d",
+      "webpSha256": "ed701acef2e0006f987cde3506602b71b19a27cee5bbdd76004b9d940ca6c35e",
       "reviewStatus": "owner-approved"
     },
     {
@@ -692,10 +692,10 @@
       "colorCode": "04",
       "colorName": "Титановый",
       "src": "/images/catalog/color-variants/bg-21/04.webp",
-      "width": 2752,
-      "height": 1536,
-      "sourceSha256": "fc20e72e3958201da2745e88065302903cb57de04f8a7478d756018cd3c7b20f",
-      "webpSha256": "70bb8e062867fde35a8af857c570e4242d32cf07577266adbb81b600793b7e44",
+      "width": 1672,
+      "height": 941,
+      "sourceSha256": "8f630c3f88b1e18bdcb1e60af68ca759d99ea6995645361aaaf510bc3d2e4c20",
+      "webpSha256": "1180e3add53b5c8ff9fe816526ff39e08bb60f56e2a8bf71d6a09a8e9354b281",
       "reviewStatus": "owner-approved"
     },
     {
@@ -705,10 +705,10 @@
       "colorCode": "05",
       "colorName": "Тёмный графит",
       "src": "/images/catalog/color-variants/bg-21/05.webp",
-      "width": 2752,
-      "height": 1536,
-      "sourceSha256": "8353d175cb20a5d4d6750ce1d0e346299b7a8c3ad1d22c284e53580fcef7a4f7",
-      "webpSha256": "b40e0d4a4a6356b13279c7e599ed41d42b1266c7233cebe45ced261e2351fe63",
+      "width": 1672,
+      "height": 941,
+      "sourceSha256": "27b26d98920d9cc2de81dbee2b059eacb7174b5b17048f0724818771b59a8f5c",
+      "webpSha256": "89ccf2d41f3311a7febb2eda8e853515d44dcfe69b43e831e6ccf7c36e030403",
       "reviewStatus": "owner-approved"
     },
     {
@@ -718,10 +718,10 @@
       "colorCode": "06",
       "colorName": "Звёздное небо",
       "src": "/images/catalog/color-variants/bg-21/06.webp",
-      "width": 2752,
-      "height": 1536,
-      "sourceSha256": "7317ffdbb5686bab71cefbb4a0855b57b8372ff1fd4a8c37afe121d5522e17aa",
-      "webpSha256": "3726c9b2fb58448fda385c3d564d50209cc35184d36ca97d2a162c9e8adbe72d",
+      "width": 1672,
+      "height": 941,
+      "sourceSha256": "ac48d6e55755c79c374aeb8adeff174af0da68b0e61df784a33405867909ba95",
+      "webpSha256": "e6f8fc662b954c8a1948f6ddecd93a516211abf35c2684297dfe196ab353310a",
       "reviewStatus": "owner-approved"
     },
     {
