@@ -278,6 +278,11 @@ body {
 .article-body ol { list-style: decimal; }
 .article-body li + li { margin-top: .65rem; }
 .article-body a { text-decoration: underline; text-underline-offset: .2em; }
+.article-table-scroll { max-width: 100%; margin: 1.25rem 0; overflow-x: auto; overscroll-behavior-inline: contain; }
+.article-table-scroll table { width: 100%; min-width: 30rem; border-collapse: collapse; text-align: left; }
+.article-table-scroll :is(th, td) { padding: .65rem .75rem; border: 1px solid var(--glass-border); vertical-align: top; }
+.article-table-scroll th { color: var(--color-text); background: var(--color-surface-2); }
+.article-table-scroll:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 3px; }
 @media (max-width: 640px) { .article-body h2 { font-size: 1.25rem; } }
 
 /* 2026-11-26 editorial refresh: page recipes share tokens and adapt to both themes. */
