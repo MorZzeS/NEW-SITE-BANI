@@ -30,7 +30,7 @@ export function isScandinaviaModel(model: Sauna | Home): boolean {
 }
 
 export const RAMENSKOE_COMFORT = 'Комфорт (Раменское)'
-export const RAMENSKOE_COMFORT_DELIVERY = 'Доставка учтена по условиям расчёта для Раменского. Другой адрес и разгрузка — по согласованию.'
+export const RAMENSKOE_COMFORT_DELIVERY = 'Доставка не входит в стоимость и рассчитывается отдельно по адресу. Разгрузка — по согласованию.'
 
 export function isRamenskoeComfort(model: Pick<Sauna, 'specs'>): boolean {
   return model.specs.some(spec => spec.label === 'Исполнение' && spec.value === RAMENSKOE_COMFORT)

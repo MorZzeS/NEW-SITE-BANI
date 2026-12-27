@@ -1,5 +1,5 @@
 import type { Home, Sauna } from '@/types'
-import { isRamenskoeComfort, isScandinaviaModel, RAMENSKOE_COMFORT_DELIVERY, modelBaseConfiguration, requiresBaseConfigurationConfirmation } from '@/data/model-configuration'
+import { isRamenskoeComfort, isScandinaviaModel, modelBaseConfiguration, requiresBaseConfigurationConfirmation } from '@/data/model-configuration'
 import { DEFAULT_EXTERIOR_FINISH_ID, enabledEquipmentOptions, exteriorFinishOptionIds } from '@/lib/equipment-selection'
 
 export type ModelOptionStatus = 'available' | 'included' | 'unavailable' | 'unknown'
@@ -161,7 +161,6 @@ export function modelOptionAvailability(model: Sauna | Home): ModelOptionRow[] {
       option, status, reason, source, blockedReason: status === 'available' ? undefined : reason,
     })
     if (comfort) {
-      if (option.id === 'delivery') return row('included', RAMENSKOE_COMFORT_DELIVERY, availabilitySources.base)
       if (option.id === 'hidden-wiring') return row('included', 'Включено: скрытая электропроводка.', availabilitySources.base)
       if (option.id === 'floor') return row('included', 'Включено: проливной пол в парной. Отдельный пол в моечной согласуется при заказе.', availabilitySources.base)
       if (option.id === 'external-light' || option.id === 'outdoor-lighting') {
@@ -178,7 +177,7 @@ export function modelOptionAvailability(model: Sauna | Home): ModelOptionRow[] {
       return { ...row('unknown', reason, 'Базовая комплектация Скандинавии, редакция 08.12.2026'), option: { ...option, salePrice: null, description: reason } }
     }
     if (option.id === 'crane-unload') return row('available', 'Отдельная разгрузка по согласованию. Условия зависят от адреса и работы техники.', availabilitySources.options)
-    if (option.id === 'delivery') return row('available', 'Предварительная услуга с ориентиром цены для Раменского района; адрес и окончательная стоимость согласуются при заказе.', availabilitySources.options)
+    if (option.id === 'delivery') return row('available', 'Доставка не входит в базовую стоимость. Индивидуальный расчёт по адресу и условиям подъезда.', availabilitySources.options)
     if (option.id === 'onsite-assembly') return row('available', 'Отдельная услуга сборки, разгрузки и установки. При её выборе разгрузка краном отдельно не начисляется; доставка до участка согласуется отдельно.', availabilitySources.options)
     if (option.id === 'replanning') return row('available', option.description, 'Решение владельца от 10.11.2026')
     if (exteriorFinishOptionIds.includes(option.id as typeof exteriorFinishOptionIds[number])) {

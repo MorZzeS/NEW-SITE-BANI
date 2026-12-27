@@ -6,6 +6,7 @@ export function normalizeDeliveryDistrict(value: unknown): DeliveryDistrict {
 export function isLogisticsOption(id: string) { return id === 'delivery' || id === 'crane-unload' || id === 'onsite-assembly' }
 export function isDistrictPricedOption(id: string) { return id === 'delivery' || id === 'crane-unload' }
 export function resolveOptionPrice(option: { id: string; salePrice: number | null }, district: DeliveryDistrict = 'unknown') {
+  if (option.id === 'delivery') return null
   return isDistrictPricedOption(option.id) && district !== 'ramenskoe' ? null : option.salePrice
 }
 export function isPreliminaryLogisticsEstimate(id: string) { return id === 'delivery' }

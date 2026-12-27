@@ -37,12 +37,15 @@ for (const [modelId, price] of ownerApprovedPrices) {
   assert.equal(saunas.find(model => model.id === modelId)?.priceFrom, price, `${modelId} must use the owner-approved card/base price`)
 }
 for (const model of saunas.filter(model => model.specs.some(spec => spec.value === 'Комфорт (Раменское)'))) {
-  const included = ['delivery', 'floor', 'hidden-wiring']
+  const included = ['floor', 'hidden-wiring']
   const availability = modelOptionAvailability(model)
   for (const id of included) assert.equal(availability.find(row => row.option.id === id)?.status, 'included')
+  assert.equal(availability.find(row => row.option.id === 'delivery')?.status, 'available')
   for (const district of ['unknown', 'ramenskoe', 'outside']) {
-    const result = calculateModelConfiguration(model, [...included, 'external-light', 'crane-unload', 'ermak', 'ermak-16-ps'], { deliveryDistrict: district })
+    const result = calculateModelConfiguration(model, [...included, 'delivery', 'external-light', 'crane-unload', 'ermak', 'ermak-16-ps'], { deliveryDistrict: district })
     assert.equal(result.total, ownerApprovedPrices.get(model.id))
+    assert.equal(result.options.find(option => option.id === 'delivery')?.price, null)
+    assert(result.selectedOptionIds.includes('delivery'))
     assert.equal(result.options.find(option => option.id === 'external-light')?.price, null)
     assert.equal(result.options.find(option => option.id === 'crane-unload')?.price, null)
     assert.equal(result.options.find(option => option.id === 'ermak-16-ps')?.price, null)
@@ -63,10 +66,10 @@ for (const id of ['bg-10', 'bg-11', 'bg-12']) {
 assert(priceArticle.includes(rubles(ownerApprovedPrices.get('bg-17'))))
 assert(priceArticle.includes(rubles(ownerApprovedPrices.get('bg-17') - ownerApprovedPrices.get('bg-12'))))
 for (const article of [priceArticle, layoutArticle]) {
-  assert(article.includes('Доставка уже учтена') || article.includes('доставка учтена'))
-  assert(!/607 000|640 000|646 000|698 000|52 000|без доставки/u.test(article), 'Stale price or delivery claim in editorial content')
+  assert(article.includes('без доставки') && article.includes('Доставка рассчитывается отдельно'))
+  assert(!/607 000|640 000|646 000|698 000|52 000|доставка (?:уже )?учтена|учтённой доставкой|включает доставку по/u.test(article), 'Stale price or delivery claim in editorial content')
 }
-for (const [id, price] of [['floor',20600], ['shower',24500],['bucket',18000],['larch-wash',null],['crane-unload',null]]) {
+for (const [id, price] of [['floor',20600], ['shower',24500],['bucket',18000],['larch-wash',null],['crane-unload',null],['delivery',null]]) {
   assert.equal(additionalOptions.find(option => option.id === id)?.salePrice, price, `${id}: previously approved retail price remains exact`)
 }
 for (const id of ['bg-19','bg-20','bg-21']) {

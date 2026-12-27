@@ -130,7 +130,7 @@ for (const record of records) {
   const visibleText = priceBlock?.replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#160;/g, ' ').replace(/[\u00a0\u202f\s]+/g, ' ').trim() ?? ''
   const priceLabel = comfortPrice ? 'Комфорт (Раменское)' : 'Стоимость базового исполнения'
   if (!priceBlock?.includes('model-price-primary') || !visibleText.includes(priceLabel) || !visibleText.includes(visiblePrice)) errors.push(`${record.id}: primary price card must show the base-price label and exact catalogue price`)
-  if (comfortPrice && (visibleText.includes('без доставки') || !visibleText.includes('Доставка учтена'))) errors.push(record.id + ': price must describe included delivery')
+  if (comfortPrice && (!visibleText.includes('Доставка не входит в стоимость') || visibleText.includes('Доставка учтена'))) errors.push(record.id + ': delivery must be separately quoted')
   for (const variant of expectedVariants) {
     if (!priceBlock?.includes(variant)) errors.push(`${record.id}: alternative price not displayed: ${variant}`)
   }

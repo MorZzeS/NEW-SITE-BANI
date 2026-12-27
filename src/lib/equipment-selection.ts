@@ -74,7 +74,7 @@ export function equipmentSelection(ids: readonly string[], quantities: Readonly<
       'Оборудование: ' + money(equipmentSubtotal),
       (hasPreliminaryLogistics || hasUnpricedLogistics ? 'Логистика, предварительно: ' : 'Логистика: ') + logisticsText,
       (hasPreliminaryLogistics && !unpricedCount ? 'Предварительная сумма дополнений от: ' : 'Итого дополнений: ') + money(knownTotal),
-      ...(hasPreliminaryLogistics ? ['Ориентир Раменского района: доставка от 20 000 ₽ (обычно 20 000–25 000 ₽); разгрузка краном по согласованию. Итог зависит от адреса и условий подъезда.'] : []),
+      ...(hasPreliminaryLogistics ? ['Доставка рассчитывается отдельно по адресу и условиям подъезда; разгрузка краном по согласованию.'] : []),
       ...(hasOnsiteAssembly ? ['Сборка на участке — ориентир 300 000 ₽; условия доставки согласуются. Состав работ, включение разгрузки и установки, площадка и другие условия фиксируются в предложении до заказа.'] : []),
       ...(selected.some(option => option.kind === 'logistics') || deliveryAddress || deliveryDistrict !== 'unknown' ? ['Район: ' + deliveryDistrictLabel(deliveryDistrict), ...(deliveryAddress ? ['Адрес: ' + deliveryAddress] : [])] : []),
       ...(unpricedCount ? ['Предварительная сумма не включает позиции индивидуального расчёта.'] : []),

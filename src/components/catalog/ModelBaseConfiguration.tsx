@@ -67,7 +67,7 @@ export function ModelBaseConfiguration({ model }: { model: Sauna | Home }) {
       if (!items.length) return null
       return <details className={styles.optionCategory} key={category}>
         <summary><ConfigurationCategoryTitle name={category} count={optionCountLabel(items.length)} /></summary>
-        {category === 'Логистика' && <DeliveryFields id={`model-${model.id}`} deliveryIncluded={comfort} district={configuration.deliveryDistrict} address={configuration.deliveryAddress} onDistrict={setDeliveryDistrict} onAddress={setDeliveryAddress} />}
+        {category === 'Логистика' && <DeliveryFields id={`model-${model.id}`} district={configuration.deliveryDistrict} address={configuration.deliveryAddress} onDistrict={setDeliveryDistrict} onAddress={setDeliveryAddress} />}
       <div className={styles.optionList}>
           {items.map(({ option, status }) => <ConfigurationOption key={option.id} option={isLogisticsOption(option.id) ? { ...option, salePrice: resolveOptionPrice(option, configuration.deliveryDistrict) } : option} checked={selectedIdsSet.has(option.id)} onToggle={() => toggleOption(option.id)} inputId={`model-option-${model.id}-${option.id}`} groupName={optionSelectionGroup(option.id) ? `model-${optionSelectionGroup(option.id)}-${model.id}` : undefined} price={isLogisticsOption(option.id) && resolveOptionPrice(option, configuration.deliveryDistrict) === null ? 'Индивидуальный расчёт' : optionPrice(option)} status={status}>
             {optionQuantityLimit(option) > 1 && selectedIdsSet.has(option.id) && <label className="mt-3 flex flex-wrap items-center gap-3 text-sm text-cream/85" htmlFor={option.id === 'ceiling-height' ? `ceiling-steps-${model.id}` : `quantity-${model.id}-${option.id}`}>
