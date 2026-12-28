@@ -77,9 +77,13 @@ for (const goal of ['lead_success', 'phone_click', 'max_click', 'telegram_click'
 const automaticYandexEmbeds = /\bembeddedYandex:\s*'automatic'/.test(policy)
 if (!automaticYandexEmbeds && !/\bembeddedYandex:\s*false\b/.test(policy)) throw new Error('Missing explicit Yandex embed policy')
 if (automaticYandexEmbeds) {
-  for (const component of ['YandexMapEmbed', 'YandexReviewsWidget']) {
-    const source = fs.readFileSync(`src/components/integrations/${component}.tsx`, 'utf8')
-    if (source.includes('useState(') || source.includes('setLoaded') || !source.includes('loading="eager"') || !source.includes('<iframe')) throw new Error(`Yandex widget must load automatically from its approved embed URL: ${component}`)
+  const mapSource = fs.readFileSync('src/components/integrations/YandexMapEmbed.tsx', 'utf8')
+  if (mapSource.includes('<iframe') || mapSource.includes('loading="eager"') || !mapSource.includes('data-map-location-panel')) {
+    throw new Error('The location panel must stay first-party and must not embed an advertising map')
+  }
+  const reviewsSource = fs.readFileSync('src/components/integrations/YandexReviewsWidget.tsx', 'utf8')
+  if (reviewsSource.includes('useState(') || reviewsSource.includes('setLoaded') || !reviewsSource.includes('loading="eager"') || !reviewsSource.includes('<iframe')) {
+    throw new Error('Yandex reviews must load automatically from the approved embed URL')
   }
 }
 if (!/\bweather:\s*'disabled'/.test(policy) || !/\bweatherTransport:\s*'none'/.test(policy) || !/\bpromotionalOffer:\s*true\b/.test(policy)) throw new Error('Owner-approved release policy changed')
