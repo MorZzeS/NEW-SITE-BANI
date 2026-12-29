@@ -23,6 +23,7 @@ function linkGoal(href: string): AnalyticsGoal | null {
 
 export default function AnalyticsGate() {
   const pathname = usePathname()
+  const isCatalogRedirect = cleanInternalPath(pathname) === '/katalog'
   const initialized = useRef(false)
   const loading = useRef(false)
   const revokedInThisTab = useRef(false)
@@ -36,6 +37,8 @@ export default function AnalyticsGate() {
   const sendRoute = useRef<(route: string) => void>(() => undefined)
 
   useEffect(() => {
+    // Never race the redirect for the first tagged hit, even with saved consent.
+    if (isCatalogRedirect) return
     const counterId = approvedMetrikaId()
     if (!counterId || !isProductionAnalyticsHost(window.location.hostname, window.location.protocol)) return
     const analyticsWindow = window as YandexWindow
@@ -216,9 +219,10 @@ export default function AnalyticsGate() {
       consentChannel?.close()
       stop()
     }
-  }, [])
+  }, [isCatalogRedirect])
 
   useEffect(() => {
+    if (isCatalogRedirect) return
     const route = cleanInternalPath(pathname)
     currentPath.current = route
     if (lastObservedPath.current === route) return
@@ -226,7 +230,7 @@ export default function AnalyticsGate() {
     if (!readAnalyticsConsent()?.analytics) return
     if (initialized.current) sendRoute.current(route)
     else if (loading.current && routeQueue.current.at(-1) !== route) routeQueue.current.push(route)
-  }, [pathname])
+  }, [pathname, isCatalogRedirect])
 
   return null
 }
